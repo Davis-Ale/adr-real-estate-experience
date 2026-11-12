@@ -2,10 +2,22 @@
   "name": "@adr/database",
   "private": true,
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
   "scripts": {
-    "generate": "prisma generate"
+    "generate": "prisma generate",
+    "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@prisma/client": "7.10.1"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
   }
 }
