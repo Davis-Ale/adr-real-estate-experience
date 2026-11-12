@@ -9,7 +9,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,11 +17,15 @@ jobs:
           node-version: 24
       - run: corepack enable
       - run: pnpm install --no-frozen-lockfile
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update workspace lockfile [skip ci]"
+            git push
+          fi
       - run: pnpm --filter @adr/database generate
       - run: pnpm --filter @adr/database build
       - run: pnpm --filter api build
       - run: pnpm --filter web build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: updated-lockfile
-          path: pnpm-lock.yaml
