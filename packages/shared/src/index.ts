@@ -25,6 +25,7 @@ export {
   type RankedStop,
 } from "./places.js";
 export { httpUserAgent, orthophoto, referenceProperty, terrain, territoryBounds } from "./reference.js";
+export { frameRide, measurePath, sampleDistance, stepRide, type MeasuredPath, type Ride, type RideFrame } from "./ride.js";
 
 export type IntelligenceMeta = {
   providerId: string;
@@ -95,6 +96,17 @@ export type ExperienceView = {
   };
   places: PublicPlace[];
   stops: PublicStop[];
+  scenes: Array<{
+    type: string;
+    title: string | null;
+    position: number;
+  }>;
+  media: Array<{
+    kind: string;
+    url: string;
+    label: string | null;
+    sourceName: string;
+  }>;
   intelligence: IntelligenceMeta;
 };
 

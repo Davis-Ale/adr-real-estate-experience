@@ -1,26 +1,29 @@
 "use client";
 
 import {
+  frameRide,
   householdLabels,
   households,
   interestLabels,
   interests,
+  measurePath,
+  stepRide,
   territoryBounds,
   type ExperienceView,
   type Household,
   type Interest,
   type LngLat,
+  type MeasuredPath,
   type ProfileView,
+  type Ride,
   type RouteView,
 } from "@adr/shared";
 import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
-import { advanceIndex, poseAt } from "./motion";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./experience.css";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
-const spacingMeters = 12;
 
 function money(reais: number): string {
   return new Intl.NumberFormat("pt-BR", {
@@ -68,14 +71,14 @@ function line(route: RouteView | null) {
 export function Experience({ slug, visita }: { slug: string; visita?: string }) {
   const frame = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
-  const indexRef = useRef(0);
-  const bearingRef = useRef(0);
+  const rideRef = useRef<Ride>({ distance: 0, speed: 0, bearing: 0 });
+  const measuredRef = useRef<MeasuredPath>(measurePath([]));
+  const pathRef = useRef<LngLat[]>([]);
+  const anchorRef = useRef<LngLat | null>(null);
   const playingRef = useRef(false);
   const speedRef = useRef(70);
   const directionRef = useRef<1 | -1>(1);
   const modeRef = useRef<"approach" | "streets" | "detour" | "free">("approach");
-  const pathRef = useRef<LngLat[]>([]);
-  const anchorRef = useRef<LngLat | null>(null);
   const followRef = useRef<(id: string) => Promise<void>>(async () => undefined);
   const [experience, setExperience] = useState<ExperienceView | null>(null);
   const [profile, setProfile] = useState<ProfileView | null>(null);
@@ -94,6 +97,9 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   const [commute, setCommute] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [activeName, setActiveName] = useState<string | null>(null);
+  const [canResume, setCanResume] = useState(false);
+  const [fade, setFade] = useState(false);
+  const resumeRef = useRef<{ kind: "approach" | "streets"; route: RouteView; distance: number } | null>(null);
 
   useEffect(() => {
     playingRef.current = playing;
@@ -107,6 +113,48 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
+
+  useEffect(() => {
+    if (!experience) {
+      return;
+    }
+    void fetch(`${apiUrl}/experiences/${slug}/events`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "scene",
+        sessionId: window.sessionStorage.getItem("adr-session") ?? undefined,
+        metadata: { scene: mode },
+      }),
+    });
+  }, [experience, mode, slug]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) {
+      return;
+    }
+    const apply = () => {
+      if (!map.getLayer("route-line")) {
+        return;
+      }
+      const guide = playing && mode !== "free";
+      map.setPaintProperty("route-line", "line-opacity", guide ? 0 : 0.88);
+      map.setPaintProperty("route-case", "line-opacity", guide ? 0 : 0.38);
+      const marks = guide ? "none" : "visible";
+      if (map.getLayer("places")) {
+        map.setLayoutProperty("places", "visibility", marks);
+      }
+      if (map.getLayer("home")) {
+        map.setLayoutProperty("home", "visibility", marks);
+      }
+    };
+    apply();
+    map.on("load", apply);
+    return () => {
+      map.off("load", apply);
+    };
+  }, [playing, mode, route, experience]);
 
   useEffect(() => {
     const sessionKey = "adr-session";
@@ -150,6 +198,8 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
           ? { latitude: body.property.latitude, longitude: body.property.longitude }
           : null;
       pathRef.current = driven.coordinates;
+      measuredRef.current = measurePath(driven.coordinates);
+      rideRef.current = { distance: 0, speed: 0, bearing: 0 };
       setExperience(body);
       setRoute(driven);
       setProfile(nextProfile);
@@ -194,7 +244,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
       map = new maplibre.Map({
         container: node,
         attributionControl: { compact: true },
-        maxPitch: 72,
+        maxPitch: 60,
         minZoom: 12,
         maxZoom: 19,
         maxBounds: [
@@ -306,38 +356,33 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
         frameId = requestAnimationFrame(tick);
         const delta = Math.min(0.05, (now - last) / 1000);
         last = now;
-        if (!map || modeRef.current === "free" || !playingRef.current || pathRef.current.length < 2) {
+        if (!map || modeRef.current === "free" || measuredRef.current.points.length < 2) {
           return;
         }
-        const loop = modeRef.current !== "approach";
-        indexRef.current = advanceIndex(
-          indexRef.current,
+        const target = playingRef.current ? speedRef.current : 0;
+        rideRef.current = stepRide(
+          rideRef.current,
+          measuredRef.current,
           delta,
-          speedRef.current / 3.6,
-          spacingMeters,
+          target,
           directionRef.current,
-          pathRef.current.length,
-          loop,
+          modeRef.current === "streets",
         );
-        const pose = poseAt(
-          pathRef.current,
-          indexRef.current,
-          anchorRef.current,
-          modeRef.current === "approach",
-          bearingRef.current,
-        );
-        bearingRef.current = pose.bearing;
-        map.jumpTo({
-          center: [pose.center.longitude, pose.center.latitude],
-          bearing: pose.bearing,
-          pitch: pose.pitch,
-          zoom: pose.zoom,
-        });
-        if (pose.progress === 1 && modeRef.current === "approach" && directionRef.current === 1) {
+        const pose = frameRide(rideRef.current, measuredRef.current, modeRef.current === "approach", anchorRef.current);
+        if (pose.progress >= 0.995 && modeRef.current !== "streets" && directionRef.current === 1 && target > 0) {
           playingRef.current = false;
           setPlaying(false);
           setArrived(true);
           setProgress(1);
+        }
+        try {
+          map.jumpTo({
+            center: [pose.center.longitude, pose.center.latitude],
+            bearing: pose.bearing,
+            pitch: Math.min(pose.pitch, map.getMaxPitch()),
+            zoom: pose.zoom,
+          });
+        } catch {
           return;
         }
         setProgress((current) => (Math.abs(current - pose.progress) > 0.012 ? pose.progress : current));
@@ -369,6 +414,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   useEffect(() => {
     pathRef.current = route?.coordinates ?? [];
+    measuredRef.current = measurePath(pathRef.current);
     geoJsonSource(mapRef.current?.getSource("route"))?.setData(line(route));
   }, [route]);
 
@@ -413,33 +459,70 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  function rememberResume() {
+    if ((modeRef.current !== "approach" && modeRef.current !== "streets") || !route) {
+      return;
+    }
+    resumeRef.current = { kind: modeRef.current, route, distance: rideRef.current.distance };
+    setCanResume(true);
+  }
+
+  function resumePath() {
+    const saved = resumeRef.current;
+    if (!saved) {
+      return;
+    }
+    setFade(true);
+    window.setTimeout(() => {
+      pathRef.current = saved.route.coordinates;
+      measuredRef.current = measurePath(saved.route.coordinates);
+      rideRef.current = { distance: saved.distance, speed: 0, bearing: 0 };
+      setRoute(saved.route);
+      setRouteKind(saved.kind);
+      setMode(saved.kind);
+      setActiveName(null);
+      setArrived(false);
+      setPlaying(true);
+      setSpeed(saved.kind === "streets" ? 40 : 70);
+      setFade(false);
+    }, 320);
+  }
+
   async function followPlace(id: string) {
     const known = [...(experience?.places ?? []), ...(profile?.stops ?? [])].find((place) => place.id === id);
+    rememberResume();
+    setFade(true);
     const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind: "detour", placeId: id }),
     });
     if (!response.ok) {
+      setFade(false);
       setNotice(await failure(response));
       return;
     }
     const driven = (await response.json()) as RouteView;
     pathRef.current = driven.coordinates;
-    indexRef.current = 0;
+    measuredRef.current = measurePath(driven.coordinates);
+    rideRef.current = { distance: 0, speed: 0, bearing: 0 };
     setRoute(driven);
     setRouteKind("detour");
     setMode("detour");
     setPlaying(true);
     setArrived(false);
+    setSpeed(40);
     setActiveName(known?.name ?? null);
     setVisitOpen(false);
+    window.setTimeout(() => setFade(false), 280);
   }
 
   async function followCommute() {
     if (!profile?.commuteLatitude || !profile.commuteLongitude) {
       return;
     }
+    rememberResume();
+    setFade(true);
     const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -449,19 +532,23 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
       }),
     });
     if (!response.ok) {
+      setFade(false);
       setNotice(await failure(response));
       return;
     }
     const driven = (await response.json()) as RouteView;
     pathRef.current = driven.coordinates;
-    indexRef.current = 0;
+    measuredRef.current = measurePath(driven.coordinates);
+    rideRef.current = { distance: 0, speed: 0, bearing: 0 };
     setRoute(driven);
     setRouteKind("detour");
     setMode("detour");
     setPlaying(true);
     setArrived(false);
+    setSpeed(40);
     setActiveName(profile.commuteLabel);
     setVisitOpen(false);
+    window.setTimeout(() => setFade(false), 280);
   }
 
   async function saveVisit() {
@@ -501,25 +588,29 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   }
 
   async function usePath(kind: "approach" | "streets") {
+    setFade(true);
     const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind }),
     });
     if (!response.ok) {
+      setFade(false);
       setNotice(await failure(response));
       return;
     }
     const driven = (await response.json()) as RouteView;
     pathRef.current = driven.coordinates;
-    indexRef.current = 0;
-    bearingRef.current = 0;
+    measuredRef.current = measurePath(driven.coordinates);
+    rideRef.current = { distance: 0, speed: 0, bearing: 0 };
     setRoute(driven);
     setRouteKind(kind);
     setMode(kind);
     setPlaying(true);
-    setArrived(kind === "approach" ? false : arrived);
+    setArrived(false);
+    setSpeed(kind === "streets" ? 40 : 70);
     setActiveName(null);
+    window.setTimeout(() => setFade(false), 320);
   }
 
   followRef.current = followPlace;
@@ -545,27 +636,22 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   const property = experience.property;
   const stops = profile?.stops ?? experience.stops;
-  const caption = activeName
-    ? activeName
-    : progress < 0.22
-      ? (property.neighborhood ?? property.city)
-      : progress < 0.5
-        ? property.city
-        : progress < 0.76
-          ? "Vias públicas"
-          : (property.condominiumName ?? property.title);
-  const showArrival = arrived || !playing;
+  const caption =
+    activeName ?? (mode === "approach" && progress > 0.84 ? (property.condominiumName ?? property.title) : null);
 
   return (
     <main className="stage">
       <div ref={frame} className="stage-map" />
       <div className="veil" />
+      <div className="cross" data-on={fade} />
       <p className="mark">ADR</p>
-      <p className="source">
-        Ortofoto {experience.imagery.year} · {experience.imagery.attribution}
-      </p>
-      {playing && mode !== "free" ? <p className="caption">{caption}</p> : null}
-      {showArrival ? (
+      {playing && mode !== "free" && caption ? <p className="caption">{caption}</p> : null}
+      {arrived && !playing && routeKind === "detour" && activeName ? (
+        <section className="arrival">
+          <h1>{activeName}</h1>
+        </section>
+      ) : null}
+      {arrived && !playing && routeKind !== "detour" ? (
         <section className="arrival">
           <h1>{property.condominiumName ?? property.title}</h1>
           <p>
@@ -598,7 +684,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
           <p>
             {property.sourceUrl ? (
               <a href={property.sourceUrl} target="_blank" rel="noreferrer">
-                Anúncio {property.sourceName} · ref. {property.sourceRef}
+                {property.sourceName} · {property.sourceRef}
               </a>
             ) : null}
             {property.contactPhone ? (
@@ -608,12 +694,6 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
               </>
             ) : null}
           </p>
-          {route ? (
-            <p className="note">
-              {routeKind === "streets" ? "Vias públicas" : routeKind === "detour" ? (activeName ?? "Deslocamento") : "Aproximação"} · {(route.distanceMeters / 1000).toFixed(1)} km ·{" "}
-              {Math.max(1, Math.round(route.durationSeconds / 60))} min no percurso publicado
-            </p>
-          ) : null}
         </section>
       ) : null}
       {visitOpen ? (
@@ -671,7 +751,6 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
             ))}
           </div>
           {notice ? <p className="note">{notice}</p> : null}
-          <p className="note">Estabelecimentos do OpenStreetMap. Nenhum texto foi gerado por modelo.</p>
         </aside>
       ) : null}
       <nav className="dock">
@@ -682,10 +761,15 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
           Inverter
         </button>
         {[40, 70, 110].map((value) => (
-          <button key={value} type="button" data-on={speed === value} onClick={() => setSpeed(value)}>
+          <button key={value} type="button" aria-label={`${value} km/h`} data-on={speed === value} onClick={() => setSpeed(value)}>
             {value}
           </button>
         ))}
+        {canResume ? (
+          <button type="button" onClick={resumePath}>
+            Percurso
+          </button>
+        ) : null}
         <button type="button" data-on={mode === "streets"} onClick={() => void usePath("streets")}>
           Ruas
         </button>

@@ -244,7 +244,7 @@ export class ExperiencesService {
     const experience = await this.prisma.experience.findFirst({
       where: { slug, status: 'PUBLISHED' },
       include: {
-        property: true,
+        property: { include: { media: { orderBy: { sortOrder: 'asc' } } } },
         scenes: { include: { places: true }, orderBy: { position: 'asc' } },
       },
     });
@@ -377,6 +377,17 @@ export class ExperiencesService {
       },
       places,
       stops,
+      scenes: experience.scenes.map((scene) => ({
+        type: scene.type,
+        title: scene.title,
+        position: scene.position,
+      })),
+      media: property.media.map((item) => ({
+        kind: item.kind,
+        url: item.url,
+        label: item.label,
+        sourceName: item.sourceName,
+      })),
       intelligence,
     };
   }
