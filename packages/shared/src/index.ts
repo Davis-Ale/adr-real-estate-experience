@@ -128,3 +128,5 @@ export type ProfileView = {
   stops: PublicStop[];
   intelligence: IntelligenceMeta;
 };
+
+export { journeyScenes, type JourneyAsset, type JourneyPlace, type JourneyScene } from "./journey.js";
