@@ -1,9 +1,22 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { z } from 'zod';
 import { ExperiencesService } from './experiences.service.js';
+
+const slugSchema = z.string().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
 @Controller('experiences')
 export class ExperiencesController {
   constructor(private readonly experiences: ExperiencesService) {}
+
+  @Get(':organization/:slug')
+  publishedForOrganization(@Param('organization') organization: string, @Param('slug') slug: string) {
+    const parsedOrganization = slugSchema.safeParse(organization);
+    const parsedSlug = slugSchema.safeParse(slug);
+    if (!parsedOrganization.success || !parsedSlug.success) {
+      throw new BadRequestException('Invalid request');
+    }
+    return this.experiences.publishedForOrganization(parsedOrganization.data, parsedSlug.data);
+  }
 
   @Get(':slug')
   published(@Param('slug') slug: string) {

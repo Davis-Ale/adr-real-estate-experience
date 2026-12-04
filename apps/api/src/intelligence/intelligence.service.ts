@@ -31,7 +31,7 @@ export class IntelligenceService {
   ): { stops: RankedStop[]; intelligence: IntelligenceMeta } {
     return {
       stops: personalizePlaces(places, household, interests),
-      intelligence: this.route('rank-places'),
+      intelligence: this.route('plan-visit'),
     };
   }
 
@@ -45,7 +45,7 @@ export class IntelligenceService {
       {
         id: 'local-places',
         configured: true,
-        tasks: ['rank-places'],
+        tasks: ['rank-places', 'plan-visit'],
       },
     ];
   }

@@ -82,9 +82,11 @@ export class ExperiencesService {
         experienceId: experience.id,
         type: 'profile_save',
         metadata: {
+          task: 'plan-visit',
           providerId: personalized.intelligence.providerId,
           generated: personalized.intelligence.generated,
           costUnits: personalized.intelligence.costUnits,
+          stops: personalized.stops.map((stop) => ({ id: stop.id, interest: stop.interest })),
         },
       },
     });
@@ -238,6 +240,50 @@ export class ExperiencesService {
       durationSeconds: saved.durationSeconds,
       coordinates: driven.coordinates,
     };
+  }
+
+  async publishedForOrganization(organizationSlug: string, slug: string) {
+    const experience = await this.prisma.experience.findFirst({
+      where: {
+        slug,
+        status: 'PUBLISHED',
+        organization: { slug: organizationSlug },
+      },
+      select: {
+        title: true,
+        slug: true,
+        property: {
+          select: { title: true, city: true, state: true, latitude: true, longitude: true },
+        },
+        scenes: {
+          orderBy: { position: 'asc' },
+          select: {
+            id: true,
+            type: true,
+            title: true,
+            description: true,
+            position: true,
+            latitude: true,
+            longitude: true,
+            places: {
+              select: {
+                id: true,
+                name: true,
+                category: true,
+                latitude: true,
+                longitude: true,
+                distanceMeters: true,
+                durationSeconds: true,
+              },
+            },
+          },
+        },
+      },
+    });
+    if (!experience) {
+      throw new NotFoundException();
+    }
+    return experience;
   }
 
   private async requirePublished(slug: string) {
