@@ -233,7 +233,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     const node = frame.current;
     let map: import("maplibre-gl").Map | null = null;
     let frameId = 0;
-    let last = performance.now();
+    let lastRendered = performance.now();
     let cancelled = false;
 
     async function mount() {
@@ -354,16 +354,17 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
       const tick = (now: number) => {
         frameId = requestAnimationFrame(tick);
-        const delta = Math.min(0.05, (now - last) / 1000);
-        last = now;
-        if (!map || modeRef.current === "free" || measuredRef.current.points.length < 2) {
+        if (!map || document.hidden || modeRef.current === "free" || measuredRef.current.points.length < 2 || (!playingRef.current && rideRef.current.speed <= 0.01)) {
           return;
         }
+        if (now - lastRendered < 1000 / 30) return;
+        const renderDelta = Math.min(0.1, (now - lastRendered) / 1000);
+        lastRendered = now;
         const target = playingRef.current ? speedRef.current : 0;
         rideRef.current = stepRide(
           rideRef.current,
           measuredRef.current,
-          delta,
+          renderDelta,
           target,
           directionRef.current,
           modeRef.current === "streets",
