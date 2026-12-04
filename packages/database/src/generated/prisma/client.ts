@@ -16,12 +16,12 @@ import { fileURLToPath } from 'node:url'
 globalThis['__dirname'] = path.dirname(fileURLToPath(import.meta.url))
 
 import * as runtime from "@prisma/client/runtime/client"
-import * as $Enums from "./enums.ts"
-import * as $Class from "./internal/class.ts"
-import * as Prisma from "./internal/prismaNamespace.ts"
+import * as $Enums from "./enums.js"
+import * as $Class from "./internal/class.js"
+import * as Prisma from "./internal/prismaNamespace.js"
 
-export * as $Enums from './enums.ts'
-export * from "./enums.ts"
+export * as $Enums from './enums.js'
+export * from "./enums.js"
 /**
  * ## Prisma Client
  * 
@@ -57,6 +57,11 @@ export type User = Prisma.UserModel
  */
 export type Property = Prisma.PropertyModel
 /**
+ * Model PropertyMedia
+ * 
+ */
+export type PropertyMedia = Prisma.PropertyMediaModel
+/**
  * Model Experience
  * 
  */
@@ -71,6 +76,16 @@ export type ExperienceScene = Prisma.ExperienceSceneModel
  * 
  */
 export type Place = Prisma.PlaceModel
+/**
+ * Model GeoRoute
+ * 
+ */
+export type GeoRoute = Prisma.GeoRouteModel
+/**
+ * Model BuyerProfile
+ * 
+ */
+export type BuyerProfile = Prisma.BuyerProfileModel
 /**
  * Model AnalyticsEvent
  * 

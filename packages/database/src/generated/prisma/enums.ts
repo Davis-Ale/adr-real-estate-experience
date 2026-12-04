@@ -46,3 +46,12 @@ export const SceneType = {
 } as const
 
 export type SceneType = (typeof SceneType)[keyof typeof SceneType]
+
+
+export const MediaKind = {
+  LISTING_PHOTOGRAPH: 'LISTING_PHOTOGRAPH',
+  ORTHOPHOTO: 'ORTHOPHOTO',
+  STREET_PHOTOGRAPH: 'STREET_PHOTOGRAPH'
+} as const
+
+export type MediaKind = (typeof MediaKind)[keyof typeof MediaKind]

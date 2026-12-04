@@ -34,6 +34,12 @@ enum SceneType {
   CTA
 }
 
+enum MediaKind {
+  LISTING_PHOTOGRAPH
+  ORTHOPHOTO
+  STREET_PHOTOGRAPH
+}
+
 model Organization {
   id        String   @id @default(cuid())
   name      String
@@ -44,6 +50,7 @@ model Organization {
   users       User[]
   properties  Property[]
   experiences Experience[]
+  profiles    BuyerProfile[]
 }
 
 model User {
@@ -62,23 +69,61 @@ model User {
 }
 
 model Property {
-  id             String         @id @default(cuid())
-  organizationId String
-  title          String
-  address        String
-  city           String
-  state          String
-  country        String         @default("BR")
-  latitude       Float?
-  longitude      Float?
-  status         PropertyStatus @default(DRAFT)
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  id                   String         @id @default(cuid())
+  organizationId       String
+  title                String
+  address              String
+  neighborhood         String?
+  city                 String
+  state                String
+  country              String         @default("BR")
+  latitude             Float?
+  longitude            Float?
+  locationSource       String?
+  condominiumName      String?
+  sourceName           String?
+  sourceUrl            String?
+  sourceRef            String?
+  priceReais           Int?
+  currency             String         @default("BRL")
+  privateAreaSqm       Int?
+  builtAreaSqm         Int?
+  lotAreaSqm           Int?
+  bedrooms             Int?
+  suites               Int?
+  bathrooms            Int?
+  parkingSpaces        Int?
+  furnished            Boolean?
+  solarOrientation     String?
+  ageLabel             String?
+  condominiumFeeReais  Int?
+  propertyTaxCents     Int?
+  contactPhone         String?
+  status               PropertyStatus @default(DRAFT)
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
 
-  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   experiences  Experience[]
+  media        PropertyMedia[]
 
+  @@unique([organizationId, sourceRef])
   @@index([organizationId])
+}
+
+model PropertyMedia {
+  id         String    @id @default(cuid())
+  propertyId String
+  kind       MediaKind
+  url        String
+  label      String?
+  sourceName String
+  sortOrder  Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
 }
 
 model Experience {
@@ -95,6 +140,8 @@ model Experience {
   property     Property          @relation(fields: [propertyId], references: [id], onDelete: Cascade)
   scenes       ExperienceScene[]
   events       AnalyticsEvent[]
+  profiles     BuyerProfile[]
+  routes       GeoRoute[]
 
   @@unique([organizationId, slug])
   @@index([organizationId])
@@ -135,7 +182,45 @@ model Place {
 
   experienceScene ExperienceScene @relation(fields: [experienceSceneId], references: [id], onDelete: Cascade)
 
+  @@unique([experienceSceneId, providerPlaceId])
   @@index([experienceSceneId])
+}
+
+model GeoRoute {
+  id              String   @id @default(cuid())
+  experienceId    String
+  kind            String
+  signature       String
+  provider        String
+  distanceMeters  Int
+  durationSeconds Int
+  coordinates     Json
+  createdAt       DateTime @default(now())
+
+  experience Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+
+  @@unique([experienceId, kind, signature])
+  @@index([experienceId])
+}
+
+model BuyerProfile {
+  id               String   @id @default(cuid())
+  organizationId   String
+  experienceId     String
+  shareToken       String   @unique
+  household        String
+  interests        Json
+  commuteLabel     String?
+  commuteLatitude  Float?
+  commuteLongitude Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  experience   Experience   @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId])
+  @@index([experienceId])
 }
 
 model AnalyticsEvent {

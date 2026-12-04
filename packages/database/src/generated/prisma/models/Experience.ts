@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model Experience
@@ -210,6 +210,8 @@ export type ExperienceWhereInput = {
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
   scenes?: Prisma.ExperienceSceneListRelationFilter
   events?: Prisma.AnalyticsEventListRelationFilter
+  profiles?: Prisma.BuyerProfileListRelationFilter
+  routes?: Prisma.GeoRouteListRelationFilter
 }
 
 export type ExperienceOrderByWithRelationInput = {
@@ -225,6 +227,8 @@ export type ExperienceOrderByWithRelationInput = {
   property?: Prisma.PropertyOrderByWithRelationInput
   scenes?: Prisma.ExperienceSceneOrderByRelationAggregateInput
   events?: Prisma.AnalyticsEventOrderByRelationAggregateInput
+  profiles?: Prisma.BuyerProfileOrderByRelationAggregateInput
+  routes?: Prisma.GeoRouteOrderByRelationAggregateInput
 }
 
 export type ExperienceWhereUniqueInput = Prisma.AtLeast<{
@@ -244,6 +248,8 @@ export type ExperienceWhereUniqueInput = Prisma.AtLeast<{
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
   scenes?: Prisma.ExperienceSceneListRelationFilter
   events?: Prisma.AnalyticsEventListRelationFilter
+  profiles?: Prisma.BuyerProfileListRelationFilter
+  routes?: Prisma.GeoRouteListRelationFilter
 }, "id" | "organizationId_slug">
 
 export type ExperienceOrderByWithAggregationInput = {
@@ -285,6 +291,8 @@ export type ExperienceCreateInput = {
   property: Prisma.PropertyCreateNestedOneWithoutExperiencesInput
   scenes?: Prisma.ExperienceSceneCreateNestedManyWithoutExperienceInput
   events?: Prisma.AnalyticsEventCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceUncheckedCreateInput = {
@@ -298,6 +306,8 @@ export type ExperienceUncheckedCreateInput = {
   updatedAt?: Date | string
   scenes?: Prisma.ExperienceSceneUncheckedCreateNestedManyWithoutExperienceInput
   events?: Prisma.AnalyticsEventUncheckedCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteUncheckedCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceUpdateInput = {
@@ -311,6 +321,8 @@ export type ExperienceUpdateInput = {
   property?: Prisma.PropertyUpdateOneRequiredWithoutExperiencesNestedInput
   scenes?: Prisma.ExperienceSceneUpdateManyWithoutExperienceNestedInput
   events?: Prisma.AnalyticsEventUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateInput = {
@@ -324,6 +336,8 @@ export type ExperienceUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scenes?: Prisma.ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput
   events?: Prisma.AnalyticsEventUncheckedUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUncheckedUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceCreateManyInput = {
@@ -512,6 +526,34 @@ export type ExperienceUpdateOneRequiredWithoutScenesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ExperienceUpdateToOneWithWhereWithoutScenesInput, Prisma.ExperienceUpdateWithoutScenesInput>, Prisma.ExperienceUncheckedUpdateWithoutScenesInput>
 }
 
+export type ExperienceCreateNestedOneWithoutRoutesInput = {
+  create?: Prisma.XOR<Prisma.ExperienceCreateWithoutRoutesInput, Prisma.ExperienceUncheckedCreateWithoutRoutesInput>
+  connectOrCreate?: Prisma.ExperienceCreateOrConnectWithoutRoutesInput
+  connect?: Prisma.ExperienceWhereUniqueInput
+}
+
+export type ExperienceUpdateOneRequiredWithoutRoutesNestedInput = {
+  create?: Prisma.XOR<Prisma.ExperienceCreateWithoutRoutesInput, Prisma.ExperienceUncheckedCreateWithoutRoutesInput>
+  connectOrCreate?: Prisma.ExperienceCreateOrConnectWithoutRoutesInput
+  upsert?: Prisma.ExperienceUpsertWithoutRoutesInput
+  connect?: Prisma.ExperienceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExperienceUpdateToOneWithWhereWithoutRoutesInput, Prisma.ExperienceUpdateWithoutRoutesInput>, Prisma.ExperienceUncheckedUpdateWithoutRoutesInput>
+}
+
+export type ExperienceCreateNestedOneWithoutProfilesInput = {
+  create?: Prisma.XOR<Prisma.ExperienceCreateWithoutProfilesInput, Prisma.ExperienceUncheckedCreateWithoutProfilesInput>
+  connectOrCreate?: Prisma.ExperienceCreateOrConnectWithoutProfilesInput
+  connect?: Prisma.ExperienceWhereUniqueInput
+}
+
+export type ExperienceUpdateOneRequiredWithoutProfilesNestedInput = {
+  create?: Prisma.XOR<Prisma.ExperienceCreateWithoutProfilesInput, Prisma.ExperienceUncheckedCreateWithoutProfilesInput>
+  connectOrCreate?: Prisma.ExperienceCreateOrConnectWithoutProfilesInput
+  upsert?: Prisma.ExperienceUpsertWithoutProfilesInput
+  connect?: Prisma.ExperienceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExperienceUpdateToOneWithWhereWithoutProfilesInput, Prisma.ExperienceUpdateWithoutProfilesInput>, Prisma.ExperienceUncheckedUpdateWithoutProfilesInput>
+}
+
 export type ExperienceCreateNestedOneWithoutEventsInput = {
   create?: Prisma.XOR<Prisma.ExperienceCreateWithoutEventsInput, Prisma.ExperienceUncheckedCreateWithoutEventsInput>
   connectOrCreate?: Prisma.ExperienceCreateOrConnectWithoutEventsInput
@@ -536,6 +578,8 @@ export type ExperienceCreateWithoutOrganizationInput = {
   property: Prisma.PropertyCreateNestedOneWithoutExperiencesInput
   scenes?: Prisma.ExperienceSceneCreateNestedManyWithoutExperienceInput
   events?: Prisma.AnalyticsEventCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceUncheckedCreateWithoutOrganizationInput = {
@@ -548,6 +592,8 @@ export type ExperienceUncheckedCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   scenes?: Prisma.ExperienceSceneUncheckedCreateNestedManyWithoutExperienceInput
   events?: Prisma.AnalyticsEventUncheckedCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteUncheckedCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceCreateOrConnectWithoutOrganizationInput = {
@@ -600,6 +646,8 @@ export type ExperienceCreateWithoutPropertyInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutExperiencesInput
   scenes?: Prisma.ExperienceSceneCreateNestedManyWithoutExperienceInput
   events?: Prisma.AnalyticsEventCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceUncheckedCreateWithoutPropertyInput = {
@@ -612,6 +660,8 @@ export type ExperienceUncheckedCreateWithoutPropertyInput = {
   updatedAt?: Date | string
   scenes?: Prisma.ExperienceSceneUncheckedCreateNestedManyWithoutExperienceInput
   events?: Prisma.AnalyticsEventUncheckedCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteUncheckedCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceCreateOrConnectWithoutPropertyInput = {
@@ -650,6 +700,8 @@ export type ExperienceCreateWithoutScenesInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutExperiencesInput
   property: Prisma.PropertyCreateNestedOneWithoutExperiencesInput
   events?: Prisma.AnalyticsEventCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceUncheckedCreateWithoutScenesInput = {
@@ -662,6 +714,8 @@ export type ExperienceUncheckedCreateWithoutScenesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.AnalyticsEventUncheckedCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteUncheckedCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceCreateOrConnectWithoutScenesInput = {
@@ -690,6 +744,8 @@ export type ExperienceUpdateWithoutScenesInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutExperiencesNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutExperiencesNestedInput
   events?: Prisma.AnalyticsEventUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateWithoutScenesInput = {
@@ -702,6 +758,152 @@ export type ExperienceUncheckedUpdateWithoutScenesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AnalyticsEventUncheckedUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUncheckedUpdateManyWithoutExperienceNestedInput
+}
+
+export type ExperienceCreateWithoutRoutesInput = {
+  id?: string
+  title: string
+  slug: string
+  status?: $Enums.ExperienceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutExperiencesInput
+  property: Prisma.PropertyCreateNestedOneWithoutExperiencesInput
+  scenes?: Prisma.ExperienceSceneCreateNestedManyWithoutExperienceInput
+  events?: Prisma.AnalyticsEventCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutExperienceInput
+}
+
+export type ExperienceUncheckedCreateWithoutRoutesInput = {
+  id?: string
+  organizationId: string
+  propertyId: string
+  title: string
+  slug: string
+  status?: $Enums.ExperienceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scenes?: Prisma.ExperienceSceneUncheckedCreateNestedManyWithoutExperienceInput
+  events?: Prisma.AnalyticsEventUncheckedCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutExperienceInput
+}
+
+export type ExperienceCreateOrConnectWithoutRoutesInput = {
+  where: Prisma.ExperienceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExperienceCreateWithoutRoutesInput, Prisma.ExperienceUncheckedCreateWithoutRoutesInput>
+}
+
+export type ExperienceUpsertWithoutRoutesInput = {
+  update: Prisma.XOR<Prisma.ExperienceUpdateWithoutRoutesInput, Prisma.ExperienceUncheckedUpdateWithoutRoutesInput>
+  create: Prisma.XOR<Prisma.ExperienceCreateWithoutRoutesInput, Prisma.ExperienceUncheckedCreateWithoutRoutesInput>
+  where?: Prisma.ExperienceWhereInput
+}
+
+export type ExperienceUpdateToOneWithWhereWithoutRoutesInput = {
+  where?: Prisma.ExperienceWhereInput
+  data: Prisma.XOR<Prisma.ExperienceUpdateWithoutRoutesInput, Prisma.ExperienceUncheckedUpdateWithoutRoutesInput>
+}
+
+export type ExperienceUpdateWithoutRoutesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExperienceStatusFieldUpdateOperationsInput | $Enums.ExperienceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutExperiencesNestedInput
+  property?: Prisma.PropertyUpdateOneRequiredWithoutExperiencesNestedInput
+  scenes?: Prisma.ExperienceSceneUpdateManyWithoutExperienceNestedInput
+  events?: Prisma.AnalyticsEventUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutExperienceNestedInput
+}
+
+export type ExperienceUncheckedUpdateWithoutRoutesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExperienceStatusFieldUpdateOperationsInput | $Enums.ExperienceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scenes?: Prisma.ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput
+  events?: Prisma.AnalyticsEventUncheckedUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutExperienceNestedInput
+}
+
+export type ExperienceCreateWithoutProfilesInput = {
+  id?: string
+  title: string
+  slug: string
+  status?: $Enums.ExperienceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutExperiencesInput
+  property: Prisma.PropertyCreateNestedOneWithoutExperiencesInput
+  scenes?: Prisma.ExperienceSceneCreateNestedManyWithoutExperienceInput
+  events?: Prisma.AnalyticsEventCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteCreateNestedManyWithoutExperienceInput
+}
+
+export type ExperienceUncheckedCreateWithoutProfilesInput = {
+  id?: string
+  organizationId: string
+  propertyId: string
+  title: string
+  slug: string
+  status?: $Enums.ExperienceStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  scenes?: Prisma.ExperienceSceneUncheckedCreateNestedManyWithoutExperienceInput
+  events?: Prisma.AnalyticsEventUncheckedCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteUncheckedCreateNestedManyWithoutExperienceInput
+}
+
+export type ExperienceCreateOrConnectWithoutProfilesInput = {
+  where: Prisma.ExperienceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExperienceCreateWithoutProfilesInput, Prisma.ExperienceUncheckedCreateWithoutProfilesInput>
+}
+
+export type ExperienceUpsertWithoutProfilesInput = {
+  update: Prisma.XOR<Prisma.ExperienceUpdateWithoutProfilesInput, Prisma.ExperienceUncheckedUpdateWithoutProfilesInput>
+  create: Prisma.XOR<Prisma.ExperienceCreateWithoutProfilesInput, Prisma.ExperienceUncheckedCreateWithoutProfilesInput>
+  where?: Prisma.ExperienceWhereInput
+}
+
+export type ExperienceUpdateToOneWithWhereWithoutProfilesInput = {
+  where?: Prisma.ExperienceWhereInput
+  data: Prisma.XOR<Prisma.ExperienceUpdateWithoutProfilesInput, Prisma.ExperienceUncheckedUpdateWithoutProfilesInput>
+}
+
+export type ExperienceUpdateWithoutProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExperienceStatusFieldUpdateOperationsInput | $Enums.ExperienceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutExperiencesNestedInput
+  property?: Prisma.PropertyUpdateOneRequiredWithoutExperiencesNestedInput
+  scenes?: Prisma.ExperienceSceneUpdateManyWithoutExperienceNestedInput
+  events?: Prisma.AnalyticsEventUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUpdateManyWithoutExperienceNestedInput
+}
+
+export type ExperienceUncheckedUpdateWithoutProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumExperienceStatusFieldUpdateOperationsInput | $Enums.ExperienceStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scenes?: Prisma.ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput
+  events?: Prisma.AnalyticsEventUncheckedUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUncheckedUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceCreateWithoutEventsInput = {
@@ -714,6 +916,8 @@ export type ExperienceCreateWithoutEventsInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutExperiencesInput
   property: Prisma.PropertyCreateNestedOneWithoutExperiencesInput
   scenes?: Prisma.ExperienceSceneCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceUncheckedCreateWithoutEventsInput = {
@@ -726,6 +930,8 @@ export type ExperienceUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   scenes?: Prisma.ExperienceSceneUncheckedCreateNestedManyWithoutExperienceInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutExperienceInput
+  routes?: Prisma.GeoRouteUncheckedCreateNestedManyWithoutExperienceInput
 }
 
 export type ExperienceCreateOrConnectWithoutEventsInput = {
@@ -754,6 +960,8 @@ export type ExperienceUpdateWithoutEventsInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutExperiencesNestedInput
   property?: Prisma.PropertyUpdateOneRequiredWithoutExperiencesNestedInput
   scenes?: Prisma.ExperienceSceneUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateWithoutEventsInput = {
@@ -766,6 +974,8 @@ export type ExperienceUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scenes?: Prisma.ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUncheckedUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceCreateManyOrganizationInput = {
@@ -788,6 +998,8 @@ export type ExperienceUpdateWithoutOrganizationInput = {
   property?: Prisma.PropertyUpdateOneRequiredWithoutExperiencesNestedInput
   scenes?: Prisma.ExperienceSceneUpdateManyWithoutExperienceNestedInput
   events?: Prisma.AnalyticsEventUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateWithoutOrganizationInput = {
@@ -800,6 +1012,8 @@ export type ExperienceUncheckedUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scenes?: Prisma.ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput
   events?: Prisma.AnalyticsEventUncheckedUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUncheckedUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateManyWithoutOrganizationInput = {
@@ -832,6 +1046,8 @@ export type ExperienceUpdateWithoutPropertyInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutExperiencesNestedInput
   scenes?: Prisma.ExperienceSceneUpdateManyWithoutExperienceNestedInput
   events?: Prisma.AnalyticsEventUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateWithoutPropertyInput = {
@@ -844,6 +1060,8 @@ export type ExperienceUncheckedUpdateWithoutPropertyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   scenes?: Prisma.ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput
   events?: Prisma.AnalyticsEventUncheckedUpdateManyWithoutExperienceNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutExperienceNestedInput
+  routes?: Prisma.GeoRouteUncheckedUpdateManyWithoutExperienceNestedInput
 }
 
 export type ExperienceUncheckedUpdateManyWithoutPropertyInput = {
@@ -864,11 +1082,15 @@ export type ExperienceUncheckedUpdateManyWithoutPropertyInput = {
 export type ExperienceCountOutputType = {
   scenes: number
   events: number
+  profiles: number
+  routes: number
 }
 
 export type ExperienceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scenes?: boolean | ExperienceCountOutputTypeCountScenesArgs
   events?: boolean | ExperienceCountOutputTypeCountEventsArgs
+  profiles?: boolean | ExperienceCountOutputTypeCountProfilesArgs
+  routes?: boolean | ExperienceCountOutputTypeCountRoutesArgs
 }
 
 /**
@@ -895,6 +1117,20 @@ export type ExperienceCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.AnalyticsEventWhereInput
 }
 
+/**
+ * ExperienceCountOutputType without action
+ */
+export type ExperienceCountOutputTypeCountProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BuyerProfileWhereInput
+}
+
+/**
+ * ExperienceCountOutputType without action
+ */
+export type ExperienceCountOutputTypeCountRoutesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GeoRouteWhereInput
+}
+
 
 export type ExperienceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -909,6 +1145,8 @@ export type ExperienceSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
   scenes?: boolean | Prisma.Experience$scenesArgs<ExtArgs>
   events?: boolean | Prisma.Experience$eventsArgs<ExtArgs>
+  profiles?: boolean | Prisma.Experience$profilesArgs<ExtArgs>
+  routes?: boolean | Prisma.Experience$routesArgs<ExtArgs>
   _count?: boolean | Prisma.ExperienceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["experience"]>
 
@@ -955,6 +1193,8 @@ export type ExperienceInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
   scenes?: boolean | Prisma.Experience$scenesArgs<ExtArgs>
   events?: boolean | Prisma.Experience$eventsArgs<ExtArgs>
+  profiles?: boolean | Prisma.Experience$profilesArgs<ExtArgs>
+  routes?: boolean | Prisma.Experience$routesArgs<ExtArgs>
   _count?: boolean | Prisma.ExperienceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExperienceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -973,6 +1213,8 @@ export type $ExperiencePayload<ExtArgs extends runtime.Types.Extensions.Internal
     property: Prisma.$PropertyPayload<ExtArgs>
     scenes: Prisma.$ExperienceScenePayload<ExtArgs>[]
     events: Prisma.$AnalyticsEventPayload<ExtArgs>[]
+    profiles: Prisma.$BuyerProfilePayload<ExtArgs>[]
+    routes: Prisma.$GeoRoutePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1381,6 +1623,8 @@ export interface Prisma__ExperienceClient<T, Null = never, ExtArgs extends runti
   property<T extends Prisma.PropertyDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PropertyDefaultArgs<ExtArgs>>): Prisma.Prisma__PropertyClient<runtime.Types.Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   scenes<T extends Prisma.Experience$scenesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Experience$scenesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExperienceScenePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   events<T extends Prisma.Experience$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Experience$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnalyticsEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  profiles<T extends Prisma.Experience$profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Experience$profilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuyerProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  routes<T extends Prisma.Experience$routesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Experience$routesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GeoRoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1864,6 +2108,54 @@ export type Experience$eventsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AnalyticsEventScalarFieldEnum | Prisma.AnalyticsEventScalarFieldEnum[]
+}
+
+/**
+ * Experience.profiles
+ */
+export type Experience$profilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuyerProfile
+   */
+  select?: Prisma.BuyerProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuyerProfile
+   */
+  omit?: Prisma.BuyerProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuyerProfileInclude<ExtArgs> | null
+  where?: Prisma.BuyerProfileWhereInput
+  orderBy?: Prisma.BuyerProfileOrderByWithRelationInput | Prisma.BuyerProfileOrderByWithRelationInput[]
+  cursor?: Prisma.BuyerProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BuyerProfileScalarFieldEnum | Prisma.BuyerProfileScalarFieldEnum[]
+}
+
+/**
+ * Experience.routes
+ */
+export type Experience$routesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the GeoRoute
+   */
+  select?: Prisma.GeoRouteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the GeoRoute
+   */
+  omit?: Prisma.GeoRouteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GeoRouteInclude<ExtArgs> | null
+  where?: Prisma.GeoRouteWhereInput
+  orderBy?: Prisma.GeoRouteOrderByWithRelationInput | Prisma.GeoRouteOrderByWithRelationInput[]
+  cursor?: Prisma.GeoRouteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GeoRouteScalarFieldEnum | Prisma.GeoRouteScalarFieldEnum[]
 }
 
 /**

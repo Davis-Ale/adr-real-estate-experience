@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model Place
@@ -296,6 +296,7 @@ export type PlaceOrderByWithRelationInput = {
 
 export type PlaceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  experienceSceneId_providerPlaceId?: Prisma.PlaceExperienceSceneIdProviderPlaceIdCompoundUniqueInput
   AND?: Prisma.PlaceWhereInput | Prisma.PlaceWhereInput[]
   OR?: Prisma.PlaceWhereInput[]
   NOT?: Prisma.PlaceWhereInput | Prisma.PlaceWhereInput[]
@@ -310,7 +311,7 @@ export type PlaceWhereUniqueInput = Prisma.AtLeast<{
   durationSeconds?: Prisma.IntNullableFilter<"Place"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Place"> | Date | string
   experienceScene?: Prisma.XOR<Prisma.ExperienceSceneScalarRelationFilter, Prisma.ExperienceSceneWhereInput>
-}, "id">
+}, "id" | "experienceSceneId_providerPlaceId">
 
 export type PlaceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -455,6 +456,11 @@ export type PlaceOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type PlaceExperienceSceneIdProviderPlaceIdCompoundUniqueInput = {
+  experienceSceneId: string
+  providerPlaceId: string
+}
+
 export type PlaceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   experienceSceneId?: Prisma.SortOrder
@@ -555,14 +561,6 @@ export type PlaceUncheckedUpdateManyWithoutExperienceSceneNestedInput = {
 
 export type FloatFieldUpdateOperationsInput = {
   set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
   increment?: number
   decrement?: number
   multiply?: number

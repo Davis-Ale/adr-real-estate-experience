@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model Property
@@ -29,11 +29,31 @@ export type AggregateProperty = {
 export type PropertyAvgAggregateOutputType = {
   latitude: number | null
   longitude: number | null
+  priceReais: number | null
+  privateAreaSqm: number | null
+  builtAreaSqm: number | null
+  lotAreaSqm: number | null
+  bedrooms: number | null
+  suites: number | null
+  bathrooms: number | null
+  parkingSpaces: number | null
+  condominiumFeeReais: number | null
+  propertyTaxCents: number | null
 }
 
 export type PropertySumAggregateOutputType = {
   latitude: number | null
   longitude: number | null
+  priceReais: number | null
+  privateAreaSqm: number | null
+  builtAreaSqm: number | null
+  lotAreaSqm: number | null
+  bedrooms: number | null
+  suites: number | null
+  bathrooms: number | null
+  parkingSpaces: number | null
+  condominiumFeeReais: number | null
+  propertyTaxCents: number | null
 }
 
 export type PropertyMinAggregateOutputType = {
@@ -41,11 +61,32 @@ export type PropertyMinAggregateOutputType = {
   organizationId: string | null
   title: string | null
   address: string | null
+  neighborhood: string | null
   city: string | null
   state: string | null
   country: string | null
   latitude: number | null
   longitude: number | null
+  locationSource: string | null
+  condominiumName: string | null
+  sourceName: string | null
+  sourceUrl: string | null
+  sourceRef: string | null
+  priceReais: number | null
+  currency: string | null
+  privateAreaSqm: number | null
+  builtAreaSqm: number | null
+  lotAreaSqm: number | null
+  bedrooms: number | null
+  suites: number | null
+  bathrooms: number | null
+  parkingSpaces: number | null
+  furnished: boolean | null
+  solarOrientation: string | null
+  ageLabel: string | null
+  condominiumFeeReais: number | null
+  propertyTaxCents: number | null
+  contactPhone: string | null
   status: $Enums.PropertyStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -56,11 +97,32 @@ export type PropertyMaxAggregateOutputType = {
   organizationId: string | null
   title: string | null
   address: string | null
+  neighborhood: string | null
   city: string | null
   state: string | null
   country: string | null
   latitude: number | null
   longitude: number | null
+  locationSource: string | null
+  condominiumName: string | null
+  sourceName: string | null
+  sourceUrl: string | null
+  sourceRef: string | null
+  priceReais: number | null
+  currency: string | null
+  privateAreaSqm: number | null
+  builtAreaSqm: number | null
+  lotAreaSqm: number | null
+  bedrooms: number | null
+  suites: number | null
+  bathrooms: number | null
+  parkingSpaces: number | null
+  furnished: boolean | null
+  solarOrientation: string | null
+  ageLabel: string | null
+  condominiumFeeReais: number | null
+  propertyTaxCents: number | null
+  contactPhone: string | null
   status: $Enums.PropertyStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -71,11 +133,32 @@ export type PropertyCountAggregateOutputType = {
   organizationId: number
   title: number
   address: number
+  neighborhood: number
   city: number
   state: number
   country: number
   latitude: number
   longitude: number
+  locationSource: number
+  condominiumName: number
+  sourceName: number
+  sourceUrl: number
+  sourceRef: number
+  priceReais: number
+  currency: number
+  privateAreaSqm: number
+  builtAreaSqm: number
+  lotAreaSqm: number
+  bedrooms: number
+  suites: number
+  bathrooms: number
+  parkingSpaces: number
+  furnished: number
+  solarOrientation: number
+  ageLabel: number
+  condominiumFeeReais: number
+  propertyTaxCents: number
+  contactPhone: number
   status: number
   createdAt: number
   updatedAt: number
@@ -86,11 +169,31 @@ export type PropertyCountAggregateOutputType = {
 export type PropertyAvgAggregateInputType = {
   latitude?: true
   longitude?: true
+  priceReais?: true
+  privateAreaSqm?: true
+  builtAreaSqm?: true
+  lotAreaSqm?: true
+  bedrooms?: true
+  suites?: true
+  bathrooms?: true
+  parkingSpaces?: true
+  condominiumFeeReais?: true
+  propertyTaxCents?: true
 }
 
 export type PropertySumAggregateInputType = {
   latitude?: true
   longitude?: true
+  priceReais?: true
+  privateAreaSqm?: true
+  builtAreaSqm?: true
+  lotAreaSqm?: true
+  bedrooms?: true
+  suites?: true
+  bathrooms?: true
+  parkingSpaces?: true
+  condominiumFeeReais?: true
+  propertyTaxCents?: true
 }
 
 export type PropertyMinAggregateInputType = {
@@ -98,11 +201,32 @@ export type PropertyMinAggregateInputType = {
   organizationId?: true
   title?: true
   address?: true
+  neighborhood?: true
   city?: true
   state?: true
   country?: true
   latitude?: true
   longitude?: true
+  locationSource?: true
+  condominiumName?: true
+  sourceName?: true
+  sourceUrl?: true
+  sourceRef?: true
+  priceReais?: true
+  currency?: true
+  privateAreaSqm?: true
+  builtAreaSqm?: true
+  lotAreaSqm?: true
+  bedrooms?: true
+  suites?: true
+  bathrooms?: true
+  parkingSpaces?: true
+  furnished?: true
+  solarOrientation?: true
+  ageLabel?: true
+  condominiumFeeReais?: true
+  propertyTaxCents?: true
+  contactPhone?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -113,11 +237,32 @@ export type PropertyMaxAggregateInputType = {
   organizationId?: true
   title?: true
   address?: true
+  neighborhood?: true
   city?: true
   state?: true
   country?: true
   latitude?: true
   longitude?: true
+  locationSource?: true
+  condominiumName?: true
+  sourceName?: true
+  sourceUrl?: true
+  sourceRef?: true
+  priceReais?: true
+  currency?: true
+  privateAreaSqm?: true
+  builtAreaSqm?: true
+  lotAreaSqm?: true
+  bedrooms?: true
+  suites?: true
+  bathrooms?: true
+  parkingSpaces?: true
+  furnished?: true
+  solarOrientation?: true
+  ageLabel?: true
+  condominiumFeeReais?: true
+  propertyTaxCents?: true
+  contactPhone?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -128,11 +273,32 @@ export type PropertyCountAggregateInputType = {
   organizationId?: true
   title?: true
   address?: true
+  neighborhood?: true
   city?: true
   state?: true
   country?: true
   latitude?: true
   longitude?: true
+  locationSource?: true
+  condominiumName?: true
+  sourceName?: true
+  sourceUrl?: true
+  sourceRef?: true
+  priceReais?: true
+  currency?: true
+  privateAreaSqm?: true
+  builtAreaSqm?: true
+  lotAreaSqm?: true
+  bedrooms?: true
+  suites?: true
+  bathrooms?: true
+  parkingSpaces?: true
+  furnished?: true
+  solarOrientation?: true
+  ageLabel?: true
+  condominiumFeeReais?: true
+  propertyTaxCents?: true
+  contactPhone?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -230,11 +396,32 @@ export type PropertyGroupByOutputType = {
   organizationId: string
   title: string
   address: string
+  neighborhood: string | null
   city: string
   state: string
   country: string
   latitude: number | null
   longitude: number | null
+  locationSource: string | null
+  condominiumName: string | null
+  sourceName: string | null
+  sourceUrl: string | null
+  sourceRef: string | null
+  priceReais: number | null
+  currency: string
+  privateAreaSqm: number | null
+  builtAreaSqm: number | null
+  lotAreaSqm: number | null
+  bedrooms: number | null
+  suites: number | null
+  bathrooms: number | null
+  parkingSpaces: number | null
+  furnished: boolean | null
+  solarOrientation: string | null
+  ageLabel: string | null
+  condominiumFeeReais: number | null
+  propertyTaxCents: number | null
+  contactPhone: string | null
   status: $Enums.PropertyStatus
   createdAt: Date
   updatedAt: Date
@@ -268,16 +455,38 @@ export type PropertyWhereInput = {
   organizationId?: Prisma.StringFilter<"Property"> | string
   title?: Prisma.StringFilter<"Property"> | string
   address?: Prisma.StringFilter<"Property"> | string
+  neighborhood?: Prisma.StringNullableFilter<"Property"> | string | null
   city?: Prisma.StringFilter<"Property"> | string
   state?: Prisma.StringFilter<"Property"> | string
   country?: Prisma.StringFilter<"Property"> | string
   latitude?: Prisma.FloatNullableFilter<"Property"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Property"> | number | null
+  locationSource?: Prisma.StringNullableFilter<"Property"> | string | null
+  condominiumName?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceName?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceRef?: Prisma.StringNullableFilter<"Property"> | string | null
+  priceReais?: Prisma.IntNullableFilter<"Property"> | number | null
+  currency?: Prisma.StringFilter<"Property"> | string
+  privateAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  builtAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  lotAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  bedrooms?: Prisma.IntNullableFilter<"Property"> | number | null
+  suites?: Prisma.IntNullableFilter<"Property"> | number | null
+  bathrooms?: Prisma.IntNullableFilter<"Property"> | number | null
+  parkingSpaces?: Prisma.IntNullableFilter<"Property"> | number | null
+  furnished?: Prisma.BoolNullableFilter<"Property"> | boolean | null
+  solarOrientation?: Prisma.StringNullableFilter<"Property"> | string | null
+  ageLabel?: Prisma.StringNullableFilter<"Property"> | string | null
+  condominiumFeeReais?: Prisma.IntNullableFilter<"Property"> | number | null
+  propertyTaxCents?: Prisma.IntNullableFilter<"Property"> | number | null
+  contactPhone?: Prisma.StringNullableFilter<"Property"> | string | null
   status?: Prisma.EnumPropertyStatusFilter<"Property"> | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   experiences?: Prisma.ExperienceListRelationFilter
+  media?: Prisma.PropertyMediaListRelationFilter
 }
 
 export type PropertyOrderByWithRelationInput = {
@@ -285,48 +494,114 @@ export type PropertyOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  locationSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  condominiumName?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceName?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceReais?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
+  bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
+  suites?: Prisma.SortOrderInput | Prisma.SortOrder
+  bathrooms?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrderInput | Prisma.SortOrder
+  furnished?: Prisma.SortOrderInput | Prisma.SortOrder
+  solarOrientation?: Prisma.SortOrderInput | Prisma.SortOrder
+  ageLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrderInput | Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   experiences?: Prisma.ExperienceOrderByRelationAggregateInput
+  media?: Prisma.PropertyMediaOrderByRelationAggregateInput
 }
 
 export type PropertyWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  organizationId_sourceRef?: Prisma.PropertyOrganizationIdSourceRefCompoundUniqueInput
   AND?: Prisma.PropertyWhereInput | Prisma.PropertyWhereInput[]
   OR?: Prisma.PropertyWhereInput[]
   NOT?: Prisma.PropertyWhereInput | Prisma.PropertyWhereInput[]
   organizationId?: Prisma.StringFilter<"Property"> | string
   title?: Prisma.StringFilter<"Property"> | string
   address?: Prisma.StringFilter<"Property"> | string
+  neighborhood?: Prisma.StringNullableFilter<"Property"> | string | null
   city?: Prisma.StringFilter<"Property"> | string
   state?: Prisma.StringFilter<"Property"> | string
   country?: Prisma.StringFilter<"Property"> | string
   latitude?: Prisma.FloatNullableFilter<"Property"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Property"> | number | null
+  locationSource?: Prisma.StringNullableFilter<"Property"> | string | null
+  condominiumName?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceName?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceRef?: Prisma.StringNullableFilter<"Property"> | string | null
+  priceReais?: Prisma.IntNullableFilter<"Property"> | number | null
+  currency?: Prisma.StringFilter<"Property"> | string
+  privateAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  builtAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  lotAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  bedrooms?: Prisma.IntNullableFilter<"Property"> | number | null
+  suites?: Prisma.IntNullableFilter<"Property"> | number | null
+  bathrooms?: Prisma.IntNullableFilter<"Property"> | number | null
+  parkingSpaces?: Prisma.IntNullableFilter<"Property"> | number | null
+  furnished?: Prisma.BoolNullableFilter<"Property"> | boolean | null
+  solarOrientation?: Prisma.StringNullableFilter<"Property"> | string | null
+  ageLabel?: Prisma.StringNullableFilter<"Property"> | string | null
+  condominiumFeeReais?: Prisma.IntNullableFilter<"Property"> | number | null
+  propertyTaxCents?: Prisma.IntNullableFilter<"Property"> | number | null
+  contactPhone?: Prisma.StringNullableFilter<"Property"> | string | null
   status?: Prisma.EnumPropertyStatusFilter<"Property"> | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   experiences?: Prisma.ExperienceListRelationFilter
-}, "id">
+  media?: Prisma.PropertyMediaListRelationFilter
+}, "id" | "organizationId_sourceRef">
 
 export type PropertyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  locationSource?: Prisma.SortOrderInput | Prisma.SortOrder
+  condominiumName?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceName?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourceRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceReais?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrderInput | Prisma.SortOrder
+  bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
+  suites?: Prisma.SortOrderInput | Prisma.SortOrder
+  bathrooms?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrderInput | Prisma.SortOrder
+  furnished?: Prisma.SortOrderInput | Prisma.SortOrder
+  solarOrientation?: Prisma.SortOrderInput | Prisma.SortOrder
+  ageLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrderInput | Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrderInput | Prisma.SortOrder
+  contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -345,11 +620,32 @@ export type PropertyScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.StringWithAggregatesFilter<"Property"> | string
   title?: Prisma.StringWithAggregatesFilter<"Property"> | string
   address?: Prisma.StringWithAggregatesFilter<"Property"> | string
+  neighborhood?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   city?: Prisma.StringWithAggregatesFilter<"Property"> | string
   state?: Prisma.StringWithAggregatesFilter<"Property"> | string
   country?: Prisma.StringWithAggregatesFilter<"Property"> | string
   latitude?: Prisma.FloatNullableWithAggregatesFilter<"Property"> | number | null
   longitude?: Prisma.FloatNullableWithAggregatesFilter<"Property"> | number | null
+  locationSource?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  condominiumName?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  sourceName?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  sourceUrl?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  sourceRef?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  priceReais?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  currency?: Prisma.StringWithAggregatesFilter<"Property"> | string
+  privateAreaSqm?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  builtAreaSqm?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  lotAreaSqm?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  bedrooms?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  suites?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  bathrooms?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  parkingSpaces?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  furnished?: Prisma.BoolNullableWithAggregatesFilter<"Property"> | boolean | null
+  solarOrientation?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  ageLabel?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
+  condominiumFeeReais?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  propertyTaxCents?: Prisma.IntNullableWithAggregatesFilter<"Property"> | number | null
+  contactPhone?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   status?: Prisma.EnumPropertyStatusWithAggregatesFilter<"Property"> | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Property"> | Date | string
@@ -359,16 +655,38 @@ export type PropertyCreateInput = {
   id?: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPropertiesInput
   experiences?: Prisma.ExperienceCreateNestedManyWithoutPropertyInput
+  media?: Prisma.PropertyMediaCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateInput = {
@@ -376,31 +694,75 @@ export type PropertyUncheckedCreateInput = {
   organizationId: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutPropertyInput
+  media?: Prisma.PropertyMediaUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPropertiesNestedInput
   experiences?: Prisma.ExperienceUpdateManyWithoutPropertyNestedInput
+  media?: Prisma.PropertyMediaUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateInput = {
@@ -408,15 +770,37 @@ export type PropertyUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutPropertyNestedInput
+  media?: Prisma.PropertyMediaUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyCreateManyInput = {
@@ -424,11 +808,32 @@ export type PropertyCreateManyInput = {
   organizationId: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -438,11 +843,32 @@ export type PropertyUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -453,11 +879,32 @@ export type PropertyUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -473,16 +920,42 @@ export type PropertyOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type PropertyOrganizationIdSourceRefCompoundUniqueInput = {
+  organizationId: string
+  sourceRef: string
+}
+
 export type PropertyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  locationSource?: Prisma.SortOrder
+  condominiumName?: Prisma.SortOrder
+  sourceName?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  sourceRef?: Prisma.SortOrder
+  priceReais?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  suites?: Prisma.SortOrder
+  bathrooms?: Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrder
+  furnished?: Prisma.SortOrder
+  solarOrientation?: Prisma.SortOrder
+  ageLabel?: Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -491,6 +964,16 @@ export type PropertyCountOrderByAggregateInput = {
 export type PropertyAvgOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  priceReais?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  suites?: Prisma.SortOrder
+  bathrooms?: Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrder
 }
 
 export type PropertyMaxOrderByAggregateInput = {
@@ -498,11 +981,32 @@ export type PropertyMaxOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  locationSource?: Prisma.SortOrder
+  condominiumName?: Prisma.SortOrder
+  sourceName?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  sourceRef?: Prisma.SortOrder
+  priceReais?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  suites?: Prisma.SortOrder
+  bathrooms?: Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrder
+  furnished?: Prisma.SortOrder
+  solarOrientation?: Prisma.SortOrder
+  ageLabel?: Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -513,11 +1017,32 @@ export type PropertyMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
   city?: Prisma.SortOrder
   state?: Prisma.SortOrder
   country?: Prisma.SortOrder
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  locationSource?: Prisma.SortOrder
+  condominiumName?: Prisma.SortOrder
+  sourceName?: Prisma.SortOrder
+  sourceUrl?: Prisma.SortOrder
+  sourceRef?: Prisma.SortOrder
+  priceReais?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  suites?: Prisma.SortOrder
+  bathrooms?: Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrder
+  furnished?: Prisma.SortOrder
+  solarOrientation?: Prisma.SortOrder
+  ageLabel?: Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrder
+  contactPhone?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -526,6 +1051,16 @@ export type PropertyMinOrderByAggregateInput = {
 export type PropertySumOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  priceReais?: Prisma.SortOrder
+  privateAreaSqm?: Prisma.SortOrder
+  builtAreaSqm?: Prisma.SortOrder
+  lotAreaSqm?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  suites?: Prisma.SortOrder
+  bathrooms?: Prisma.SortOrder
+  parkingSpaces?: Prisma.SortOrder
+  condominiumFeeReais?: Prisma.SortOrder
+  propertyTaxCents?: Prisma.SortOrder
 }
 
 export type PropertyScalarRelationFilter = {
@@ -583,8 +1118,34 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type NullableBoolFieldUpdateOperationsInput = {
+  set?: boolean | null
+}
+
 export type EnumPropertyStatusFieldUpdateOperationsInput = {
   set?: $Enums.PropertyStatus
+}
+
+export type PropertyCreateNestedOneWithoutMediaInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutMediaInput, Prisma.PropertyUncheckedCreateWithoutMediaInput>
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutMediaInput
+  connect?: Prisma.PropertyWhereUniqueInput
+}
+
+export type PropertyUpdateOneRequiredWithoutMediaNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutMediaInput, Prisma.PropertyUncheckedCreateWithoutMediaInput>
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutMediaInput
+  upsert?: Prisma.PropertyUpsertWithoutMediaInput
+  connect?: Prisma.PropertyWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PropertyUpdateToOneWithWhereWithoutMediaInput, Prisma.PropertyUpdateWithoutMediaInput>, Prisma.PropertyUncheckedUpdateWithoutMediaInput>
 }
 
 export type PropertyCreateNestedOneWithoutExperiencesInput = {
@@ -605,30 +1166,74 @@ export type PropertyCreateWithoutOrganizationInput = {
   id?: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   experiences?: Prisma.ExperienceCreateNestedManyWithoutPropertyInput
+  media?: Prisma.PropertyMediaCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutOrganizationInput = {
   id?: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutPropertyInput
+  media?: Prisma.PropertyMediaUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutOrganizationInput = {
@@ -665,29 +1270,236 @@ export type PropertyScalarWhereInput = {
   organizationId?: Prisma.StringFilter<"Property"> | string
   title?: Prisma.StringFilter<"Property"> | string
   address?: Prisma.StringFilter<"Property"> | string
+  neighborhood?: Prisma.StringNullableFilter<"Property"> | string | null
   city?: Prisma.StringFilter<"Property"> | string
   state?: Prisma.StringFilter<"Property"> | string
   country?: Prisma.StringFilter<"Property"> | string
   latitude?: Prisma.FloatNullableFilter<"Property"> | number | null
   longitude?: Prisma.FloatNullableFilter<"Property"> | number | null
+  locationSource?: Prisma.StringNullableFilter<"Property"> | string | null
+  condominiumName?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceName?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceUrl?: Prisma.StringNullableFilter<"Property"> | string | null
+  sourceRef?: Prisma.StringNullableFilter<"Property"> | string | null
+  priceReais?: Prisma.IntNullableFilter<"Property"> | number | null
+  currency?: Prisma.StringFilter<"Property"> | string
+  privateAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  builtAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  lotAreaSqm?: Prisma.IntNullableFilter<"Property"> | number | null
+  bedrooms?: Prisma.IntNullableFilter<"Property"> | number | null
+  suites?: Prisma.IntNullableFilter<"Property"> | number | null
+  bathrooms?: Prisma.IntNullableFilter<"Property"> | number | null
+  parkingSpaces?: Prisma.IntNullableFilter<"Property"> | number | null
+  furnished?: Prisma.BoolNullableFilter<"Property"> | boolean | null
+  solarOrientation?: Prisma.StringNullableFilter<"Property"> | string | null
+  ageLabel?: Prisma.StringNullableFilter<"Property"> | string | null
+  condominiumFeeReais?: Prisma.IntNullableFilter<"Property"> | number | null
+  propertyTaxCents?: Prisma.IntNullableFilter<"Property"> | number | null
+  contactPhone?: Prisma.StringNullableFilter<"Property"> | string | null
   status?: Prisma.EnumPropertyStatusFilter<"Property"> | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Property"> | Date | string
+}
+
+export type PropertyCreateWithoutMediaInput = {
+  id?: string
+  title: string
+  address: string
+  neighborhood?: string | null
+  city: string
+  state: string
+  country?: string
+  latitude?: number | null
+  longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
+  status?: $Enums.PropertyStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutPropertiesInput
+  experiences?: Prisma.ExperienceCreateNestedManyWithoutPropertyInput
+}
+
+export type PropertyUncheckedCreateWithoutMediaInput = {
+  id?: string
+  organizationId: string
+  title: string
+  address: string
+  neighborhood?: string | null
+  city: string
+  state: string
+  country?: string
+  latitude?: number | null
+  longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
+  status?: $Enums.PropertyStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutPropertyInput
+}
+
+export type PropertyCreateOrConnectWithoutMediaInput = {
+  where: Prisma.PropertyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PropertyCreateWithoutMediaInput, Prisma.PropertyUncheckedCreateWithoutMediaInput>
+}
+
+export type PropertyUpsertWithoutMediaInput = {
+  update: Prisma.XOR<Prisma.PropertyUpdateWithoutMediaInput, Prisma.PropertyUncheckedUpdateWithoutMediaInput>
+  create: Prisma.XOR<Prisma.PropertyCreateWithoutMediaInput, Prisma.PropertyUncheckedCreateWithoutMediaInput>
+  where?: Prisma.PropertyWhereInput
+}
+
+export type PropertyUpdateToOneWithWhereWithoutMediaInput = {
+  where?: Prisma.PropertyWhereInput
+  data: Prisma.XOR<Prisma.PropertyUpdateWithoutMediaInput, Prisma.PropertyUncheckedUpdateWithoutMediaInput>
+}
+
+export type PropertyUpdateWithoutMediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPropertiesNestedInput
+  experiences?: Prisma.ExperienceUpdateManyWithoutPropertyNestedInput
+}
+
+export type PropertyUncheckedUpdateWithoutMediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyCreateWithoutExperiencesInput = {
   id?: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutPropertiesInput
+  media?: Prisma.PropertyMediaCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyUncheckedCreateWithoutExperiencesInput = {
@@ -695,14 +1507,36 @@ export type PropertyUncheckedCreateWithoutExperiencesInput = {
   organizationId: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  media?: Prisma.PropertyMediaUncheckedCreateNestedManyWithoutPropertyInput
 }
 
 export type PropertyCreateOrConnectWithoutExperiencesInput = {
@@ -725,15 +1559,37 @@ export type PropertyUpdateWithoutExperiencesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPropertiesNestedInput
+  media?: Prisma.PropertyMediaUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutExperiencesInput = {
@@ -741,25 +1597,68 @@ export type PropertyUncheckedUpdateWithoutExperiencesInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  media?: Prisma.PropertyMediaUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyCreateManyOrganizationInput = {
   id?: string
   title: string
   address: string
+  neighborhood?: string | null
   city: string
   state: string
   country?: string
   latitude?: number | null
   longitude?: number | null
+  locationSource?: string | null
+  condominiumName?: string | null
+  sourceName?: string | null
+  sourceUrl?: string | null
+  sourceRef?: string | null
+  priceReais?: number | null
+  currency?: string
+  privateAreaSqm?: number | null
+  builtAreaSqm?: number | null
+  lotAreaSqm?: number | null
+  bedrooms?: number | null
+  suites?: number | null
+  bathrooms?: number | null
+  parkingSpaces?: number | null
+  furnished?: boolean | null
+  solarOrientation?: string | null
+  ageLabel?: string | null
+  condominiumFeeReais?: number | null
+  propertyTaxCents?: number | null
+  contactPhone?: string | null
   status?: $Enums.PropertyStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -769,41 +1668,106 @@ export type PropertyUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.ExperienceUpdateManyWithoutPropertyNestedInput
+  media?: Prisma.PropertyMediaUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutPropertyNestedInput
+  media?: Prisma.PropertyMediaUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
 export type PropertyUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
   latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  locationSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourceRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  privateAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  builtAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  lotAreaSqm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  suites?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bathrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  parkingSpaces?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  furnished?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  solarOrientation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ageLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  condominiumFeeReais?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  propertyTaxCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPropertyStatusFieldUpdateOperationsInput | $Enums.PropertyStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -816,10 +1780,12 @@ export type PropertyUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type PropertyCountOutputType = {
   experiences: number
+  media: number
 }
 
 export type PropertyCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   experiences?: boolean | PropertyCountOutputTypeCountExperiencesArgs
+  media?: boolean | PropertyCountOutputTypeCountMediaArgs
 }
 
 /**
@@ -839,22 +1805,51 @@ export type PropertyCountOutputTypeCountExperiencesArgs<ExtArgs extends runtime.
   where?: Prisma.ExperienceWhereInput
 }
 
+/**
+ * PropertyCountOutputType without action
+ */
+export type PropertyCountOutputTypeCountMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PropertyMediaWhereInput
+}
+
 
 export type PropertySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   organizationId?: boolean
   title?: boolean
   address?: boolean
+  neighborhood?: boolean
   city?: boolean
   state?: boolean
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  locationSource?: boolean
+  condominiumName?: boolean
+  sourceName?: boolean
+  sourceUrl?: boolean
+  sourceRef?: boolean
+  priceReais?: boolean
+  currency?: boolean
+  privateAreaSqm?: boolean
+  builtAreaSqm?: boolean
+  lotAreaSqm?: boolean
+  bedrooms?: boolean
+  suites?: boolean
+  bathrooms?: boolean
+  parkingSpaces?: boolean
+  furnished?: boolean
+  solarOrientation?: boolean
+  ageLabel?: boolean
+  condominiumFeeReais?: boolean
+  propertyTaxCents?: boolean
+  contactPhone?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   experiences?: boolean | Prisma.Property$experiencesArgs<ExtArgs>
+  media?: boolean | Prisma.Property$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.PropertyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["property"]>
 
@@ -863,11 +1858,32 @@ export type PropertySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   organizationId?: boolean
   title?: boolean
   address?: boolean
+  neighborhood?: boolean
   city?: boolean
   state?: boolean
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  locationSource?: boolean
+  condominiumName?: boolean
+  sourceName?: boolean
+  sourceUrl?: boolean
+  sourceRef?: boolean
+  priceReais?: boolean
+  currency?: boolean
+  privateAreaSqm?: boolean
+  builtAreaSqm?: boolean
+  lotAreaSqm?: boolean
+  bedrooms?: boolean
+  suites?: boolean
+  bathrooms?: boolean
+  parkingSpaces?: boolean
+  furnished?: boolean
+  solarOrientation?: boolean
+  ageLabel?: boolean
+  condominiumFeeReais?: boolean
+  propertyTaxCents?: boolean
+  contactPhone?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -879,11 +1895,32 @@ export type PropertySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   organizationId?: boolean
   title?: boolean
   address?: boolean
+  neighborhood?: boolean
   city?: boolean
   state?: boolean
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  locationSource?: boolean
+  condominiumName?: boolean
+  sourceName?: boolean
+  sourceUrl?: boolean
+  sourceRef?: boolean
+  priceReais?: boolean
+  currency?: boolean
+  privateAreaSqm?: boolean
+  builtAreaSqm?: boolean
+  lotAreaSqm?: boolean
+  bedrooms?: boolean
+  suites?: boolean
+  bathrooms?: boolean
+  parkingSpaces?: boolean
+  furnished?: boolean
+  solarOrientation?: boolean
+  ageLabel?: boolean
+  condominiumFeeReais?: boolean
+  propertyTaxCents?: boolean
+  contactPhone?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -895,20 +1932,42 @@ export type PropertySelectScalar = {
   organizationId?: boolean
   title?: boolean
   address?: boolean
+  neighborhood?: boolean
   city?: boolean
   state?: boolean
   country?: boolean
   latitude?: boolean
   longitude?: boolean
+  locationSource?: boolean
+  condominiumName?: boolean
+  sourceName?: boolean
+  sourceUrl?: boolean
+  sourceRef?: boolean
+  priceReais?: boolean
+  currency?: boolean
+  privateAreaSqm?: boolean
+  builtAreaSqm?: boolean
+  lotAreaSqm?: boolean
+  bedrooms?: boolean
+  suites?: boolean
+  bathrooms?: boolean
+  parkingSpaces?: boolean
+  furnished?: boolean
+  solarOrientation?: boolean
+  ageLabel?: boolean
+  condominiumFeeReais?: boolean
+  propertyTaxCents?: boolean
+  contactPhone?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "title" | "address" | "city" | "state" | "country" | "latitude" | "longitude" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["property"]>
+export type PropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "title" | "address" | "neighborhood" | "city" | "state" | "country" | "latitude" | "longitude" | "locationSource" | "condominiumName" | "sourceName" | "sourceUrl" | "sourceRef" | "priceReais" | "currency" | "privateAreaSqm" | "builtAreaSqm" | "lotAreaSqm" | "bedrooms" | "suites" | "bathrooms" | "parkingSpaces" | "furnished" | "solarOrientation" | "ageLabel" | "condominiumFeeReais" | "propertyTaxCents" | "contactPhone" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["property"]>
 export type PropertyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   experiences?: boolean | Prisma.Property$experiencesArgs<ExtArgs>
+  media?: boolean | Prisma.Property$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.PropertyCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PropertyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -923,17 +1982,39 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     experiences: Prisma.$ExperiencePayload<ExtArgs>[]
+    media: Prisma.$PropertyMediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     organizationId: string
     title: string
     address: string
+    neighborhood: string | null
     city: string
     state: string
     country: string
     latitude: number | null
     longitude: number | null
+    locationSource: string | null
+    condominiumName: string | null
+    sourceName: string | null
+    sourceUrl: string | null
+    sourceRef: string | null
+    priceReais: number | null
+    currency: string
+    privateAreaSqm: number | null
+    builtAreaSqm: number | null
+    lotAreaSqm: number | null
+    bedrooms: number | null
+    suites: number | null
+    bathrooms: number | null
+    parkingSpaces: number | null
+    furnished: boolean | null
+    solarOrientation: string | null
+    ageLabel: string | null
+    condominiumFeeReais: number | null
+    propertyTaxCents: number | null
+    contactPhone: string | null
     status: $Enums.PropertyStatus
     createdAt: Date
     updatedAt: Date
@@ -1333,6 +2414,7 @@ export interface Prisma__PropertyClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   experiences<T extends Prisma.Property$experiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$experiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  media<T extends Prisma.Property$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1366,11 +2448,32 @@ export interface PropertyFieldRefs {
   readonly organizationId: Prisma.FieldRef<"Property", 'String'>
   readonly title: Prisma.FieldRef<"Property", 'String'>
   readonly address: Prisma.FieldRef<"Property", 'String'>
+  readonly neighborhood: Prisma.FieldRef<"Property", 'String'>
   readonly city: Prisma.FieldRef<"Property", 'String'>
   readonly state: Prisma.FieldRef<"Property", 'String'>
   readonly country: Prisma.FieldRef<"Property", 'String'>
   readonly latitude: Prisma.FieldRef<"Property", 'Float'>
   readonly longitude: Prisma.FieldRef<"Property", 'Float'>
+  readonly locationSource: Prisma.FieldRef<"Property", 'String'>
+  readonly condominiumName: Prisma.FieldRef<"Property", 'String'>
+  readonly sourceName: Prisma.FieldRef<"Property", 'String'>
+  readonly sourceUrl: Prisma.FieldRef<"Property", 'String'>
+  readonly sourceRef: Prisma.FieldRef<"Property", 'String'>
+  readonly priceReais: Prisma.FieldRef<"Property", 'Int'>
+  readonly currency: Prisma.FieldRef<"Property", 'String'>
+  readonly privateAreaSqm: Prisma.FieldRef<"Property", 'Int'>
+  readonly builtAreaSqm: Prisma.FieldRef<"Property", 'Int'>
+  readonly lotAreaSqm: Prisma.FieldRef<"Property", 'Int'>
+  readonly bedrooms: Prisma.FieldRef<"Property", 'Int'>
+  readonly suites: Prisma.FieldRef<"Property", 'Int'>
+  readonly bathrooms: Prisma.FieldRef<"Property", 'Int'>
+  readonly parkingSpaces: Prisma.FieldRef<"Property", 'Int'>
+  readonly furnished: Prisma.FieldRef<"Property", 'Boolean'>
+  readonly solarOrientation: Prisma.FieldRef<"Property", 'String'>
+  readonly ageLabel: Prisma.FieldRef<"Property", 'String'>
+  readonly condominiumFeeReais: Prisma.FieldRef<"Property", 'Int'>
+  readonly propertyTaxCents: Prisma.FieldRef<"Property", 'Int'>
+  readonly contactPhone: Prisma.FieldRef<"Property", 'String'>
   readonly status: Prisma.FieldRef<"Property", 'PropertyStatus'>
   readonly createdAt: Prisma.FieldRef<"Property", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Property", 'DateTime'>
@@ -1796,6 +2899,30 @@ export type Property$experiencesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ExperienceScalarFieldEnum | Prisma.ExperienceScalarFieldEnum[]
+}
+
+/**
+ * Property.media
+ */
+export type Property$mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PropertyMedia
+   */
+  select?: Prisma.PropertyMediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PropertyMedia
+   */
+  omit?: Prisma.PropertyMediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PropertyMediaInclude<ExtArgs> | null
+  where?: Prisma.PropertyMediaWhereInput
+  orderBy?: Prisma.PropertyMediaOrderByWithRelationInput | Prisma.PropertyMediaOrderByWithRelationInput[]
+  cursor?: Prisma.PropertyMediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PropertyMediaScalarFieldEnum | Prisma.PropertyMediaScalarFieldEnum[]
 }
 
 /**

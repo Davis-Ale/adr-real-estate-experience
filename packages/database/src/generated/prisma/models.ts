@@ -8,11 +8,14 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Organization.ts'
-export type * from './models/User.ts'
-export type * from './models/Property.ts'
-export type * from './models/Experience.ts'
-export type * from './models/ExperienceScene.ts'
-export type * from './models/Place.ts'
-export type * from './models/AnalyticsEvent.ts'
-export type * from './commonInputTypes.ts'
+export type * from './models/Organization.js'
+export type * from './models/User.js'
+export type * from './models/Property.js'
+export type * from './models/PropertyMedia.js'
+export type * from './models/Experience.js'
+export type * from './models/ExperienceScene.js'
+export type * from './models/Place.js'
+export type * from './models/GeoRoute.js'
+export type * from './models/BuyerProfile.js'
+export type * from './models/AnalyticsEvent.js'
+export type * from './commonInputTypes.js'

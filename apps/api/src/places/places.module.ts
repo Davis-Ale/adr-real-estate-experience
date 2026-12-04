@@ -1,4 +1,8 @@
 import { Module } from '@nestjs/common';
+import { PlacesService } from './places.service.js';
 
-@Module({})
+@Module({
+  providers: [PlacesService],
+  exports: [PlacesService],
+})
 export class PlacesModule {}

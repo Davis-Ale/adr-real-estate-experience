@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model Organization
@@ -185,6 +185,7 @@ export type OrganizationWhereInput = {
   users?: Prisma.UserListRelationFilter
   properties?: Prisma.PropertyListRelationFilter
   experiences?: Prisma.ExperienceListRelationFilter
+  profiles?: Prisma.BuyerProfileListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -196,6 +197,7 @@ export type OrganizationOrderByWithRelationInput = {
   users?: Prisma.UserOrderByRelationAggregateInput
   properties?: Prisma.PropertyOrderByRelationAggregateInput
   experiences?: Prisma.ExperienceOrderByRelationAggregateInput
+  profiles?: Prisma.BuyerProfileOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -210,6 +212,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   users?: Prisma.UserListRelationFilter
   properties?: Prisma.PropertyListRelationFilter
   experiences?: Prisma.ExperienceListRelationFilter
+  profiles?: Prisma.BuyerProfileListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -243,6 +246,7 @@ export type OrganizationCreateInput = {
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   properties?: Prisma.PropertyCreateNestedManyWithoutOrganizationInput
   experiences?: Prisma.ExperienceCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -254,6 +258,7 @@ export type OrganizationUncheckedCreateInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutOrganizationInput
   experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -265,6 +270,7 @@ export type OrganizationUpdateInput = {
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   properties?: Prisma.PropertyUpdateManyWithoutOrganizationNestedInput
   experiences?: Prisma.ExperienceUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -276,6 +282,7 @@ export type OrganizationUncheckedUpdateInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutOrganizationNestedInput
   experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -381,6 +388,20 @@ export type OrganizationUpdateOneRequiredWithoutExperiencesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutExperiencesInput, Prisma.OrganizationUpdateWithoutExperiencesInput>, Prisma.OrganizationUncheckedUpdateWithoutExperiencesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutProfilesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProfilesInput, Prisma.OrganizationUncheckedCreateWithoutProfilesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProfilesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutProfilesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutProfilesInput, Prisma.OrganizationUncheckedCreateWithoutProfilesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutProfilesInput
+  upsert?: Prisma.OrganizationUpsertWithoutProfilesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutProfilesInput, Prisma.OrganizationUpdateWithoutProfilesInput>, Prisma.OrganizationUncheckedUpdateWithoutProfilesInput>
+}
+
 export type OrganizationCreateWithoutUsersInput = {
   id?: string
   name: string
@@ -389,6 +410,7 @@ export type OrganizationCreateWithoutUsersInput = {
   updatedAt?: Date | string
   properties?: Prisma.PropertyCreateNestedManyWithoutOrganizationInput
   experiences?: Prisma.ExperienceCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutUsersInput = {
@@ -399,6 +421,7 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   updatedAt?: Date | string
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutOrganizationInput
   experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutUsersInput = {
@@ -425,6 +448,7 @@ export type OrganizationUpdateWithoutUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   properties?: Prisma.PropertyUpdateManyWithoutOrganizationNestedInput
   experiences?: Prisma.ExperienceUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutUsersInput = {
@@ -435,6 +459,7 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutOrganizationNestedInput
   experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPropertiesInput = {
@@ -445,6 +470,7 @@ export type OrganizationCreateWithoutPropertiesInput = {
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   experiences?: Prisma.ExperienceCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPropertiesInput = {
@@ -455,6 +481,7 @@ export type OrganizationUncheckedCreateWithoutPropertiesInput = {
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPropertiesInput = {
@@ -481,6 +508,7 @@ export type OrganizationUpdateWithoutPropertiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   experiences?: Prisma.ExperienceUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPropertiesInput = {
@@ -491,6 +519,7 @@ export type OrganizationUncheckedUpdateWithoutPropertiesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutExperiencesInput = {
@@ -501,6 +530,7 @@ export type OrganizationCreateWithoutExperiencesInput = {
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
   properties?: Prisma.PropertyCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutExperiencesInput = {
@@ -511,6 +541,7 @@ export type OrganizationUncheckedCreateWithoutExperiencesInput = {
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutOrganizationInput
+  profiles?: Prisma.BuyerProfileUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutExperiencesInput = {
@@ -537,6 +568,7 @@ export type OrganizationUpdateWithoutExperiencesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
   properties?: Prisma.PropertyUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutExperiencesInput = {
@@ -547,6 +579,67 @@ export type OrganizationUncheckedUpdateWithoutExperiencesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutOrganizationNestedInput
+  profiles?: Prisma.BuyerProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutProfilesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserCreateNestedManyWithoutOrganizationInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutOrganizationInput
+  experiences?: Prisma.ExperienceCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutProfilesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutOrganizationInput
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutOrganizationInput
+  experiences?: Prisma.ExperienceUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutProfilesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProfilesInput, Prisma.OrganizationUncheckedCreateWithoutProfilesInput>
+}
+
+export type OrganizationUpsertWithoutProfilesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutProfilesInput, Prisma.OrganizationUncheckedUpdateWithoutProfilesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutProfilesInput, Prisma.OrganizationUncheckedCreateWithoutProfilesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutProfilesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutProfilesInput, Prisma.OrganizationUncheckedUpdateWithoutProfilesInput>
+}
+
+export type OrganizationUpdateWithoutProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateManyWithoutOrganizationNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutOrganizationNestedInput
+  experiences?: Prisma.ExperienceUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutProfilesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutOrganizationNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutOrganizationNestedInput
+  experiences?: Prisma.ExperienceUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -558,12 +651,14 @@ export type OrganizationCountOutputType = {
   users: number
   properties: number
   experiences: number
+  profiles: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | OrganizationCountOutputTypeCountUsersArgs
   properties?: boolean | OrganizationCountOutputTypeCountPropertiesArgs
   experiences?: boolean | OrganizationCountOutputTypeCountExperiencesArgs
+  profiles?: boolean | OrganizationCountOutputTypeCountProfilesArgs
 }
 
 /**
@@ -597,6 +692,13 @@ export type OrganizationCountOutputTypeCountExperiencesArgs<ExtArgs extends runt
   where?: Prisma.ExperienceWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountProfilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BuyerProfileWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -607,6 +709,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
   properties?: boolean | Prisma.Organization$propertiesArgs<ExtArgs>
   experiences?: boolean | Prisma.Organization$experiencesArgs<ExtArgs>
+  profiles?: boolean | Prisma.Organization$profilesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -639,6 +742,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
   properties?: boolean | Prisma.Organization$propertiesArgs<ExtArgs>
   experiences?: boolean | Prisma.Organization$experiencesArgs<ExtArgs>
+  profiles?: boolean | Prisma.Organization$profilesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -650,6 +754,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     users: Prisma.$UserPayload<ExtArgs>[]
     properties: Prisma.$PropertyPayload<ExtArgs>[]
     experiences: Prisma.$ExperiencePayload<ExtArgs>[]
+    profiles: Prisma.$BuyerProfilePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1054,6 +1159,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   users<T extends Prisma.Organization$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   properties<T extends Prisma.Organization$propertiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$propertiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   experiences<T extends Prisma.Organization$experiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$experiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  profiles<T extends Prisma.Organization$profilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$profilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BuyerProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1550,6 +1656,30 @@ export type Organization$experiencesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ExperienceScalarFieldEnum | Prisma.ExperienceScalarFieldEnum[]
+}
+
+/**
+ * Organization.profiles
+ */
+export type Organization$profilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BuyerProfile
+   */
+  select?: Prisma.BuyerProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BuyerProfile
+   */
+  omit?: Prisma.BuyerProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BuyerProfileInclude<ExtArgs> | null
+  where?: Prisma.BuyerProfileWhereInput
+  orderBy?: Prisma.BuyerProfileOrderByWithRelationInput | Prisma.BuyerProfileOrderByWithRelationInput[]
+  cursor?: Prisma.BuyerProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BuyerProfileScalarFieldEnum | Prisma.BuyerProfileScalarFieldEnum[]
 }
 
 /**

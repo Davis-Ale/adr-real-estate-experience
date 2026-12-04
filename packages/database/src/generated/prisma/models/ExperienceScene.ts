@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.ts"
-import type * as Prisma from "../internal/prismaNamespace.ts"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model ExperienceScene
@@ -545,14 +545,6 @@ export type ExperienceSceneUncheckedUpdateManyWithoutExperienceNestedInput = {
 
 export type EnumSceneTypeFieldUpdateOperationsInput = {
   set?: $Enums.SceneType
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type ExperienceSceneCreateNestedOneWithoutPlacesInput = {

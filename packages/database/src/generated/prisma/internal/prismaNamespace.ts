@@ -16,10 +16,10 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "../models.ts"
-import { type PrismaClient } from "./class.ts"
+import type * as Prisma from "../models.js"
+import { type PrismaClient } from "./class.js"
 
-export type * from '../models.ts'
+export type * from '../models.js'
 
 export type DMMF = typeof runtime.DMMF
 
@@ -400,9 +400,12 @@ export const ModelName = {
   Organization: 'Organization',
   User: 'User',
   Property: 'Property',
+  PropertyMedia: 'PropertyMedia',
   Experience: 'Experience',
   ExperienceScene: 'ExperienceScene',
   Place: 'Place',
+  GeoRoute: 'GeoRoute',
+  BuyerProfile: 'BuyerProfile',
   AnalyticsEvent: 'AnalyticsEvent'
 } as const
 
@@ -419,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "user" | "property" | "experience" | "experienceScene" | "place" | "analyticsEvent"
+    modelProps: "organization" | "user" | "property" | "propertyMedia" | "experience" | "experienceScene" | "place" | "geoRoute" | "buyerProfile" | "analyticsEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -645,6 +648,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PropertyMedia: {
+      payload: Prisma.$PropertyMediaPayload<ExtArgs>
+      fields: Prisma.PropertyMediaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PropertyMediaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PropertyMediaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>
+        }
+        findFirst: {
+          args: Prisma.PropertyMediaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PropertyMediaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>
+        }
+        findMany: {
+          args: Prisma.PropertyMediaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>[]
+        }
+        create: {
+          args: Prisma.PropertyMediaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>
+        }
+        createMany: {
+          args: Prisma.PropertyMediaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PropertyMediaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>[]
+        }
+        delete: {
+          args: Prisma.PropertyMediaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>
+        }
+        update: {
+          args: Prisma.PropertyMediaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>
+        }
+        deleteMany: {
+          args: Prisma.PropertyMediaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PropertyMediaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PropertyMediaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>[]
+        }
+        upsert: {
+          args: Prisma.PropertyMediaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PropertyMediaPayload>
+        }
+        aggregate: {
+          args: Prisma.PropertyMediaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePropertyMedia>
+        }
+        groupBy: {
+          args: Prisma.PropertyMediaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyMediaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PropertyMediaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PropertyMediaCountAggregateOutputType> | number
+        }
+      }
+    }
     Experience: {
       payload: Prisma.$ExperiencePayload<ExtArgs>
       fields: Prisma.ExperienceFieldRefs
@@ -867,6 +944,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GeoRoute: {
+      payload: Prisma.$GeoRoutePayload<ExtArgs>
+      fields: Prisma.GeoRouteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeoRouteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeoRouteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>
+        }
+        findFirst: {
+          args: Prisma.GeoRouteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeoRouteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>
+        }
+        findMany: {
+          args: Prisma.GeoRouteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>[]
+        }
+        create: {
+          args: Prisma.GeoRouteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>
+        }
+        createMany: {
+          args: Prisma.GeoRouteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeoRouteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>[]
+        }
+        delete: {
+          args: Prisma.GeoRouteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>
+        }
+        update: {
+          args: Prisma.GeoRouteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>
+        }
+        deleteMany: {
+          args: Prisma.GeoRouteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeoRouteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeoRouteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>[]
+        }
+        upsert: {
+          args: Prisma.GeoRouteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeoRoutePayload>
+        }
+        aggregate: {
+          args: Prisma.GeoRouteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeoRoute>
+        }
+        groupBy: {
+          args: Prisma.GeoRouteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeoRouteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeoRouteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeoRouteCountAggregateOutputType> | number
+        }
+      }
+    }
+    BuyerProfile: {
+      payload: Prisma.$BuyerProfilePayload<ExtArgs>
+      fields: Prisma.BuyerProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BuyerProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BuyerProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.BuyerProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BuyerProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>
+        }
+        findMany: {
+          args: Prisma.BuyerProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>[]
+        }
+        create: {
+          args: Prisma.BuyerProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>
+        }
+        createMany: {
+          args: Prisma.BuyerProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BuyerProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.BuyerProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>
+        }
+        update: {
+          args: Prisma.BuyerProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.BuyerProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BuyerProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BuyerProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.BuyerProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BuyerProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.BuyerProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBuyerProfile>
+        }
+        groupBy: {
+          args: Prisma.BuyerProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuyerProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BuyerProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BuyerProfileCountAggregateOutputType> | number
+        }
+      }
+    }
     AnalyticsEvent: {
       payload: Prisma.$AnalyticsEventPayload<ExtArgs>
       fields: Prisma.AnalyticsEventFieldRefs
@@ -1009,17 +1234,52 @@ export const PropertyScalarFieldEnum = {
   organizationId: 'organizationId',
   title: 'title',
   address: 'address',
+  neighborhood: 'neighborhood',
   city: 'city',
   state: 'state',
   country: 'country',
   latitude: 'latitude',
   longitude: 'longitude',
+  locationSource: 'locationSource',
+  condominiumName: 'condominiumName',
+  sourceName: 'sourceName',
+  sourceUrl: 'sourceUrl',
+  sourceRef: 'sourceRef',
+  priceReais: 'priceReais',
+  currency: 'currency',
+  privateAreaSqm: 'privateAreaSqm',
+  builtAreaSqm: 'builtAreaSqm',
+  lotAreaSqm: 'lotAreaSqm',
+  bedrooms: 'bedrooms',
+  suites: 'suites',
+  bathrooms: 'bathrooms',
+  parkingSpaces: 'parkingSpaces',
+  furnished: 'furnished',
+  solarOrientation: 'solarOrientation',
+  ageLabel: 'ageLabel',
+  condominiumFeeReais: 'condominiumFeeReais',
+  propertyTaxCents: 'propertyTaxCents',
+  contactPhone: 'contactPhone',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
+
+
+export const PropertyMediaScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  kind: 'kind',
+  url: 'url',
+  label: 'label',
+  sourceName: 'sourceName',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type PropertyMediaScalarFieldEnum = (typeof PropertyMediaScalarFieldEnum)[keyof typeof PropertyMediaScalarFieldEnum]
 
 
 export const ExperienceScalarFieldEnum = {
@@ -1069,6 +1329,38 @@ export const PlaceScalarFieldEnum = {
 export type PlaceScalarFieldEnum = (typeof PlaceScalarFieldEnum)[keyof typeof PlaceScalarFieldEnum]
 
 
+export const GeoRouteScalarFieldEnum = {
+  id: 'id',
+  experienceId: 'experienceId',
+  kind: 'kind',
+  signature: 'signature',
+  provider: 'provider',
+  distanceMeters: 'distanceMeters',
+  durationSeconds: 'durationSeconds',
+  coordinates: 'coordinates',
+  createdAt: 'createdAt'
+} as const
+
+export type GeoRouteScalarFieldEnum = (typeof GeoRouteScalarFieldEnum)[keyof typeof GeoRouteScalarFieldEnum]
+
+
+export const BuyerProfileScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  experienceId: 'experienceId',
+  shareToken: 'shareToken',
+  household: 'household',
+  interests: 'interests',
+  commuteLabel: 'commuteLabel',
+  commuteLatitude: 'commuteLatitude',
+  commuteLongitude: 'commuteLongitude',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuyerProfileScalarFieldEnum = (typeof BuyerProfileScalarFieldEnum)[keyof typeof BuyerProfileScalarFieldEnum]
+
+
 export const AnalyticsEventScalarFieldEnum = {
   id: 'id',
   experienceId: 'experienceId',
@@ -1087,6 +1379,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {
@@ -1185,6 +1484,27 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'PropertyStatus'
  */
 export type EnumPropertyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyStatus'>
@@ -1195,6 +1515,20 @@ export type EnumPropertyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'PropertyStatus[]'
  */
 export type ListEnumPropertyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PropertyStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MediaKind'
+ */
+export type EnumMediaKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaKind'>
+    
+
+
+/**
+ * Reference to a field of type 'MediaKind[]'
+ */
+export type ListEnumMediaKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MediaKind[]'>
     
 
 
@@ -1223,20 +1557,6 @@ export type EnumSceneTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'SceneType[]'
  */
 export type ListEnumSceneTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SceneType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
@@ -1407,9 +1727,12 @@ export type GlobalOmitConfig = {
   organization?: Prisma.OrganizationOmit
   user?: Prisma.UserOmit
   property?: Prisma.PropertyOmit
+  propertyMedia?: Prisma.PropertyMediaOmit
   experience?: Prisma.ExperienceOmit
   experienceScene?: Prisma.ExperienceSceneOmit
   place?: Prisma.PlaceOmit
+  geoRoute?: Prisma.GeoRouteOmit
+  buyerProfile?: Prisma.BuyerProfileOmit
   analyticsEvent?: Prisma.AnalyticsEventOmit
 }
 

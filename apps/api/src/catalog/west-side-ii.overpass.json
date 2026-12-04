@@ -1,0 +1,398 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T14:24:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1067675012,
+  "lat": -25.4612431,
+  "lon": -49.3304845,
+  "tags": {
+    "name": "Tissi",
+    "shop": "supermarket",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1698662576,
+  "lat": -25.4563615,
+  "lon": -49.3473187,
+  "tags": {
+    "amenity": "school",
+    "name": "CEI Escola Cristã de Curitiba"
+  }
+},
+{
+  "type": "node",
+  "id": 4052717805,
+  "lat": -25.4578134,
+  "lon": -49.3473914,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Farmácia Descontão"
+  }
+},
+{
+  "type": "node",
+  "id": 4074018137,
+  "lat": -25.4580904,
+  "lon": -49.3471525,
+  "tags": {
+    "amenity": "pharmacy",
+    "name": "Maxifarma"
+  }
+},
+{
+  "type": "node",
+  "id": 4094283323,
+  "lat": -25.4571202,
+  "lon": -49.3499970,
+  "tags": {
+    "addr:housenumber": "921",
+    "addr:street": "Rua Robert Redzimski",
+    "addr:suburb": "Cidade Industrial de Curitiba",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Unidade de Saúde Augusta",
+    "operator": "Secretaria Municipal da Saúde",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 4155507125,
+  "lat": -25.4571348,
+  "lon": -49.3251326,
+  "tags": {
+    "addr:housenumber": "145",
+    "addr:street": "Rua Nelson Ferreira da Luz",
+    "addr:suburb": "Campo Comprido",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Unidade de Saúde Santos Andrade",
+    "operator": "Secretaria Municipal da Saúde",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 4155507126,
+  "lat": -25.4566932,
+  "lon": -49.3259441,
+  "tags": {
+    "amenity": "school",
+    "name": "Escola Municipal"
+  }
+},
+{
+  "type": "node",
+  "id": 4165575367,
+  "lat": -25.4608412,
+  "lon": -49.3249657,
+  "tags": {
+    "name": "am-pm",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "node",
+  "id": 4165575379,
+  "lat": -25.4605344,
+  "lon": -49.3250118,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Pizzaria Formaggio"
+  }
+},
+{
+  "type": "node",
+  "id": 5812697601,
+  "lat": -25.4645686,
+  "lon": -49.3421945,
+  "tags": {
+    "addr:city": "Curitiba",
+    "addr:housenumber": "189",
+    "addr:street": "Rua Araranguá",
+    "addr:suburb": "Cidade Industrial de Curitiba",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "healthcare:speciality": "general",
+    "name": "Unidade de Saúde Vila Sandra",
+    "operator": "Secretaria Municipal da Saúde",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 6513794973,
+  "lat": -25.4576586,
+  "lon": -49.3479434,
+  "tags": {
+    "amenity": "fast_food",
+    "name": "Kid Lanches"
+  }
+},
+{
+  "type": "node",
+  "id": 6513799146,
+  "lat": -25.4585846,
+  "lon": -49.3464913,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "steak_house",
+    "name": "Chileno"
+  }
+},
+{
+  "type": "node",
+  "id": 6513799148,
+  "lat": -25.4587130,
+  "lon": -49.3462891,
+  "tags": {
+    "name": "Master Pani",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "node",
+  "id": 6513799151,
+  "lat": -25.4604544,
+  "lon": -49.3413254,
+  "tags": {
+    "name": "Sierra",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 6837698013,
+  "lat": -25.4523847,
+  "lon": -49.3503067,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "pizza",
+    "name": "Di Romma"
+  }
+},
+{
+  "type": "node",
+  "id": 6974688494,
+  "lat": -25.4615942,
+  "lon": -49.3310699,
+  "tags": {
+    "amenity": "school",
+    "name": "Escola Paula Amaral"
+  }
+},
+{
+  "type": "node",
+  "id": 11613000301,
+  "lat": -25.4602891,
+  "lon": -49.3450226,
+  "tags": {
+    "amenity": "fast_food",
+    "cuisine": "hot_dog",
+    "name": "Zia Dog e Hambúrguer"
+  }
+},
+{
+  "type": "node",
+  "id": 11819798982,
+  "lat": -25.4548436,
+  "lon": -49.3546612,
+  "tags": {
+    "addr:city": "Curitiba",
+    "addr:street": "Rua Maria Homan Wisniewski",
+    "addr:suburb": "Cidade Industrial de Curitiba",
+    "leisure": "park",
+    "name": "Bosque de Conservação da Biodiversidade Urbana",
+    "operator": "Prefeitura Municipal de Curitiba"
+  }
+},
+{
+  "type": "node",
+  "id": 11819837066,
+  "lat": -25.4640255,
+  "lon": -49.3415016,
+  "tags": {
+    "addr:city": "Curitiba",
+    "addr:street": "Rua Maria Celestina Monteiro dos Santos",
+    "addr:suburb": "Cidade Industrial de Curitiba",
+    "leisure": "park",
+    "name": "Bosque de Conservação da Biodiversidade Urbana - Ilha Bela",
+    "operator": "Prefeitura Municipal de Curitiba",
+    "operator:type": "public"
+  }
+},
+{
+  "type": "node",
+  "id": 13231561076,
+  "lat": -25.4611570,
+  "lon": -49.3495635,
+  "tags": {
+    "addr:city": "Curitiba",
+    "addr:housenumber": "427",
+    "addr:postcode": "81270-280",
+    "addr:street": "Rua Erval Velho",
+    "addr:suburb": "Cidade Industrial",
+    "contact:instagram": "https://www.instagram.com/apadariadaneide/",
+    "name": "Padaria da Neide",
+    "opening_hours": "Mo-Sa 07:30-19:00; Su 07:30-13:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "shop": "bakery"
+  }
+},
+{
+  "type": "node",
+  "id": 14133889810,
+  "lat": -25.4607902,
+  "lon": -49.3254164,
+  "tags": {
+    "amenity": "pharmacy",
+    "brand": "Droga Raia",
+    "brand:wikidata": "Q10357101",
+    "healthcare": "pharmacy",
+    "name": "Droga Raia"
+  }
+},
+{
+  "type": "way",
+  "id": 158804142,
+  "center": {
+    "lat": -25.4560137,
+    "lon": -49.3494248
+  },
+  "tags": {
+    "addr:housenumber": "861",
+    "addr:street": "Rua Robert Redzimski",
+    "leisure": "park",
+    "name": "Parque Túlio Vargas"
+  }
+},
+{
+  "type": "way",
+  "id": 162107917,
+  "center": {
+    "lat": -25.4561687,
+    "lon": -49.3513072
+  },
+  "tags": {
+    "addr:housenumber": "767",
+    "addr:street": "Rua Robert Redzimski",
+    "leisure": "park",
+    "name": "Praça Major Antônio Alves de Rocha Loures"
+  }
+},
+{
+  "type": "way",
+  "id": 353248389,
+  "center": {
+    "lat": -25.4556388,
+    "lon": -49.3379582
+  },
+  "tags": {
+    "barrier": "wall",
+    "landuse": "residential",
+    "name": "Condomínio West Side II",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 358374652,
+  "center": {
+    "lat": -25.4573216,
+    "lon": -49.3520932
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Praça Plínio Anciutti Pessôa"
+  }
+},
+{
+  "type": "way",
+  "id": 407386052,
+  "center": {
+    "lat": -25.4620942,
+    "lon": -49.3488830
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Jardinete Adair Moura da Silva"
+  }
+},
+{
+  "type": "way",
+  "id": 414400401,
+  "center": {
+    "lat": -25.4579601,
+    "lon": -49.3293441
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Jardinete Doutor João Urban"
+  }
+},
+{
+  "type": "way",
+  "id": 423671963,
+  "center": {
+    "lat": -25.4437122,
+    "lon": -49.3320801
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Praça Loris Scorsin"
+  }
+},
+{
+  "type": "way",
+  "id": 452849413,
+  "center": {
+    "lat": -25.4638942,
+    "lon": -49.3418840
+  },
+  "tags": {
+    "fixme": "Verificar se polígono está correto",
+    "leisure": "park",
+    "name": "Bosque Ilha Bela",
+    "source": "http://www.curitiba.pr.gov.br/noticias/prefeitura-entrega-oitavo-bosque-e-amplia-recorde-de-areas-conservadas-da-atual-gestao/40565"
+  }
+},
+{
+  "type": "way",
+  "id": 1211373669,
+  "center": {
+    "lat": -25.4547991,
+    "lon": -49.3431700
+  },
+  "tags": {
+    "addr:housenumber": "530",
+    "addr:street": "Rua Frei Egídio Carlotto",
+    "leisure": "park",
+    "name": "Jardinete Ozório Claudino de Barros"
+  }
+},
+{
+  "type": "way",
+  "id": 1495028712,
+  "center": {
+    "lat": -25.4491671,
+    "lon": -49.3257507
+  },
+  "tags": {
+    "leisure": "park",
+    "name": "Parque Novo"
+  }
+}
+
+  ]
+}

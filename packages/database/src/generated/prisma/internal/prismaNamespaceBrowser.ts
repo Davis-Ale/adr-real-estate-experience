@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.ts'
-export type * from './prismaNamespace.ts'
+export type * from '../models.js'
+export type * from './prismaNamespace.js'
 
 export const Decimal = runtime.Decimal
 
@@ -54,9 +54,12 @@ export const ModelName = {
   Organization: 'Organization',
   User: 'User',
   Property: 'Property',
+  PropertyMedia: 'PropertyMedia',
   Experience: 'Experience',
   ExperienceScene: 'ExperienceScene',
   Place: 'Place',
+  GeoRoute: 'GeoRoute',
+  BuyerProfile: 'BuyerProfile',
   AnalyticsEvent: 'AnalyticsEvent'
 } as const
 
@@ -105,17 +108,52 @@ export const PropertyScalarFieldEnum = {
   organizationId: 'organizationId',
   title: 'title',
   address: 'address',
+  neighborhood: 'neighborhood',
   city: 'city',
   state: 'state',
   country: 'country',
   latitude: 'latitude',
   longitude: 'longitude',
+  locationSource: 'locationSource',
+  condominiumName: 'condominiumName',
+  sourceName: 'sourceName',
+  sourceUrl: 'sourceUrl',
+  sourceRef: 'sourceRef',
+  priceReais: 'priceReais',
+  currency: 'currency',
+  privateAreaSqm: 'privateAreaSqm',
+  builtAreaSqm: 'builtAreaSqm',
+  lotAreaSqm: 'lotAreaSqm',
+  bedrooms: 'bedrooms',
+  suites: 'suites',
+  bathrooms: 'bathrooms',
+  parkingSpaces: 'parkingSpaces',
+  furnished: 'furnished',
+  solarOrientation: 'solarOrientation',
+  ageLabel: 'ageLabel',
+  condominiumFeeReais: 'condominiumFeeReais',
+  propertyTaxCents: 'propertyTaxCents',
+  contactPhone: 'contactPhone',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]
+
+
+export const PropertyMediaScalarFieldEnum = {
+  id: 'id',
+  propertyId: 'propertyId',
+  kind: 'kind',
+  url: 'url',
+  label: 'label',
+  sourceName: 'sourceName',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type PropertyMediaScalarFieldEnum = (typeof PropertyMediaScalarFieldEnum)[keyof typeof PropertyMediaScalarFieldEnum]
 
 
 export const ExperienceScalarFieldEnum = {
@@ -165,6 +203,38 @@ export const PlaceScalarFieldEnum = {
 export type PlaceScalarFieldEnum = (typeof PlaceScalarFieldEnum)[keyof typeof PlaceScalarFieldEnum]
 
 
+export const GeoRouteScalarFieldEnum = {
+  id: 'id',
+  experienceId: 'experienceId',
+  kind: 'kind',
+  signature: 'signature',
+  provider: 'provider',
+  distanceMeters: 'distanceMeters',
+  durationSeconds: 'durationSeconds',
+  coordinates: 'coordinates',
+  createdAt: 'createdAt'
+} as const
+
+export type GeoRouteScalarFieldEnum = (typeof GeoRouteScalarFieldEnum)[keyof typeof GeoRouteScalarFieldEnum]
+
+
+export const BuyerProfileScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  experienceId: 'experienceId',
+  shareToken: 'shareToken',
+  household: 'household',
+  interests: 'interests',
+  commuteLabel: 'commuteLabel',
+  commuteLatitude: 'commuteLatitude',
+  commuteLongitude: 'commuteLongitude',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BuyerProfileScalarFieldEnum = (typeof BuyerProfileScalarFieldEnum)[keyof typeof BuyerProfileScalarFieldEnum]
+
+
 export const AnalyticsEventScalarFieldEnum = {
   id: 'id',
   experienceId: 'experienceId',
@@ -183,6 +253,13 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullableJsonNullValueInput = {

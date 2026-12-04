@@ -1,0 +1,248 @@
+.stage {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: #121a16;
+  color: #f6f3ec;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.stage-map {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-map .maplibregl-ctrl-attrib {
+  background: rgba(18, 26, 22, 0.72);
+  color: #d9d3c7;
+  font-size: 10px;
+}
+
+.stage-map .maplibregl-ctrl-attrib a {
+  color: #f6f3ec;
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 16, 13, 0.5), transparent 24% 70%, rgba(10, 16, 13, 0.62)),
+    radial-gradient(ellipse at center, transparent 42%, rgba(10, 16, 13, 0.28));
+}
+
+.mark,
+.source,
+.caption,
+.arrival,
+.dock,
+.visit,
+.status-screen {
+  position: absolute;
+  z-index: 2;
+}
+
+.mark {
+  top: 1.25rem;
+  left: 1.25rem;
+  letter-spacing: 0.42em;
+  font-size: 0.72rem;
+  font-weight: 560;
+}
+
+.source {
+  top: 2.8rem;
+  left: 1.25rem;
+  max-width: 28rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: rgba(246, 243, 236, 0.86);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+.caption {
+  left: 50%;
+  top: 46%;
+  width: min(36rem, calc(100% - 2rem));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  font-size: 0.78rem;
+  font-weight: 520;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.arrival {
+  left: 50%;
+  bottom: 6.5rem;
+  width: min(40rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  padding: 2.4rem 1.2rem 0.4rem;
+  border-radius: 1.4rem;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+  background: linear-gradient(180deg, rgba(10, 16, 13, 0), rgba(10, 16, 13, 0.78) 28%, rgba(10, 16, 13, 0.84));
+}
+
+.arrival h1 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 460;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.arrival p,
+.visit p,
+.status-screen p {
+  margin-top: 0.85rem;
+  color: rgba(246, 243, 236, 0.86);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.note {
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  color: rgba(246, 243, 236, 0.7);
+}
+
+.arrival a,
+.visit a,
+.status-screen a {
+  color: inherit;
+}
+
+.dock {
+  left: 50%;
+  bottom: 1.1rem;
+  display: flex;
+  gap: 0.25rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transform: translateX(-50%);
+  border: 1px solid rgba(246, 243, 236, 0.16);
+  border-radius: 999px;
+  background: rgba(14, 20, 17, 0.78);
+  backdrop-filter: blur(18px);
+}
+
+.dock button,
+.dock a,
+.visit button,
+.choice {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f6f3ec;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+.dock button,
+.dock a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.6rem;
+  padding: 0 0.9rem;
+  white-space: nowrap;
+}
+
+.dock button[data-on="true"],
+.choice[data-on="true"] {
+  background: rgba(246, 243, 236, 0.16);
+}
+
+.visit {
+  top: 4.2rem;
+  right: 1rem;
+  width: min(22rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 9rem);
+  overflow: auto;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid rgba(246, 243, 236, 0.16);
+  border-radius: 1.25rem;
+  background: rgba(14, 20, 17, 0.86);
+  backdrop-filter: blur(18px);
+}
+
+.choices,
+.stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.choice,
+.stops button {
+  min-height: 2.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(246, 243, 236, 0.08);
+  color: inherit;
+  text-align: left;
+}
+
+.visit input {
+  width: 100%;
+  margin-top: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(246, 243, 236, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.status-screen {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  background: #121a16;
+}
+
+.status-screen h1 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 460;
+}
+
+.dock::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .source {
+    max-width: calc(100% - 2rem);
+  }
+
+  .arrival {
+    bottom: 8.8rem;
+  }
+
+  .caption {
+    letter-spacing: 0.18em;
+  }
+
+  .dock {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: min(34rem, calc(100% - 1.2rem));
+    border-radius: 1.5rem;
+  }
+
+  .dock button,
+  .dock a {
+    height: 2.35rem;
+    padding: 0 0.7rem;
+  }
+}

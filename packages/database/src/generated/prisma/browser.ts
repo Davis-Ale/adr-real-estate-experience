@@ -13,10 +13,10 @@
  * 🟢 You can import this file directly.
  */
 
-import * as Prisma from './internal/prismaNamespaceBrowser.ts'
+import * as Prisma from './internal/prismaNamespaceBrowser.js'
 export { Prisma }
-export * as $Enums from './enums.ts'
-export * from './enums.ts';
+export * as $Enums from './enums.js'
+export * from './enums.js';
 /**
  * Model Organization
  * 
@@ -33,6 +33,11 @@ export type User = Prisma.UserModel
  */
 export type Property = Prisma.PropertyModel
 /**
+ * Model PropertyMedia
+ * 
+ */
+export type PropertyMedia = Prisma.PropertyMediaModel
+/**
  * Model Experience
  * 
  */
@@ -47,6 +52,16 @@ export type ExperienceScene = Prisma.ExperienceSceneModel
  * 
  */
 export type Place = Prisma.PlaceModel
+/**
+ * Model GeoRoute
+ * 
+ */
+export type GeoRoute = Prisma.GeoRouteModel
+/**
+ * Model BuyerProfile
+ * 
+ */
+export type BuyerProfile = Prisma.BuyerProfileModel
 /**
  * Model AnalyticsEvent
  * 
