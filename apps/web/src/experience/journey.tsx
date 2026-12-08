@@ -50,7 +50,7 @@ export function Journey({ experience, profile, onMap, onPersonalize, onShare }: 
   const property = experience.property;
   return <section className="journey" aria-label="Jornada pelo bairro">
     <header className="journey-header"><span className="journey-brand">ADR <small>REAL ESTATE EXPERIENCE</small></span><button onClick={onShare}>Compartilhar</button></header>
-    {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={asset.url} src={asset.url} controls playsInline preload="metadata" onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
+    {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={asset.url} src={asset.url} controls playsInline preload="metadata" onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceUrl ? <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.sourceName}</a> : asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
     <div className="journey-copy">
       <p className="journey-eyebrow">{property.neighborhood} · {property.city}</p>
       <h1>{scene.kind === "street" ? property.condominiumName ?? property.title : scene.title}</h1>
@@ -63,6 +63,6 @@ export function Journey({ experience, profile, onMap, onPersonalize, onShare }: 
       </div>
       {scene.kind === "place" && <p className="journey-source">Fonte: {stop?.provider ?? "Catálogo do entorno"}. Distâncias a partir do condomínio; não do lote da casa.</p>}
     </div>
-    <footer className="journey-footer"><div className="journey-stop-list" aria-label="Etapas da jornada">{scenes.map((item, index) => <button key={item.id} aria-current={scene.id === item.id ? "step" : undefined} onClick={() => select(item)}><small>{String(index + 1).padStart(2, "0")}</small>{item.kind === "street" ? "O bairro" : item.title}</button>)}</div><div className="journey-footnote"><span>WEST SIDE II</span><span>Personalização por preferências · IA generativa desativada</span></div></footer>
+    <footer className="journey-footer"><div className="journey-stop-list" aria-label="Etapas da jornada">{scenes.map((item, index) => <button key={item.id} aria-current={scene.id === item.id ? "step" : undefined} onClick={() => select(item)}><small>{String(index + 1).padStart(2, "0")}</small>{item.kind === "street" ? "O bairro" : item.title}</button>)}</div><div className="journey-footnote"><span>{property.condominiumName ?? property.title}</span><span>{(profile?.intelligence ?? experience.intelligence).generated ? "Roteiro personalizado com IA" : (profile?.intelligence ?? experience.intelligence).generationStatus === "unavailable" ? "IA indisponível · Preferências preservadas" : "Personalização por preferências · IA generativa desativada"}</span></div></footer>
   </section>;
 }
