@@ -209,6 +209,10 @@ export function discoverPlaces(places: RankedPlace[]): RankedStop[] {
     stops.push({ ...place, interest });
   }
 
+  for (const place of [...places].sort((a, b) => travelMeters(a) - travelMeters(b) || a.id.localeCompare(b.id))) {
+    if (stops.length >= 6) break;
+    if (!used.has(place.id)) { used.add(place.id); stops.push({ ...place, interest: null }); }
+  }
   return stops;
 }
 
@@ -233,5 +237,13 @@ export function personalizePlaces(
     stops.push({ ...place, interest });
   }
 
+  for (const stop of discoverPlaces(places)) {
+    if (stops.length >= 6) break;
+    if (!used.has(stop.id)) { used.add(stop.id); stops.push(stop); }
+  }
+  for (const place of [...places].sort((a, b) => travelMeters(a) - travelMeters(b) || a.id.localeCompare(b.id))) {
+    if (stops.length >= 6) break;
+    if (!used.has(place.id)) { used.add(place.id); stops.push({ ...place, interest: null }); }
+  }
   return stops;
 }

@@ -55,6 +55,7 @@ export type ExperienceView = {
   journey: import("./journey.js").JourneyScene[];
   experience: {
     id: string;
+    organizationSlug: string;
     slug: string;
     title: string;
   };

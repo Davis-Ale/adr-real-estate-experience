@@ -51,3 +51,10 @@ describe('routing outage', () => {
     expect(result[0]).toMatchObject({ id: 'cafe', distanceMeters: null, durationSeconds: null });
   });
 });
+
+it('scopes explicitly requested organizations before reading experience data', async () => {
+  const prisma = { experience: { findMany: vi.fn().mockResolvedValue([]) } };
+  const api = new ExperiencesService(prisma as unknown as PrismaService, {} as GeoService, new IntelligenceService());
+  await expect(api.published('same-slug', 'org-a')).rejects.toMatchObject({ status: 404 });
+  expect(prisma.experience.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ organization: { slug: 'org-a' }, property: { status: 'ACTIVE', organization: { slug: 'org-a' } } }) }));
+});

@@ -38,7 +38,7 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
     sessionStorage.setItem(key, JSON.stringify({ current: next.id, returnTo: origin }));
     setCurrent(next.id);
     setMediaFailed(false);
-    void fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/experiences/${experience.experience.slug}/events`, {
+    void fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/experiences/${encodeURIComponent(experience.experience.slug)}/events?org=${encodeURIComponent(experience.experience.organizationSlug)}`, {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: returning ? "journey_return" : "journey_scene", sessionId: sessionStorage.getItem("adr-session") ?? undefined, metadata: { sceneId: next.id, returnTo: origin, readiness: next.readiness } }),
     }).catch(() => undefined);

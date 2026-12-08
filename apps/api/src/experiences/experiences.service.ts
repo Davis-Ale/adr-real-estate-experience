@@ -38,8 +38,8 @@ export class ExperiencesService {
     private readonly intelligence: IntelligenceService,
   ) {}
 
-  async published(slug: string): Promise<ExperienceView> {
-    const experience = await this.requirePublished(slug);
+  async published(slug: string, organizationSlug?: string): Promise<ExperienceView> {
+    const experience = await this.requirePublished(slug, undefined, organizationSlug);
     const places = experience.scenes.flatMap((scene) => scene.places);
     const ranked = places.map((place) => this.rank(place));
     const discovered = this.intelligence.discover(ranked);
@@ -47,9 +47,9 @@ export class ExperiencesService {
     return this.view(experience, this.toPublicStops(discovered.stops, places), discovered.intelligence);
   }
 
-  async createProfile(slug: string, payload: unknown): Promise<ProfileView> {
+  async createProfile(slug: string, payload: unknown, organizationSlug?: string): Promise<ProfileView> {
     const input = readBody(profileInputSchema, payload);
-    const experience = await this.requirePublished(slug);
+    const experience = await this.requirePublished(slug, undefined, organizationSlug);
     const property = experience.property;
     if (property.latitude === null || property.longitude === null) {
       throw new BadRequestException('Property position is unavailable');
@@ -109,8 +109,8 @@ export class ExperiencesService {
     };
   }
 
-  async profile(slug: string, token: string): Promise<ProfileView> {
-    const experience = await this.requirePublished(slug);
+  async profile(slug: string, token: string, organizationSlug?: string): Promise<ProfileView> {
+    const experience = await this.requirePublished(slug, undefined, organizationSlug);
     const profile = await this.prisma.buyerProfile.findFirst({
       where: { shareToken: token, experienceId: experience.id, organizationId: experience.organizationId },
     });
@@ -141,9 +141,9 @@ export class ExperiencesService {
     };
   }
 
-  async route(slug: string, payload: unknown): Promise<RouteView> {
+  async route(slug: string, payload: unknown, organizationSlug?: string): Promise<RouteView> {
     const input = readBody(routeInputSchema, payload);
-    const experience = await this.requirePublished(slug);
+    const experience = await this.requirePublished(slug, undefined, organizationSlug);
     const property = experience.property;
     if (property.latitude === null || property.longitude === null) {
       throw new BadRequestException('Property position is unavailable');
@@ -203,10 +203,10 @@ export class ExperiencesService {
     return { sceneId: input.sceneId, assets: input.assets.length, approvedAt: saved.createdAt.toISOString() };
   }
 
-  async record(slug: string, payload: unknown): Promise<{ recordedAt: string }> {
+  async record(slug: string, payload: unknown, organizationSlug?: string): Promise<{ recordedAt: string }> {
     const input = readBody(analyticsInputSchema, payload);
     if (/^(media_|generation_|profile_save$)/.test(input.type)) throw new BadRequestException('Evento reservado');
-    const experience = await this.requirePublished(slug);
+    const experience = await this.requirePublished(slug, undefined, organizationSlug);
     const metadata = input.metadata && JSON.stringify(input.metadata).length <= 2000 ? input.metadata : undefined;
     if (input.type === 'journey_scene' || input.type === 'journey_return') {
       const scene = readBody(journeyEventSchema, input.metadata);
@@ -310,10 +310,11 @@ export class ExperiencesService {
     return experience;
   }
 
-  private async requirePublished(slug: string, organizationId?: string) {
+  private async requirePublished(slug: string, organizationId?: string, organizationSlug?: string) {
     const candidates = await this.prisma.experience.findMany({
-      where: { slug, status: 'PUBLISHED', property: { status: 'ACTIVE' }, ...(organizationId ? { organizationId } : {}) },
+      where: { slug, status: 'PUBLISHED', property: { status: 'ACTIVE' }, ...(organizationId ? { organizationId } : {}), ...(organizationSlug ? { organization: { slug: organizationSlug }, property: { status: 'ACTIVE', organization: { slug: organizationSlug } } } : {}) },
       include: {
+        organization: { select: { slug: true } },
         property: { include: { media: { orderBy: { sortOrder: 'asc' } } } },
         scenes: { include: { places: true }, orderBy: { position: 'asc' } },
       },
@@ -410,6 +411,7 @@ export class ExperiencesService {
       ),
       experience: {
         id: experience.id,
+        organizationSlug: experience.organization.slug,
         slug: experience.slug,
         title: experience.title,
       },

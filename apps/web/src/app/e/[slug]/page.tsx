@@ -27,5 +27,5 @@ async function ExperienceRoute({ params, searchParams }: PageProps<"/e/[slug]">)
   const { slug } = await params;
   const query = await searchParams;
   const visita = typeof query.visita === "string" ? query.visita : undefined;
-  return <Experience slug={slug} visita={visita} />;
+  return <Experience slug={slug} visita={visita} org={typeof query.org === "string" ? query.org : undefined} />;
 }

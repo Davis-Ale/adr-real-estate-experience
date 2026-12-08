@@ -40,3 +40,6 @@ export const journeyEventSchema = z.object({
 export function parseInput<T>(schema: z.ZodType<T>, payload: unknown): T {
   return schema.parse(payload);
 }
+
+export const publicSlugSchema = z.string().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const publicOrganizationSchema = publicSlugSchema.optional();

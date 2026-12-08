@@ -1,8 +1,9 @@
-import { BadRequestException, Body, Controller, Get, Param, Post } from '@nestjs/common';
-import { z } from 'zod';
+import { BadRequestException, Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { publicSlugSchema, publicOrganizationSchema } from '@adr/validation';
+import { readBody } from '../http/read-body.js';
 import { ExperiencesService } from './experiences.service.js';
 
-const slugSchema = z.string().min(1).max(120).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const slugSchema = publicSlugSchema;
 
 @Controller('experiences')
 export class ExperiencesController {
@@ -19,27 +20,27 @@ export class ExperiencesController {
   }
 
   @Get(':slug')
-  published(@Param('slug') slug: string) {
-    return this.experiences.published(slug);
+  published(@Param('slug') slug: string, @Query('org') org: unknown) {
+    return this.experiences.published(readBody(slugSchema, slug), readBody(publicOrganizationSchema, org));
   }
 
   @Post(':slug/profiles')
-  createProfile(@Param('slug') slug: string, @Body() body: unknown) {
-    return this.experiences.createProfile(slug, body);
+  createProfile(@Param('slug') slug: string, @Body() body: unknown, @Query('org') org: unknown) {
+    return this.experiences.createProfile(readBody(slugSchema, slug), body, readBody(publicOrganizationSchema, org));
   }
 
   @Get(':slug/profiles/:token')
-  profile(@Param('slug') slug: string, @Param('token') token: string) {
-    return this.experiences.profile(slug, token);
+  profile(@Param('slug') slug: string, @Param('token') token: string, @Query('org') org: unknown) {
+    return this.experiences.profile(readBody(slugSchema, slug), token, readBody(publicOrganizationSchema, org));
   }
 
   @Post(':slug/routes')
-  route(@Param('slug') slug: string, @Body() body: unknown) {
-    return this.experiences.route(slug, body);
+  route(@Param('slug') slug: string, @Body() body: unknown, @Query('org') org: unknown) {
+    return this.experiences.route(readBody(slugSchema, slug), body, readBody(publicOrganizationSchema, org));
   }
 
   @Post(':slug/events')
-  record(@Param('slug') slug: string, @Body() body: unknown) {
-    return this.experiences.record(slug, body);
+  record(@Param('slug') slug: string, @Body() body: unknown, @Query('org') org: unknown) {
+    return this.experiences.record(readBody(slugSchema, slug), body, readBody(publicOrganizationSchema, org));
   }
 }

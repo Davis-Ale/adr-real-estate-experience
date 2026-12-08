@@ -69,7 +69,7 @@ function line(route: RouteView | null) {
   };
 }
 
-export function Experience({ slug, visita }: { slug: string; visita?: string }) {
+export function Experience({ slug, visita, org }: { slug: string; visita?: string; org?: string }) {
   const [mapEnabled, setMapEnabled] = useState(false);
   const wakeRef = useRef<() => void>(() => undefined);
   const frame = useRef<HTMLDivElement>(null);
@@ -84,6 +84,8 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   const modeRef = useRef<"approach" | "streets" | "detour" | "free">("approach");
   const followRef = useRef<(id: string) => Promise<void>>(async () => undefined);
   const [experience, setExperience] = useState<ExperienceView | null>(null);
+  const scope = experience?.experience.organizationSlug ?? org;
+  const endpoint = (suffix = "") => `${apiUrl}/experiences/${encodeURIComponent(slug)}${suffix}${scope ? `?org=${encodeURIComponent(scope)}` : ""}`;
   const [profile, setProfile] = useState<ProfileView | null>(null);
   const [route, setRoute] = useState<RouteView | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -126,7 +128,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     if (!experience) {
       return;
     }
-    void fetch(`${apiUrl}/experiences/${slug}/events`, {
+    void fetch(endpoint("/events"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -174,14 +176,14 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     const controller = new AbortController();
 
     async function load() {
-      const response = await fetch(`${apiUrl}/experiences/${slug}`, { signal: controller.signal });
+      const response = await fetch(`${apiUrl}/experiences/${encodeURIComponent(slug)}${org ? `?org=${encodeURIComponent(org)}` : ""}`, { signal: controller.signal });
       if (!response.ok) {
         throw new Error(await failure(response));
       }
       const body = (await response.json()) as ExperienceView;
       let nextProfile: ProfileView | null = null;
       if (visita) {
-        const profileResponse = await fetch(`${apiUrl}/experiences/${slug}/profiles/${visita}`, {
+        const profileResponse = await fetch(`${apiUrl}/experiences/${encodeURIComponent(slug)}/profiles/${encodeURIComponent(visita)}?org=${encodeURIComponent(body.experience.organizationSlug)}`, {
           signal: controller.signal,
         });
         if (profileResponse.ok) {
@@ -208,7 +210,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setPlaying(false);
       setArrived(reduce);
-      void fetch(`${apiUrl}/experiences/${slug}/events`, {
+      void fetch(endpoint("/events"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "experience_open", sessionId }),
@@ -222,7 +224,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     });
 
     return () => controller.abort();
-  }, [slug, visita]);
+  }, [slug, visita, org]);
 
   useEffect(() => {
     if (!mapEnabled || !experience || !frame.current) {
@@ -509,7 +511,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     const from = pathRef.current.length ? frameRide(rideRef.current, measuredRef.current, false, anchorRef.current).center : undefined;
     setPlaying(false);
     setFade(true);
-    const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
+    const response = await fetch(endpoint("/routes"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind: "detour", placeId: id, from }),
@@ -542,7 +544,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     }
     rememberResume();
     setFade(true);
-    const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
+    const response = await fetch(endpoint("/routes"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -571,7 +573,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   }
 
   async function saveVisit() {
-    const response = await fetch(`${apiUrl}/experiences/${slug}/profiles`, {
+    const response = await fetch(endpoint("/profiles"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -588,18 +590,20 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     setProfile(body);
     setNotice(null);
     const url = new URL(window.location.href);
+    if (scope) url.searchParams.set("org", scope);
     url.searchParams.set("visita", body.shareToken);
     window.history.replaceState(null, "", url);
   }
 
   async function share() {
     const url = new URL(window.location.href);
+    if (scope) url.searchParams.set("org", scope);
     if (profile?.shareToken) {
       url.searchParams.set("visita", profile.shareToken);
     }
     await navigator.clipboard.writeText(url.toString());
     setNotice("Link copiado");
-    void fetch(`${apiUrl}/experiences/${slug}/events`, {
+    void fetch(endpoint("/events"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "share", sessionId: window.sessionStorage.getItem("adr-session") ?? undefined }),
@@ -608,7 +612,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   async function selectPath(kind: "approach" | "streets") {
     setFade(true);
-    const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
+    const response = await fetch(endpoint("/routes"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kind }),
