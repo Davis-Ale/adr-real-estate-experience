@@ -274,3 +274,9 @@
 @media(max-width: 600px) { .journey-header { position: relative; z-index: 1; padding: 1.5rem; } .journey-header > button { font-size: .7rem; } .journey-copy { position: relative; z-index: 1; margin: auto 1.5rem; padding: 2rem 0; } .journey h1 { font-size: 2.8rem; } .journey-stop-list { gap: .6rem; } .journey-footer { position: relative; z-index: 1; padding: 1rem 1.5rem; } }
 
 @media(max-width: 600px) { .journey-stop-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .journey-copy { margin-top: 1.5rem; } }
+
+.journey { background: #121a16; color: #f6f3ec; }
+.journey-eyebrow, .journey-stop-list small { color: #d9c7a6; }
+.journey-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.journey-facts dt { color: #d9c7a6; font-size: .75rem; }
+.journey-facts dd { margin: .25rem 0 0; font-size: 1.1rem; }

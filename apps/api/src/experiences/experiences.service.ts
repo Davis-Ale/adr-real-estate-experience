@@ -1,4 +1,3 @@
-import { savedPlanSchema } from '../intelligence/generative.gateway.js';
 import { approvedSceneMedia, mediaApprovalSchema } from './media-registry.js';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
@@ -123,18 +122,11 @@ export class ExperiencesService {
     const householdParsed = householdSchema.safeParse(profile.household);
     const household: Household = householdParsed.success ? householdParsed.data : 'couple';
     const places = experience.scenes.flatMap((scene) => scene.places);
-    let personalized = this.intelligence.personalize(
+    const personalized = this.intelligence.personalize(
       places.map((place) => this.rank(place)),
       household,
       interests,
     );
-
-    const saved = await this.prisma.analyticsEvent.findFirst({ where: { experienceId: experience.id, type: 'profile_save', metadata: { path: ['profileId'], equals: profile.id } }, orderBy: { createdAt: 'desc' } });
-    const parsedPlan = savedPlanSchema.safeParse(saved?.metadata);
-    const audit = parsedPlan.success ? parsedPlan.data : null;
-    if (audit?.generated && Array.isArray(audit.stops) && audit.stops.every((stop) => places.some((place) => place.id === stop.id))) {
-      personalized = { stops: audit.stops.map((stop) => ({ ...this.rank(places.find((place) => place.id === stop.id)!), interest: null })), intelligence: { providerId: 'http-model', modelId: audit.modelId ?? null, generated: true, generationStatus: 'generated', costUnits: 0 } };
-    }
 
     return {
       journey: (await this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence)).journey,
@@ -189,11 +181,12 @@ export class ExperiencesService {
       throw new BadRequestException('Destino fora da região da experiência');
     }
 
-    const from = input.from && withinMeters(home, input.from, 20000) ? input.from : home;
+    if (input.from && !withinMeters(home, input.from, 20000)) throw new BadRequestException('Origem fora da região da experiência');
+    const from = input.from ?? home;
     const signature = [
       place?.id ?? 'point',
-      from.latitude.toFixed(4),
-      from.longitude.toFixed(4),
+      from.latitude.toString(),
+      from.longitude.toString(),
       destination.latitude.toFixed(4),
       destination.longitude.toFixed(4),
     ].join(':');

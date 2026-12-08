@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { ExperienceView, JourneyScene, ProfileView } from "@adr/shared";
 import { useEffect, useRef, useState } from "react";
 
-export function Journey({ experience, profile, onMap, onPersonalize, onShare }: { experience: ExperienceView; profile: ProfileView | null; onMap: () => void; onPersonalize: () => void; onShare: () => void }) {
+export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonalize, onShare }: { experience: ExperienceView; profile: ProfileView | null; onMap: () => void; onPlaceRoute: (id: string) => void; onPersonalize: () => void; onShare: () => void }) {
   const scenes = profile?.journey ?? experience.journey;
   const [current, setCurrent] = useState("street");
   const [returnTo, setReturnTo] = useState("street");
@@ -53,12 +53,24 @@ export function Journey({ experience, profile, onMap, onPersonalize, onShare }: 
     {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={asset.url} src={asset.url} controls playsInline preload="metadata" onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceUrl ? <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.sourceName}</a> : asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
     <div className="journey-copy">
       <p className="journey-eyebrow">{property.neighborhood} · {property.city}</p>
-      <h1>{scene.kind === "street" ? property.condominiumName ?? property.title : scene.title}</h1>
+      <h1>{scene.kind === "street" ? property.neighborhood ?? property.city : scene.title}</h1>
       <p>{scene.kind === "street" ? `Conheça os lugares do entorno antes de chegar ao ${property.condominiumName ?? property.title}.` : scene.kind === "place" ? `${stop?.categoryLabel ?? "Lugar do entorno"}${stop?.distanceMeters != null ? ` · ${(stop.distanceMeters / 1000).toFixed(1)} km` : ""}${stop?.durationSeconds != null ? ` · ${Math.max(1, Math.round(stop.durationSeconds / 60))} min de carro` : " · Tempo de percurso indisponível"}` : property.locationNote}</p>
       {(!asset || mediaFailed) && <p className="journey-availability" role="status">{mediaFailed ? "Não foi possível carregar esta mídia." : scene.kind === "street" ? "Percurso visual em nível de rua ainda indisponível." : scene.kind === "place" ? "Interior ainda indisponível para visita visual." : "Imagens com autorização de uso ainda indisponíveis."}</p>}
+      {scene.kind === "property" && <dl className="journey-facts">{[
+        ["Área privativa", property.privateAreaSqm == null ? null : `${property.privateAreaSqm} m²`],
+        ["Área construída", property.builtAreaSqm == null ? null : `${property.builtAreaSqm} m²`],
+        ["Suítes", property.suites],
+        ["Vagas", property.parkingSpaces],
+        ["Condomínio", property.condominiumFeeReais == null ? null : new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(property.condominiumFeeReais)],
+        ["IPTU", property.propertyTaxCents == null ? null : new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(property.propertyTaxCents / 100)],
+      ].filter(([, value]) => value != null).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       <div className="journey-actions">
+        {stop && <button onClick={() => onPlaceRoute(stop.id)}>Traçar desvio</button>}
+        {scene.kind === "property" && <button onClick={onShare}>Compartilhar visita</button>}
+        {scene.kind === "property" && property.contactPhone && <a href={`tel:${property.contactPhone}`}>Entrar em contato</a>}
         {scene.kind === "place" ? <button className="journey-primary" onClick={() => select(scenes.find((item) => item.id === returnTo) ?? scenes[0]!, true)}>Voltar à jornada</button> : <button className="journey-primary" onClick={onPersonalize}>Escolher meus interesses</button>}
         <button onClick={onMap}>Ver localização</button>
+        {scene.kind !== "property" && <button onClick={() => { const next = scenes[scenes.indexOf(scene) + 1]; if (next) select(next); }}>Continuar jornada</button>}
         {scene.kind === "property" && property.sourceUrl ? <a href={property.sourceUrl} target="_blank" rel="noreferrer">Consultar anúncio e agendar visita</a> : null}
       </div>
       {scene.kind === "place" && <p className="journey-source">Fonte: {stop?.provider ?? "Catálogo do entorno"}. Distâncias a partir do condomínio; não do lote da casa.</p>}

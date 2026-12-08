@@ -102,10 +102,13 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   const [activeName, setActiveName] = useState<string | null>(null);
   const [canResume, setCanResume] = useState(false);
   const [fade, setFade] = useState(false);
-  const resumeRef = useRef<{ kind: "approach" | "streets"; route: RouteView; distance: number } | null>(null);
+  const resumeRef = useRef<{ kind: "approach" | "streets"; route: RouteView; ride: Ride; playing: boolean; direction: 1 | -1; speed: number; progress: number } | null>(null);
+  const requestRef = useRef(0);
+  const pendingPlace = useRef<string | null>(null);
 
   useEffect(() => {
     playingRef.current = playing;
+    if (!playing) rideRef.current.speed = 0;
     wakeRef.current();
   }, [playing]);
   useEffect(() => {
@@ -349,7 +352,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
       const tick = (now: number) => {
         frameId = 0;
-        if (!map || document.hidden || modeRef.current === "free" || measuredRef.current.points.length < 2 || (!playingRef.current && rideRef.current.speed <= 0.01)) {
+        if (!map || document.hidden || modeRef.current === "free" || measuredRef.current.points.length < 2 || !playingRef.current) {
           return;
         }
         frameId = requestAnimationFrame(tick);
@@ -385,7 +388,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
         setProgress((current) => (Math.abs(current - pose.progress) > 0.012 ? pose.progress : current));
       };
       const wake = () => {
-        if (document.hidden) { cancelAnimationFrame(frameId); frameId = 0; return; }
+        if (document.hidden || !playingRef.current || modeRef.current === "free" || measuredRef.current.points.length < 2) { cancelAnimationFrame(frameId); frameId = 0; return; }
         if (!frameId) { lastRendered = performance.now(); frameId = requestAnimationFrame(tick); }
       };
       wakeRef.current = wake;
@@ -470,7 +473,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     if ((modeRef.current !== "approach" && modeRef.current !== "streets") || !route) {
       return;
     }
-    resumeRef.current = { kind: modeRef.current, route, distance: rideRef.current.distance };
+    resumeRef.current = { kind: modeRef.current, route, ride: { ...rideRef.current }, playing: playingRef.current, direction: directionRef.current, speed: speedRef.current, progress };
     setCanResume(true);
   }
 
@@ -479,31 +482,40 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     if (!saved) {
       return;
     }
-    setFade(true);
-    window.setTimeout(() => {
-      pathRef.current = saved.route.coordinates;
+    requestRef.current += 1;
+    setFade(false);
+    pathRef.current = saved.route.coordinates;
       measuredRef.current = measurePath(saved.route.coordinates);
-      rideRef.current = { distance: saved.distance, speed: 0, bearing: 0 };
+      rideRef.current = { ...saved.ride };
       setRoute(saved.route);
       setRouteKind(saved.kind);
       setMode(saved.kind);
       setActiveName(null);
       setArrived(false);
-      setPlaying(true);
-      setSpeed(saved.kind === "streets" ? 40 : 70);
-      setFade(false);
-    }, 320);
+      setDirection(saved.direction);
+      setProgress(saved.progress);
+      setSpeed(saved.speed);
+      setPlaying(saved.playing);
+      const pose = frameRide(rideRef.current, measuredRef.current, saved.kind === "approach", anchorRef.current);
+      mapRef.current?.jumpTo({ center: [pose.center.longitude, pose.center.latitude], bearing: pose.bearing, pitch: Math.min(pose.pitch, mapRef.current.getMaxPitch()), zoom: pose.zoom });
+      resumeRef.current = null;
+      setCanResume(false);
   }
 
   async function followPlace(id: string) {
     const known = [...(experience?.places ?? []), ...(profile?.stops ?? [])].find((place) => place.id === id);
+    const request = ++requestRef.current;
     rememberResume();
+    const from = pathRef.current.length ? frameRide(rideRef.current, measuredRef.current, false, anchorRef.current).center : undefined;
+    setPlaying(false);
     setFade(true);
     const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "detour", placeId: id, from: pathRef.current.length ? frameRide(rideRef.current, measuredRef.current, false, anchorRef.current).center : undefined }),
-    });
+      body: JSON.stringify({ kind: "detour", placeId: id, from }),
+    }).catch(() => null);
+    if (request !== requestRef.current) return;
+    if (!response) { setFade(false); setNotice("Percurso indisponível"); return; }
     if (!response.ok) {
       setFade(false);
       setNotice(await failure(response));
@@ -620,7 +632,14 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     window.setTimeout(() => setFade(false), 320);
   }
 
-  useEffect(() => { followRef.current = followPlace; });
+  useEffect(() => {
+    followRef.current = followPlace;
+    if (mapEnabled && pendingPlace.current) {
+      const id = pendingPlace.current;
+      pendingPlace.current = null;
+      void followPlace(id);
+    }
+  });
 
   if (error) {
     return (
@@ -648,7 +667,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   return (
     <main className="stage">
-      {mapEnabled ? <button className="scene-return" onClick={() => { setMapEnabled(false); setPlaying(false); }}>Voltar à experiência</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); setMode("free"); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
+      {mapEnabled ? <button className="scene-return" onClick={() => { setMapEnabled(false); setPlaying(false); }}>Voltar à experiência</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); setMode("free"); }} onPlaceRoute={(id) => { pendingPlace.current = id; setMapEnabled(true); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
       <div ref={frame} className="stage-map" />
       <div className="veil" />
       <div className="cross" data-on={fade} />
