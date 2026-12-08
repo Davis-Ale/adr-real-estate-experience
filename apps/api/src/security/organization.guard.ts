@@ -17,6 +17,7 @@ export class OrganizationGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<{
       headers: Record<string, string | string[] | undefined>;
       params: { organizationId?: string };
+      principal?: { sub: string };
     }>();
     const authorization = request.headers.authorization;
     const secret = process.env.JWT_SECRET;
@@ -33,6 +34,7 @@ export class OrganizationGuard implements CanActivate {
       const claims = claimsSchema.parse(JSON.parse(Buffer.from(payload, 'base64url').toString()));
       if (claims.exp <= Math.floor(Date.now() / 1000)) throw new Error();
       if (claims.organizationId !== request.params.organizationId || claims.role === 'MEMBER') throw new ForbiddenException();
+      request.principal = { sub: claims.sub };
       return true;
     } catch (error) {
       if (error instanceof ForbiddenException) throw error;

@@ -28,7 +28,7 @@ export { httpUserAgent, orthophoto, referenceProperty, terrain, territoryBounds 
 export { frameRide, measurePath, sampleDistance, stepRide, type MeasuredPath, type Ride, type RideFrame } from "./ride.js";
 
 export type IntelligenceMeta = {
-  generationStatus: "disabled";
+  generationStatus: "disabled" | "unavailable" | "generated";
   providerId: string;
   modelId: string | null;
   generated: boolean;

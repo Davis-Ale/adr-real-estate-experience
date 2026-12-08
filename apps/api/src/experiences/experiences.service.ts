@@ -1,3 +1,5 @@
+import { savedPlanSchema } from '../intelligence/generative.gateway.js';
+import { approvedSceneMedia, mediaApprovalSchema } from './media-registry.js';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import {
@@ -77,13 +79,16 @@ export class ExperiencesService {
     });
 
     const places = experience.scenes.flatMap((scene) => scene.places);
-    const personalized = this.intelligence.personalize(places.map((place) => this.rank(place)), input.household, input.interests);
+    const personalized = await this.intelligence.plan(experience.id, places.map((place) => this.rank(place)), input.household, input.interests);
     await this.prisma.analyticsEvent.create({
       data: {
         experienceId: experience.id,
         type: 'profile_save',
         metadata: {
           task: 'plan-visit',
+          profileId: profile.id,
+          modelId: personalized.intelligence.modelId,
+          generationStatus: personalized.intelligence.generationStatus,
           providerId: personalized.intelligence.providerId,
           generated: personalized.intelligence.generated,
           costUnits: personalized.intelligence.costUnits,
@@ -93,7 +98,7 @@ export class ExperiencesService {
     });
 
     return {
-      journey: this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence).journey,
+      journey: (await this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence)).journey,
       shareToken: profile.shareToken,
       household: input.household,
       interests: input.interests,
@@ -118,14 +123,21 @@ export class ExperiencesService {
     const householdParsed = householdSchema.safeParse(profile.household);
     const household: Household = householdParsed.success ? householdParsed.data : 'couple';
     const places = experience.scenes.flatMap((scene) => scene.places);
-    const personalized = this.intelligence.personalize(
+    let personalized = this.intelligence.personalize(
       places.map((place) => this.rank(place)),
       household,
       interests,
     );
 
+    const saved = await this.prisma.analyticsEvent.findFirst({ where: { experienceId: experience.id, type: 'profile_save', metadata: { path: ['profileId'], equals: profile.id } }, orderBy: { createdAt: 'desc' } });
+    const parsedPlan = savedPlanSchema.safeParse(saved?.metadata);
+    const audit = parsedPlan.success ? parsedPlan.data : null;
+    if (audit?.generated && Array.isArray(audit.stops) && audit.stops.every((stop) => places.some((place) => place.id === stop.id))) {
+      personalized = { stops: audit.stops.map((stop) => ({ ...this.rank(places.find((place) => place.id === stop.id)!), interest: null })), intelligence: { providerId: 'http-model', modelId: audit.modelId ?? null, generated: true, generationStatus: 'generated', costUnits: 0 } };
+    }
+
     return {
-      journey: this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence).journey,
+      journey: (await this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence)).journey,
       shareToken: profile.shareToken,
       household,
       interests,
@@ -189,8 +201,18 @@ export class ExperiencesService {
     return this.cachedRoute(experience.id, 'detour', signature, [from, destination]);
   }
 
+  async approveMedia(organizationId: string, slug: string, payload: unknown, reviewerId: string) {
+    const input = readBody(mediaApprovalSchema, payload);
+    const experience = await this.requirePublished(slug, organizationId);
+    const ids = new Set(['street', 'property:' + experience.property.id, ...experience.scenes.flatMap((scene) => scene.places.map((place) => 'place:' + place.id))]);
+    if (!ids.has(input.sceneId)) throw new BadRequestException('Cena indisponível nesta experiência');
+    const saved = await this.prisma.analyticsEvent.create({ data: { experienceId: experience.id, type: 'media_approval', sessionId: reviewerId, metadata: input } });
+    return { sceneId: input.sceneId, assets: input.assets.length, approvedAt: saved.createdAt.toISOString() };
+  }
+
   async record(slug: string, payload: unknown): Promise<{ recordedAt: string }> {
     const input = readBody(analyticsInputSchema, payload);
+    if (/^(media_|generation_|profile_save$)/.test(input.type)) throw new BadRequestException('Evento reservado');
     const experience = await this.requirePublished(slug);
     const metadata = input.metadata && JSON.stringify(input.metadata).length <= 2000 ? input.metadata : undefined;
     if (input.type === 'journey_scene' || input.type === 'journey_return') {
@@ -295,9 +317,9 @@ export class ExperiencesService {
     return experience;
   }
 
-  private async requirePublished(slug: string) {
+  private async requirePublished(slug: string, organizationId?: string) {
     const candidates = await this.prisma.experience.findMany({
-      where: { slug, status: 'PUBLISHED', property: { status: 'ACTIVE' } },
+      where: { slug, status: 'PUBLISHED', property: { status: 'ACTIVE' }, ...(organizationId ? { organizationId } : {}) },
       include: {
         property: { include: { media: { orderBy: { sortOrder: 'asc' } } } },
         scenes: { include: { places: true }, orderBy: { position: 'asc' } },
@@ -375,20 +397,23 @@ export class ExperiencesService {
     });
   }
 
-  private view(
+  private async view(
     experience: Awaited<ReturnType<ExperiencesService['requirePublished']>>,
     stops: PublicStop[],
     intelligence: ExperienceView['intelligence'],
-  ): ExperienceView {
+  ): Promise<ExperienceView> {
     const property = experience.property;
     const places = experience.scenes.flatMap((scene) => scene.places).map((place) => this.toPublic(place));
+    const media = approvedSceneMedia(await this.prisma.analyticsEvent.findMany({ where: { experienceId: experience.id, type: 'media_approval' }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], select: { metadata: true } }));
     const referencePhone = property.contactPhone === referenceProperty.contactPhone;
 
     return {
       journey: journeyScenes(
         { id: property.id, name: property.condominiumName ?? property.title, latitude: property.latitude, longitude: property.longitude },
         stops,
-        [],
+        media["property:" + property.id] ?? [],
+        media.street ?? [],
+        Object.fromEntries(places.map((place) => [place.id, media["place:" + place.id] ?? []])),
       ),
       experience: {
         id: experience.id,

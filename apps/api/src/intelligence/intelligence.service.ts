@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { GenerativeGateway } from './generative.gateway.js';
+import { Injectable, Optional } from '@nestjs/common';
 import {
   discoverPlaces,
   personalizePlaces,
@@ -17,6 +18,18 @@ type ProviderRoute = {
 
 @Injectable()
 export class IntelligenceService {
+  constructor(@Optional() private readonly gateway?: GenerativeGateway) {}
+
+  async plan(experienceId: string, places: RankedPlace[], household: Household, interests: Interest[]) {
+    const fallback = this.personalize(places, household, interests);
+    const ids = await this.gateway?.plan(experienceId, places, household, interests);
+    if (!ids) return { ...fallback, intelligence: { ...fallback.intelligence, generationStatus: this.gateway?.configured() ? 'unavailable' as const : 'disabled' as const } };
+    return {
+      stops: ids.map((id) => ({ ...places.find((place) => place.id === id)!, interest: null })),
+      intelligence: { providerId: 'http-model', modelId: process.env.AI_MODEL ?? null, generated: true, generationStatus: 'generated' as const, costUnits: 0 },
+    };
+  }
+
   discover(places: RankedPlace[]): { stops: RankedStop[]; intelligence: IntelligenceMeta } {
     return {
       stops: discoverPlaces(places),

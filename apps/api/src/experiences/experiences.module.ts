@@ -1,3 +1,4 @@
+import { MediaController } from './media.controller.js';
 import { Module } from '@nestjs/common';
 import { GeoModule } from '../geo/geo.module.js';
 import { IntelligenceModule } from '../intelligence/intelligence.module.js';
@@ -6,7 +7,7 @@ import { ExperiencesService } from './experiences.service.js';
 
 @Module({
   imports: [GeoModule, IntelligenceModule],
-  controllers: [ExperiencesController],
+  controllers: [ExperiencesController, MediaController],
   providers: [ExperiencesService],
   exports: [ExperiencesService],
 })

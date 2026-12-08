@@ -2,6 +2,8 @@ export type JourneyAsset = {
   kind: "image" | "video" | "panorama" | "world";
   url: string;
   sourceName: string;
+  sourceUrl?: string;
+  licenseUrl?: string;
   fidelity: "documentary" | "illustrative";
   rights: "verified" | "unverified";
 };
@@ -30,7 +32,7 @@ export function journeyScenes(
   placeAssets: Readonly<Record<string, JourneyAsset[]>> = {},
 ): JourneyScene[] {
   const scene = (id: string, kind: JourneyScene["kind"], title: string, location: JourneyPlace | null, media: JourneyAsset[]): JourneyScene => ({
-    id, kind, title, location, assets: media.filter((asset) => asset.rights === "verified"), readiness: media.some((asset) => asset.rights === "verified") ? "available" : "missing",
+    id, kind, title, location, assets: media.filter((asset) => asset.rights === "verified" && (asset.kind === "image" || asset.kind === "video")), readiness: media.some((asset) => asset.rights === "verified" && (asset.kind === "image" || asset.kind === "video")) ? "available" : "missing",
   });
   return [
     scene("street", "street", "Percurso pelo bairro", null, streetAssets),
