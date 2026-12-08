@@ -58,3 +58,14 @@ it('scopes explicitly requested organizations before reading experience data', a
   await expect(api.published('same-slug', 'org-a')).rejects.toMatchObject({ status: 404 });
   expect(prisma.experience.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: expect.objectContaining({ organization: { slug: 'org-a' }, property: { status: 'ACTIVE', organization: { slug: 'org-a' } } }) }));
 });
+
+it('uses the household to order catalog stops even without selected interests', async () => {
+  const { personalizePlaces } = await import('@adr/shared');
+  const places = [
+    { id: 'school', name: 'School', category: 'school', latitude: -25.45, longitude: -49.33, distanceMeters: 100, durationSeconds: 60 },
+    { id: 'cafe', name: 'Cafe', category: 'cafe', latitude: -25.45, longitude: -49.33, distanceMeters: 100, durationSeconds: 60 },
+  ];
+  expect(personalizePlaces(places, 'family', [])[0]?.id).toBe('school');
+  expect(personalizePlaces(places, 'solo', [])[0]?.id).toBe('cafe');
+  expect(personalizePlaces(places, 'family', ['cafe'])[0]?.id).toBe('cafe');
+});

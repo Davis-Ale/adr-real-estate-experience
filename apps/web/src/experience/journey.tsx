@@ -33,8 +33,8 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
   }, []);
 
   function select(next: JourneyScene, returning = false) {
-    if (next.kind === "place" && scene?.kind !== "place") setReturnTo(scene?.id ?? "street");
-    const origin = next.kind === "place" && scene?.kind !== "place" ? scene?.id ?? "street" : returnTo;
+    if (!returning && next.kind === "place") setReturnTo(scene?.id ?? "street");
+    const origin = !returning && next.kind === "place" ? scene?.id ?? "street" : returnTo;
     sessionStorage.setItem(key, JSON.stringify({ current: next.id, returnTo: origin }));
     setCurrent(next.id);
     setMediaFailed(false);
@@ -52,9 +52,9 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
     <header className="journey-header"><span className="journey-brand">ADR <small>REAL ESTATE EXPERIENCE</small></span><button onClick={onShare}>Compartilhar</button></header>
     {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={asset.url} src={asset.url} controls playsInline preload="metadata" onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceUrl ? <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.sourceName}</a> : asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
     <div className="journey-copy">
-      <p className="journey-eyebrow">{property.neighborhood} · {property.city}</p>
+      <p className="journey-eyebrow">{String(scenes.indexOf(scene) + 1).padStart(2, "0")} · {scene.kind === "street" ? "O bairro" : scene.kind === "property" ? "Chegada" : stop?.categoryLabel ?? "Entorno"} · {property.city}</p>
       <h1>{scene.kind === "street" ? property.neighborhood ?? property.city : scene.title}</h1>
-      <p>{scene.kind === "street" ? `Conheça os lugares do entorno antes de chegar ao ${property.condominiumName ?? property.title}.` : scene.kind === "place" ? `${stop?.categoryLabel ?? "Lugar do entorno"}${stop?.distanceMeters != null ? ` · ${(stop.distanceMeters / 1000).toFixed(1)} km` : ""}${stop?.durationSeconds != null ? ` · ${Math.max(1, Math.round(stop.durationSeconds / 60))} min de carro` : " · Tempo de percurso indisponível"}` : property.locationNote}</p>
+      <p>{scene.kind === "street" ? `Conheça os lugares do entorno antes de chegar ao ${property.condominiumName ?? property.title}.` : scene.kind === "place" ? `${stop?.categoryLabel ?? "Lugar do entorno"}${stop?.distanceMeters != null ? ` · ${stop.distanceMeters < 1000 ? `${stop.distanceMeters} m` : `${(stop.distanceMeters / 1000).toFixed(1)} km`}` : " · Distância indisponível"}${stop?.durationSeconds != null ? ` · ${Math.max(1, Math.round(stop.durationSeconds / 60))} min de carro` : " · Tempo de percurso indisponível"}` : property.locationNote}</p>
       {(!asset || mediaFailed) && <p className="journey-availability" role="status">{mediaFailed ? "Não foi possível carregar esta mídia." : scene.kind === "street" ? "Percurso visual em nível de rua ainda indisponível." : scene.kind === "place" ? "Interior ainda indisponível para visita visual." : "Imagens com autorização de uso ainda indisponíveis."}</p>}
       {scene.kind === "property" && <dl className="journey-facts">{[
         ["Área privativa", property.privateAreaSqm == null ? null : `${property.privateAreaSqm} m²`],

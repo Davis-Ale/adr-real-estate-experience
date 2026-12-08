@@ -187,7 +187,7 @@ function closestForInterest(places: RankedPlace[], interest: Interest, household
       continue;
     }
     const score = travelMeters(place) * weight(household, interest);
-    if (!selected || score < best) {
+    if (!selected || score < best || (score === best && place.id.localeCompare(selected.id) < 0)) {
       best = score;
       selected = place;
     }
@@ -225,8 +225,9 @@ export function personalizePlaces(
   const stops: RankedStop[] = [];
   const used = new Set<string>();
 
-  for (const interest of dayOrder) {
-    if (!unique.includes(interest)) {
+  const ordered = [...dayOrder].sort((a, b) => Number(unique.includes(b)) - Number(unique.includes(a)) || weight(household, a) - weight(household, b) || dayOrder.indexOf(a) - dayOrder.indexOf(b));
+  for (const interest of ordered) {
+    if (!unique.includes(interest) && stops.length >= 6) {
       continue;
     }
     const place = closestForInterest(places, interest, household);

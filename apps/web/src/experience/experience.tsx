@@ -7,6 +7,7 @@ import {
   interestLabels,
   interests,
   measurePath,
+  sampleDistance,
   stepRide,
   territoryBounds,
   type ExperienceView,
@@ -104,7 +105,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   const [activeName, setActiveName] = useState<string | null>(null);
   const [canResume, setCanResume] = useState(false);
   const [fade, setFade] = useState(false);
-  const resumeRef = useRef<{ kind: "approach" | "streets"; route: RouteView; ride: Ride; playing: boolean; direction: 1 | -1; speed: number; progress: number } | null>(null);
+  const resumeRef = useRef<{ kind: "approach" | "streets"; route: RouteView; ride: Ride; playing: boolean; direction: 1 | -1; speed: number; progress: number; arrived: boolean } | null>(null);
   const requestRef = useRef(0);
   const pendingPlace = useRef<string | null>(null);
 
@@ -472,10 +473,10 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   }, [mapEnabled]);
 
   function rememberResume() {
-    if ((modeRef.current !== "approach" && modeRef.current !== "streets") || !route) {
+    if (resumeRef.current || (modeRef.current !== "approach" && modeRef.current !== "streets") || !route) {
       return;
     }
-    resumeRef.current = { kind: modeRef.current, route, ride: { ...rideRef.current }, playing: playingRef.current, direction: directionRef.current, speed: speedRef.current, progress };
+    resumeRef.current = { kind: modeRef.current, route, ride: { ...rideRef.current }, playing: playingRef.current, direction: directionRef.current, speed: speedRef.current, progress: sampleDistance(measuredRef.current, rideRef.current.distance).progress, arrived };
     setCanResume(true);
   }
 
@@ -493,7 +494,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
       setRouteKind(saved.kind);
       setMode(saved.kind);
       setActiveName(null);
-      setArrived(false);
+      setArrived(saved.arrived);
       setDirection(saved.direction);
       setProgress(saved.progress);
       setSpeed(saved.speed);
@@ -508,7 +509,9 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     const known = [...(experience?.places ?? []), ...(profile?.stops ?? [])].find((place) => place.id === id);
     const request = ++requestRef.current;
     rememberResume();
-    const from = pathRef.current.length ? frameRide(rideRef.current, measuredRef.current, false, anchorRef.current).center : undefined;
+    const from = pathRef.current.length ? sampleDistance(measuredRef.current, rideRef.current.distance).point : undefined;
+    playingRef.current = false;
+    wakeRef.current();
     setPlaying(false);
     setFade(true);
     const response = await fetch(endpoint("/routes"), {
@@ -517,13 +520,15 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
       body: JSON.stringify({ kind: "detour", placeId: id, from }),
     }).catch(() => null);
     if (request !== requestRef.current) return;
-    if (!response) { setFade(false); setNotice("Percurso indisponível"); return; }
+    if (!response) { resumePath(); setFade(false); setNotice("Percurso indisponível"); return; }
     if (!response.ok) {
       setFade(false);
       setNotice(await failure(response));
+      if (request === requestRef.current) resumePath();
       return;
     }
     const driven = (await response.json()) as RouteView;
+    if (request !== requestRef.current) return;
     pathRef.current = driven.coordinates;
     measuredRef.current = measurePath(driven.coordinates);
     rideRef.current = { distance: 0, speed: 0, bearing: 0 };
@@ -671,7 +676,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
 
   return (
     <main className="stage">
-      {mapEnabled ? <button className="scene-return" onClick={() => { setMapEnabled(false); setPlaying(false); }}>Voltar à experiência</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); setMode("free"); }} onPlaceRoute={(id) => { pendingPlace.current = id; setMapEnabled(true); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
+      {mapEnabled ? <button className="scene-return" onClick={() => { requestRef.current += 1; if (resumeRef.current) resumePath(); playingRef.current = false; wakeRef.current(); setPlaying(false); setMapEnabled(false); }}>Voltar à experiência</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); if (!route) setMode("free"); }} onPlaceRoute={(id) => { pendingPlace.current = id; setMapEnabled(true); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
       <div ref={frame} className="stage-map" />
       <div className="veil" />
       <div className="cross" data-on={fade} />
