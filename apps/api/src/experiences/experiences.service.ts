@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { randomBytes } from 'node:crypto';
 import {
   categoryLabels,
+  journeyScenes,
   orthophoto,
   referenceProperty,
   terrain,
@@ -16,7 +17,7 @@ import {
   type RankedPlace,
   type RouteView,
 } from '@adr/shared';
-import { analyticsInputSchema, householdSchema, interestSchema, profileInputSchema, routeInputSchema } from '@adr/validation';
+import { analyticsInputSchema, householdSchema, interestSchema, journeyEventSchema, profileInputSchema, routeInputSchema } from '@adr/validation';
 import { Prisma } from '@adr/database';
 import { PrismaService } from '../database/prisma/prisma.service.js';
 import { GeoService } from '../geo/geo.service.js';
@@ -92,6 +93,7 @@ export class ExperiencesService {
     });
 
     return {
+      journey: this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence).journey,
       shareToken: profile.shareToken,
       household: input.household,
       interests: input.interests,
@@ -123,6 +125,7 @@ export class ExperiencesService {
     );
 
     return {
+      journey: this.view(experience, this.toPublicStops(personalized.stops, places), personalized.intelligence).journey,
       shareToken: profile.shareToken,
       household,
       interests,
@@ -190,6 +193,11 @@ export class ExperiencesService {
     const input = readBody(analyticsInputSchema, payload);
     const experience = await this.requirePublished(slug);
     const metadata = input.metadata && JSON.stringify(input.metadata).length <= 2000 ? input.metadata : undefined;
+    if (input.type === 'journey_scene' || input.type === 'journey_return') {
+      const scene = readBody(journeyEventSchema, input.metadata);
+      const ids = new Set(['street', 'property:' + experience.property.id, ...experience.scenes.flatMap((item) => item.places.map((place) => 'place:' + place.id))]);
+      if (!ids.has(scene.sceneId) || !ids.has(scene.returnTo)) throw new BadRequestException('Cena indisponível nesta experiência');
+    }
     const event = await this.prisma.analyticsEvent.create({
       data: {
         experienceId: experience.id,
@@ -248,6 +256,7 @@ export class ExperiencesService {
         slug,
         status: 'PUBLISHED',
         organization: { slug: organizationSlug },
+        property: { status: 'ACTIVE', organization: { slug: organizationSlug } },
       },
       select: {
         title: true,
@@ -287,17 +296,18 @@ export class ExperiencesService {
   }
 
   private async requirePublished(slug: string) {
-    const experience = await this.prisma.experience.findFirst({
-      where: { slug, status: 'PUBLISHED' },
+    const candidates = await this.prisma.experience.findMany({
+      where: { slug, status: 'PUBLISHED', property: { status: 'ACTIVE' } },
       include: {
         property: { include: { media: { orderBy: { sortOrder: 'asc' } } } },
         scenes: { include: { places: true }, orderBy: { position: 'asc' } },
       },
     });
-    if (!experience) {
+    const eligible = candidates.filter((item) => item.organizationId === item.property.organizationId);
+    if (eligible.length !== 1) {
       throw new NotFoundException();
     }
-    return experience;
+    return eligible[0]!;
   }
 
   private rank(place: {
@@ -375,6 +385,11 @@ export class ExperiencesService {
     const referencePhone = property.contactPhone === referenceProperty.contactPhone;
 
     return {
+      journey: journeyScenes(
+        { id: property.id, name: property.condominiumName ?? property.title, latitude: property.latitude, longitude: property.longitude },
+        stops,
+        [],
+      ),
       experience: {
         id: experience.id,
         slug: experience.slug,

@@ -187,7 +187,7 @@ function closestForInterest(places: RankedPlace[], interest: Interest, household
       continue;
     }
     const score = travelMeters(place) * weight(household, interest);
-    if (score < best) {
+    if (!selected || score < best) {
       best = score;
       selected = place;
     }

@@ -53,6 +53,7 @@ export class IntelligenceService {
   private route(task: string): IntelligenceMeta {
     const provider = this.routes().find((item) => item.configured && item.tasks.includes(task));
     return {
+      generationStatus: 'disabled',
       providerId: provider?.id ?? 'local-places',
       modelId: null,
       generated: false,

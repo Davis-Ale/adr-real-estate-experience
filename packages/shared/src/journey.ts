@@ -3,13 +3,14 @@ export type JourneyAsset = {
   url: string;
   sourceName: string;
   fidelity: "documentary" | "illustrative";
+  rights: "verified" | "unverified";
 };
 
 export type JourneyPlace = {
   id: string;
   name: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
 };
 
 export type JourneyScene = {
@@ -29,7 +30,7 @@ export function journeyScenes(
   placeAssets: Readonly<Record<string, JourneyAsset[]>> = {},
 ): JourneyScene[] {
   const scene = (id: string, kind: JourneyScene["kind"], title: string, location: JourneyPlace | null, media: JourneyAsset[]): JourneyScene => ({
-    id, kind, title, location, assets: media, readiness: media.length ? "available" : "missing",
+    id, kind, title, location, assets: media.filter((asset) => asset.rights === "verified"), readiness: media.some((asset) => asset.rights === "verified") ? "available" : "missing",
   });
   return [
     scene("street", "street", "Percurso pelo bairro", null, streetAssets),

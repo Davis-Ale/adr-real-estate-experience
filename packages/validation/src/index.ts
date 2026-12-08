@@ -31,6 +31,12 @@ export const analyticsInputSchema = z.object({
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
+export const journeyEventSchema = z.object({
+  sceneId: z.string().min(1).max(160),
+  returnTo: z.string().min(1).max(160),
+  readiness: z.enum(["available", "missing"]),
+}).strict();
+
 export function parseInput<T>(schema: z.ZodType<T>, payload: unknown): T {
   return schema.parse(payload);
 }

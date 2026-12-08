@@ -1,0 +1,21 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import type { NextFunction, Request, Response } from 'express';
+import { publicLimit } from './public-limit.js';
+afterEach(() => vi.useRealTimers());
+it('limits bursts, isolates clients and permits retry after the window', () => {
+  vi.useFakeTimers();
+  const limit = publicLimit();
+  const next = vi.fn();
+  const response = { status: vi.fn().mockReturnThis(), json: vi.fn(), setHeader: vi.fn() };
+  const call = (ip: string) => limit({ ip } as Request, response as unknown as Response, next as NextFunction);
+  for (let i = 0; i < 120; i++) call('client-a');
+  expect(next).toHaveBeenCalledTimes(120);
+  call('client-a');
+  expect(response.status).toHaveBeenCalledWith(429);
+  expect(next).toHaveBeenCalledTimes(120);
+  call('client-b');
+  expect(next).toHaveBeenCalledTimes(121);
+  vi.advanceTimersByTime(60001);
+  call('client-a');
+  expect(next).toHaveBeenCalledTimes(122);
+});

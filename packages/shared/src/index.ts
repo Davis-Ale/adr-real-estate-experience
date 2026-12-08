@@ -28,6 +28,7 @@ export { httpUserAgent, orthophoto, referenceProperty, terrain, territoryBounds 
 export { frameRide, measurePath, sampleDistance, stepRide, type MeasuredPath, type Ride, type RideFrame } from "./ride.js";
 
 export type IntelligenceMeta = {
+  generationStatus: "disabled";
   providerId: string;
   modelId: string | null;
   generated: boolean;
@@ -51,6 +52,7 @@ export type PublicStop = PublicPlace & {
 };
 
 export type ExperienceView = {
+  journey: import("./journey.js").JourneyScene[];
   experience: {
     id: string;
     slug: string;
@@ -119,6 +121,7 @@ export type RouteView = {
 };
 
 export type ProfileView = {
+  journey: import("./journey.js").JourneyScene[];
   shareToken: string;
   household: Household;
   interests: Interest[];
