@@ -22,8 +22,9 @@ import type { GeoJSONSource } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./experience.css";
+import { Journey } from "./journey";
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 function money(reais: number): string {
   return new Intl.NumberFormat("pt-BR", {
@@ -69,6 +70,8 @@ function line(route: RouteView | null) {
 }
 
 export function Experience({ slug, visita }: { slug: string; visita?: string }) {
+  const [mapEnabled, setMapEnabled] = useState(false);
+  const wakeRef = useRef<() => void>(() => undefined);
   const frame = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
   const rideRef = useRef<Ride>({ distance: 0, speed: 0, bearing: 0 });
@@ -103,6 +106,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   useEffect(() => {
     playingRef.current = playing;
+    wakeRef.current();
   }, [playing]);
   useEffect(() => {
     speedRef.current = speed;
@@ -112,6 +116,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   }, [direction]);
   useEffect(() => {
     modeRef.current = mode;
+    wakeRef.current();
   }, [mode]);
 
   useEffect(() => {
@@ -171,16 +176,6 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
         throw new Error(await failure(response));
       }
       const body = (await response.json()) as ExperienceView;
-      const approach = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "approach" }),
-        signal: controller.signal,
-      });
-      if (!approach.ok) {
-        throw new Error(await failure(approach));
-      }
-      const driven = (await approach.json()) as RouteView;
       let nextProfile: ProfileView | null = null;
       if (visita) {
         const profileResponse = await fetch(`${apiUrl}/experiences/${slug}/profiles/${visita}`, {
@@ -197,18 +192,18 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
         body.property.latitude !== null && body.property.longitude !== null
           ? { latitude: body.property.latitude, longitude: body.property.longitude }
           : null;
-      pathRef.current = driven.coordinates;
-      measuredRef.current = measurePath(driven.coordinates);
+      pathRef.current = [];
+      measuredRef.current = measurePath([]);
       rideRef.current = { distance: 0, speed: 0, bearing: 0 };
       setExperience(body);
-      setRoute(driven);
+
       setProfile(nextProfile);
       if (nextProfile) {
         setHousehold(nextProfile.household);
         setSelected(nextProfile.interests);
       }
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setPlaying(!reduce);
+      setPlaying(false);
       setArrived(reduce);
       void fetch(`${apiUrl}/experiences/${slug}/events`, {
         method: "POST",
@@ -227,7 +222,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
   }, [slug, visita]);
 
   useEffect(() => {
-    if (!experience || !frame.current) {
+    if (!mapEnabled || !experience || !frame.current) {
       return;
     }
     const node = frame.current;
@@ -353,10 +348,11 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
       });
 
       const tick = (now: number) => {
-        frameId = requestAnimationFrame(tick);
+        frameId = 0;
         if (!map || document.hidden || modeRef.current === "free" || measuredRef.current.points.length < 2 || (!playingRef.current && rideRef.current.speed <= 0.01)) {
           return;
         }
+        frameId = requestAnimationFrame(tick);
         if (now - lastRendered < 1000 / 30) return;
         const renderDelta = Math.min(0.1, (now - lastRendered) / 1000);
         lastRendered = now;
@@ -388,7 +384,13 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
         }
         setProgress((current) => (Math.abs(current - pose.progress) > 0.012 ? pose.progress : current));
       };
-      frameId = requestAnimationFrame(tick);
+      const wake = () => {
+        if (document.hidden) { cancelAnimationFrame(frameId); frameId = 0; return; }
+        if (!frameId) { lastRendered = performance.now(); frameId = requestAnimationFrame(tick); }
+      };
+      wakeRef.current = wake;
+      document.addEventListener("visibilitychange", wake);
+      wake();
     }
 
     function paintRoute() {
@@ -399,7 +401,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     function paintPlaces() {
       const source = geoJsonSource(map?.getSource("places"));
       if (source && experience) {
-        const stops = profile?.stops ?? experience.stops;
+        const stops = experience.stops;
         source.setData(points(stops.length > 0 ? stops : experience.places));
       }
     }
@@ -408,14 +410,17 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     return () => {
       cancelled = true;
       cancelAnimationFrame(frameId);
+      document.removeEventListener("visibilitychange", wakeRef.current);
+      wakeRef.current = () => undefined;
       map?.remove();
       mapRef.current = null;
     };
-  }, [experience]);
+  }, [experience, mapEnabled]);
 
   useEffect(() => {
     pathRef.current = route?.coordinates ?? [];
     measuredRef.current = measurePath(pathRef.current);
+    wakeRef.current();
     geoJsonSource(mapRef.current?.getSource("route"))?.setData(line(route));
   }, [route]);
 
@@ -450,6 +455,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
+      if (!mapEnabled || (event.target instanceof HTMLElement && (event.target.isContentEditable || /INPUT|TEXTAREA|BUTTON|SELECT/.test(event.target.tagName)))) return;
       if (event.key === " ") {
         event.preventDefault();
         setPlaying((current) => !current);
@@ -458,7 +464,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [mapEnabled]);
 
   function rememberResume() {
     if ((modeRef.current !== "approach" && modeRef.current !== "streets") || !route) {
@@ -496,7 +502,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "detour", placeId: id }),
+      body: JSON.stringify({ kind: "detour", placeId: id, from: pathRef.current.length ? frameRide(rideRef.current, measuredRef.current, false, anchorRef.current).center : undefined }),
     });
     if (!response.ok) {
       setFade(false);
@@ -588,7 +594,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     });
   }
 
-  async function usePath(kind: "approach" | "streets") {
+  async function selectPath(kind: "approach" | "streets") {
     setFade(true);
     const response = await fetch(`${apiUrl}/experiences/${slug}/routes`, {
       method: "POST",
@@ -614,7 +620,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
     window.setTimeout(() => setFade(false), 320);
   }
 
-  followRef.current = followPlace;
+  useEffect(() => { followRef.current = followPlace; });
 
   if (error) {
     return (
@@ -642,17 +648,18 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
 
   return (
     <main className="stage">
+      {mapEnabled ? <button className="scene-return" onClick={() => { setMapEnabled(false); setPlaying(false); }}>Voltar à experiência</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); setMode("free"); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
       <div ref={frame} className="stage-map" />
       <div className="veil" />
       <div className="cross" data-on={fade} />
-      <p className="mark">ADR</p>
-      {playing && mode !== "free" && caption ? <p className="caption">{caption}</p> : null}
-      {arrived && !playing && routeKind === "detour" && activeName ? (
+      {mapEnabled ? <p className="mark">ADR</p> : null}
+      {mapEnabled && playing && mode !== "free" && caption ? <p className="caption">{caption}</p> : null}
+      {mapEnabled && arrived && !playing && routeKind === "detour" && activeName ? (
         <section className="arrival">
           <h1>{activeName}</h1>
         </section>
       ) : null}
-      {arrived && !playing && routeKind !== "detour" ? (
+      {mapEnabled && arrived && !playing && routeKind !== "detour" ? (
         <section className="arrival">
           <h1>{property.condominiumName ?? property.title}</h1>
           <p>
@@ -697,6 +704,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
           </p>
         </section>
       ) : null}
+      {notice && !visitOpen ? <p role="status" style={{position: "absolute", zIndex: 6, right: "1rem", top: "5rem"}}>{notice}</p> : null}
       {visitOpen ? (
         <aside className="visit">
           <p>Visita</p>
@@ -754,7 +762,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
           {notice ? <p className="note">{notice}</p> : null}
         </aside>
       ) : null}
-      <nav className="dock">
+      {mapEnabled ? <nav className="dock">
         <button type="button" data-on={playing} onClick={() => { setPlaying((current) => !current); setArrived(false); }}>
           {playing ? "Pausa" : "Seguir"}
         </button>
@@ -771,10 +779,10 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
             Percurso
           </button>
         ) : null}
-        <button type="button" data-on={mode === "streets"} onClick={() => void usePath("streets")}>
+        <button type="button" data-on={mode === "streets"} onClick={() => void selectPath("streets")}>
           Ruas
         </button>
-        <button type="button" data-on={mode === "approach"} onClick={() => void usePath("approach")}>
+        <button type="button" data-on={mode === "approach"} onClick={() => void selectPath("approach")}>
           Casa
         </button>
         <button
@@ -790,7 +798,7 @@ export function Experience({ slug, visita }: { slug: string; visita?: string }) 
         <button type="button" data-on={visitOpen} onClick={() => setVisitOpen((current) => !current)}>
           Visita
         </button>
-      </nav>
+      </nav> : null}
     </main>
   );
 }

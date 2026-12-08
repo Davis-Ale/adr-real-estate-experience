@@ -1,0 +1,68 @@
+"use client";
+
+import Image from "next/image";
+import type { ExperienceView, JourneyScene, ProfileView } from "@adr/shared";
+import { useEffect, useRef, useState } from "react";
+
+export function Journey({ experience, profile, onMap, onPersonalize, onShare }: { experience: ExperienceView; profile: ProfileView | null; onMap: () => void; onPersonalize: () => void; onShare: () => void }) {
+  const scenes = profile?.journey ?? experience.journey;
+  const [current, setCurrent] = useState("street");
+  const [returnTo, setReturnTo] = useState("street");
+  const [mediaFailed, setMediaFailed] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const scene = scenes.find((item) => item.id === current) ?? scenes[0];
+  const key = `adr-journey:${experience.experience.id}`;
+
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+    if (cancelled) return;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key) ?? "null") as { current?: string; returnTo?: string } | null;
+      if (saved?.current && scenes.some((item) => item.id === saved.current)) setCurrent(saved.current);
+      if (saved?.returnTo && scenes.some((item) => item.id === saved.returnTo)) setReturnTo(saved.returnTo);
+    } catch { sessionStorage.removeItem(key); }
+    });
+    return () => { cancelled = true; };
+  }, [key, scenes]);
+
+  useEffect(() => {
+    const pause = () => { if (document.hidden) video.current?.pause(); };
+    document.addEventListener("visibilitychange", pause);
+    return () => document.removeEventListener("visibilitychange", pause);
+  }, []);
+
+  function select(next: JourneyScene, returning = false) {
+    if (next.kind === "place" && scene?.kind !== "place") setReturnTo(scene?.id ?? "street");
+    const origin = next.kind === "place" && scene?.kind !== "place" ? scene?.id ?? "street" : returnTo;
+    sessionStorage.setItem(key, JSON.stringify({ current: next.id, returnTo: origin }));
+    setCurrent(next.id);
+    setMediaFailed(false);
+    void fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/experiences/${experience.experience.slug}/events`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type: returning ? "journey_return" : "journey_scene", sessionId: sessionStorage.getItem("adr-session") ?? undefined, metadata: { sceneId: next.id, returnTo: origin, readiness: next.readiness } }),
+    }).catch(() => undefined);
+  }
+
+  if (!scene) return null;
+  const asset = scene.assets.find((item) => item.rights === "verified" && (item.kind === "video" || item.kind === "image"));
+  const stop = (profile?.stops ?? experience.stops).find((item) => `place:${item.id}` === scene.id);
+  const property = experience.property;
+  return <section className="journey" aria-label="Jornada pelo bairro">
+    <header className="journey-header"><span className="journey-brand">ADR <small>REAL ESTATE EXPERIENCE</small></span><button onClick={onShare}>Compartilhar</button></header>
+    {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={asset.url} src={asset.url} controls playsInline preload="metadata" onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
+    <div className="journey-copy">
+      <p className="journey-eyebrow">{property.neighborhood} · {property.city}</p>
+      <h1>{scene.kind === "street" ? property.condominiumName ?? property.title : scene.title}</h1>
+      <p>{scene.kind === "street" ? `Conheça os lugares do entorno antes de chegar ao ${property.condominiumName ?? property.title}.` : scene.kind === "place" ? `${stop?.categoryLabel ?? "Lugar do entorno"}${stop?.distanceMeters != null ? ` · ${(stop.distanceMeters / 1000).toFixed(1)} km` : ""}${stop?.durationSeconds != null ? ` · ${Math.max(1, Math.round(stop.durationSeconds / 60))} min de carro` : " · Tempo de percurso indisponível"}` : property.locationNote}</p>
+      {(!asset || mediaFailed) && <p className="journey-availability" role="status">{mediaFailed ? "Não foi possível carregar esta mídia." : scene.kind === "street" ? "Percurso visual em nível de rua ainda indisponível." : scene.kind === "place" ? "Interior ainda indisponível para visita visual." : "Imagens com autorização de uso ainda indisponíveis."}</p>}
+      <div className="journey-actions">
+        {scene.kind === "place" ? <button className="journey-primary" onClick={() => select(scenes.find((item) => item.id === returnTo) ?? scenes[0]!, true)}>Voltar à jornada</button> : <button className="journey-primary" onClick={onPersonalize}>Escolher meus interesses</button>}
+        <button onClick={onMap}>Ver localização</button>
+        {scene.kind === "property" && property.sourceUrl ? <a href={property.sourceUrl} target="_blank" rel="noreferrer">Consultar anúncio e agendar visita</a> : null}
+      </div>
+      {scene.kind === "place" && <p className="journey-source">Fonte: {stop?.provider ?? "Catálogo do entorno"}. Distâncias a partir do condomínio; não do lote da casa.</p>}
+    </div>
+    <footer className="journey-footer"><div className="journey-stop-list" aria-label="Etapas da jornada">{scenes.map((item, index) => <button key={item.id} aria-current={scene.id === item.id ? "step" : undefined} onClick={() => select(item)}><small>{String(index + 1).padStart(2, "0")}</small>{item.kind === "street" ? "O bairro" : item.title}</button>)}</div><div className="journey-footnote"><span>WEST SIDE II</span><span>Personalização por preferências · IA generativa desativada</span></div></footer>
+  </section>;
+}
