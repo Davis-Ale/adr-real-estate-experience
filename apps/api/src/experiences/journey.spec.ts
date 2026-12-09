@@ -69,3 +69,15 @@ it('uses the household to order catalog stops even without selected interests', 
   expect(personalizePlaces(places, 'solo', [])[0]?.id).toBe('cafe');
   expect(personalizePlaces(places, 'family', ['cafe'])[0]?.id).toBe('cafe');
 });
+
+it('resolves approved media for every catalog scene, including stops outside the default itinerary', async () => {
+  const image = { kind: 'image', url: 'https://owner.example/interior.png', sourceName: 'Owner', sourceUrl: 'https://owner.example', licenseUrl: 'https://owner.example/rights', fidelity: 'documentary' };
+  const prisma = {
+    experience: { findMany: vi.fn().mockResolvedValue([{ id: 'exp', organizationId: 'org', organization: { slug: 'adr' }, property: { id: 'home', organizationId: 'org', title: 'Home', latitude: null, longitude: null }, scenes: [{ places: [{ id: 'extra-stop', name: 'Extra stop', latitude: null, longitude: null }] }] }]) },
+    analyticsEvent: { findMany: vi.fn().mockResolvedValue([{ metadata: { sceneId: 'place:extra-stop', commercialUseConfirmed: true, assets: [image] } }]) },
+  };
+  const service = new ExperiencesService(prisma as unknown as PrismaService, {} as GeoService, new IntelligenceService());
+  const context = await service.mediaContext(undefined, 'west', 'adr');
+  expect(context.journey.find((scene) => scene.id === 'place:extra-stop')).toMatchObject({ readiness: 'available', assets: [{ ...image, rights: 'verified' }] });
+  expect(prisma.analyticsEvent.findMany).toHaveBeenCalledWith(expect.objectContaining({ where: { experienceId: 'exp', type: 'media_approval' } }));
+});

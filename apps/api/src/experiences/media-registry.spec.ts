@@ -23,4 +23,10 @@ describe('approved scene media', () => {
     const scenes = journeyScenes({ id: 'home', name: 'Home', latitude: null, longitude: null }, [], [{ ...asset, kind: 'world', rights: 'verified', fidelity: 'illustrative' }]);
     expect(scenes.at(-1)?.readiness).toBe('missing');
   });
+  it('cannot relabel generated artifacts as documentary or omit their generation link', () => {
+    const generated = { ...asset, kind: 'video', url: 'https://api.example/experiences/west/generated/job-1?org=adr' };
+    expect(mediaApprovalSchema.safeParse({ ...approval, assets: [generated] }).success).toBe(false);
+    expect(mediaApprovalSchema.safeParse({ ...approval, assets: [{ ...generated, generationId: 'job-1' }] }).success).toBe(false);
+    expect(mediaApprovalSchema.safeParse({ ...approval, assets: [{ ...generated, generationId: 'job-1', fidelity: 'illustrative' }] }).success).toBe(true);
+  });
 });

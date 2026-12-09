@@ -6,6 +6,7 @@ export type JourneyAsset = {
   licenseUrl?: string;
   fidelity: "documentary" | "illustrative";
   rights: "verified" | "unverified";
+  generationId?: string;
 };
 
 export type JourneyPlace = {

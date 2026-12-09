@@ -1,4 +1,6 @@
 import { approvedSceneMedia, mediaApprovalSchema } from './media-registry.js';
+import { visualJobSchema } from '../visual/visual-contracts.js';
+import { visualProviders } from '../visual/visual-adapters.js';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import {
@@ -199,8 +201,29 @@ export class ExperiencesService {
     const experience = await this.requirePublished(slug, organizationId);
     const ids = new Set(['street', 'property:' + experience.property.id, ...experience.scenes.flatMap((scene) => scene.places.map((place) => 'place:' + place.id))]);
     if (!ids.has(input.sceneId)) throw new BadRequestException('Cena indisponível nesta experiência');
+    for (const asset of input.assets) {
+      if (!asset.generationId) continue;
+      const record = await this.prisma.analyticsEvent.findFirst({ where: { id: asset.generationId, experienceId: experience.id, type: 'generation_visual_job' } });
+      const job = visualJobSchema.safeParse(record?.metadata);
+      const origin = process.env.VISUAL_PUBLIC_API_URL;
+      if (!job.success || job.data.organizationId !== organizationId || job.data.sceneId !== input.sceneId || job.data.state !== 'pending_review' || !job.data.sha256 || !origin || !URL.canParse(origin) || new URL(origin).protocol !== 'https:') throw new BadRequestException('Geração não disponível para aprovação');
+      const expected = `${new URL(origin).origin}/experiences/${encodeURIComponent(slug)}/generated/${asset.generationId}?org=${encodeURIComponent(experience.organization.slug)}`;
+      if (asset.url !== expected || asset.licenseUrl !== job.data.licenseUrl || asset.sourceUrl !== `https://huggingface.co/spaces/${visualProviders[job.data.provider].space}` || asset.sourceName !== `${job.data.model} · ${job.data.input.sourceName}`.slice(0, 160)) throw new BadRequestException('Procedência da geração inválida');
+    }
     const saved = await this.prisma.analyticsEvent.create({ data: { experienceId: experience.id, type: 'media_approval', sessionId: reviewerId, metadata: input } });
     return { sceneId: input.sceneId, assets: input.assets.length, approvedAt: saved.createdAt.toISOString() };
+  }
+
+  async mediaContext(organizationId: string | undefined, slug: string, organizationSlug?: string) {
+    const experience = await this.requirePublished(slug, organizationId, organizationSlug);
+    const property = experience.property;
+    const places = experience.scenes.flatMap((scene) => scene.places);
+    const media = approvedSceneMedia(await this.prisma.analyticsEvent.findMany({ where: { experienceId: experience.id, type: 'media_approval' }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }], select: { metadata: true } }));
+    return {
+      organizationId: experience.organizationId,
+      experience: { id: experience.id, organizationSlug: experience.organization.slug },
+      journey: journeyScenes({ id: property.id, name: property.condominiumName ?? property.title, latitude: property.latitude, longitude: property.longitude }, places, media['property:' + property.id] ?? [], media.street ?? [], Object.fromEntries(places.map((place) => [place.id, media['place:' + place.id] ?? []]))),
+    };
   }
 
   async record(slug: string, payload: unknown, organizationSlug?: string): Promise<{ recordedAt: string }> {

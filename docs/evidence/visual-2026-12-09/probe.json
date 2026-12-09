@@ -1,0 +1,562 @@
+{
+  "observedAt": "2026-12-09T19:17:56.749Z",
+  "node": "v24.19.0",
+  "authentication": "anonymous; no token, credit or paid endpoint",
+  "input": {
+    "file": "calibration.png",
+    "rights": "Original procedural calibration pattern authored for this test; authorized for processing and redistribution.",
+    "fidelity": "synthetic calibration; does not depict West Side II or any real place",
+    "sha256": "7941cdcfa6cde9873c4d92d04da6ca4363ce9b435a7dd7e2c6c5586ad2fb2c6b"
+  },
+  "providers": [
+    {
+      "id": "wan",
+      "host": "https://prithivmlmods-wan2-2-fast.hf.space",
+      "space": "prithivMLmods/Wan2.2-Fast",
+      "model": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+      "licenseUrl": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers/blob/main/LICENSE",
+      "commercial": "review-required",
+      "quotaSeconds": 120,
+      "status": 200,
+      "revision": "6b9a3444d2aa8dd2d1e130370bbd22471114759b",
+      "runtime": {
+        "stage": "RUNNING",
+        "hardware": {
+          "current": "zero-a10g",
+          "requested": "zero-a10g"
+        },
+        "gcTimeout": 172800,
+        "replicas": {
+          "current": 1,
+          "requested": 1
+        },
+        "devMode": false,
+        "domains": [
+          {
+            "domain": "prithivmlmods-wan2-2-fast.hf.space",
+            "stage": "READY"
+          }
+        ],
+        "sha": "6b9a3444d2aa8dd2d1e130370bbd22471114759b",
+        "pySpacesVersion": "0.51.3"
+      },
+      "apiStatus": 200,
+      "endpoints": {
+        "/generate_video": [
+          {
+            "name": "image_b64",
+            "default": null
+          },
+          {
+            "name": "prompt",
+            "default": null
+          },
+          {
+            "name": "steps",
+            "default": null
+          },
+          {
+            "name": "negative_prompt",
+            "default": null
+          },
+          {
+            "name": "duration_seconds",
+            "default": null
+          },
+          {
+            "name": "guidance_scale",
+            "default": null
+          },
+          {
+            "name": "guidance_scale_2",
+            "default": null
+          },
+          {
+            "name": "seed",
+            "default": null
+          },
+          {
+            "name": "randomize_seed",
+            "default": null
+          }
+        ],
+        "/load_example": [
+          {
+            "name": "idx",
+            "default": null
+          }
+        ]
+      },
+      "licenseVerification": {
+        "initialFileUrlStatus": 404,
+        "verifiedLicenseSource": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+        "baseModelLicense": "apache-2.0",
+        "additionalWeights": "Commercial rights for the complete Space dependency chain still require review."
+      }
+    },
+    {
+      "id": "ltx",
+      "host": "https://lightricks-ltx-video-distilled.hf.space",
+      "space": "Lightricks/ltx-video-distilled",
+      "model": "Lightricks/LTX-Video-0.9.8-13B-distilled",
+      "licenseUrl": "https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt",
+      "commercial": "conditional",
+      "quotaSeconds": 120,
+      "status": 200,
+      "revision": "8a42e93469c66b62d794b83a4233f5fc8439e2b5",
+      "runtime": {
+        "stage": "RUNNING",
+        "hardware": {
+          "current": "zero-a10g",
+          "requested": "zero-a10g"
+        },
+        "gcTimeout": 172800,
+        "replicas": {
+          "current": 2,
+          "requested": "auto"
+        },
+        "devMode": false,
+        "domains": [
+          {
+            "domain": "linoyts-ltx-video-2.hf.space",
+            "stage": "READY"
+          },
+          {
+            "domain": "linoyts-ltx-video-distilled.hf.space",
+            "stage": "READY"
+          },
+          {
+            "domain": "lightricks-ltx-video-distilled.hf.space",
+            "stage": "READY"
+          }
+        ],
+        "sha": "8a42e93469c66b62d794b83a4233f5fc8439e2b5",
+        "pySpacesVersion": "0.50.4"
+      },
+      "apiStatus": 200,
+      "endpoints": {
+        "/handle_image_upload_for_dims": [
+          {
+            "name": "image_filepath",
+            "default": null
+          },
+          {
+            "name": "current_h",
+            "default": 512
+          },
+          {
+            "name": "current_w",
+            "default": 704
+          }
+        ],
+        "/handle_video_upload_for_dims": [
+          {
+            "name": "video_filepath",
+            "default": null
+          },
+          {
+            "name": "current_h",
+            "default": 512
+          },
+          {
+            "name": "current_w",
+            "default": 704
+          }
+        ],
+        "/update_task_image": [],
+        "/update_task_text": [],
+        "/text_to_video": [
+          {
+            "name": "prompt",
+            "default": "A majestic dragon flying over a medieval castle"
+          },
+          {
+            "name": "negative_prompt",
+            "default": "worst quality, inconsistent motion, blurry, jittery, distorted"
+          },
+          {
+            "name": "input_image_filepath",
+            "default": null
+          },
+          {
+            "name": "input_video_filepath",
+            "default": null
+          },
+          {
+            "name": "height_ui",
+            "default": 512
+          },
+          {
+            "name": "width_ui",
+            "default": 704
+          },
+          {
+            "name": "mode",
+            "default": "image-to-video"
+          },
+          {
+            "name": "duration_ui",
+            "default": 2
+          },
+          {
+            "name": "ui_frames_to_use",
+            "default": 9
+          },
+          {
+            "name": "seed_ui",
+            "default": 42
+          },
+          {
+            "name": "randomize_seed",
+            "default": true
+          },
+          {
+            "name": "ui_guidance_scale",
+            "default": 1
+          },
+          {
+            "name": "improve_texture_flag",
+            "default": true
+          }
+        ],
+        "/image_to_video": [
+          {
+            "name": "prompt",
+            "default": "The creature from the image starts to move"
+          },
+          {
+            "name": "negative_prompt",
+            "default": "worst quality, inconsistent motion, blurry, jittery, distorted"
+          },
+          {
+            "name": "input_image_filepath",
+            "default": null
+          },
+          {
+            "name": "input_video_filepath",
+            "default": null
+          },
+          {
+            "name": "height_ui",
+            "default": 512
+          },
+          {
+            "name": "width_ui",
+            "default": 704
+          },
+          {
+            "name": "mode",
+            "default": "image-to-video"
+          },
+          {
+            "name": "duration_ui",
+            "default": 2
+          },
+          {
+            "name": "ui_frames_to_use",
+            "default": 9
+          },
+          {
+            "name": "seed_ui",
+            "default": 42
+          },
+          {
+            "name": "randomize_seed",
+            "default": true
+          },
+          {
+            "name": "ui_guidance_scale",
+            "default": 1
+          },
+          {
+            "name": "improve_texture_flag",
+            "default": true
+          }
+        ],
+        "/video_to_video": [
+          {
+            "name": "prompt",
+            "default": "Change the style to cinematic anime"
+          },
+          {
+            "name": "negative_prompt",
+            "default": "worst quality, inconsistent motion, blurry, jittery, distorted"
+          },
+          {
+            "name": "input_image_filepath",
+            "default": null
+          },
+          {
+            "name": "input_video_filepath",
+            "default": null
+          },
+          {
+            "name": "height_ui",
+            "default": 512
+          },
+          {
+            "name": "width_ui",
+            "default": 704
+          },
+          {
+            "name": "mode",
+            "default": "image-to-video"
+          },
+          {
+            "name": "duration_ui",
+            "default": 2
+          },
+          {
+            "name": "ui_frames_to_use",
+            "default": 9
+          },
+          {
+            "name": "seed_ui",
+            "default": 42
+          },
+          {
+            "name": "randomize_seed",
+            "default": true
+          },
+          {
+            "name": "ui_guidance_scale",
+            "default": 1
+          },
+          {
+            "name": "improve_texture_flag",
+            "default": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "vggt",
+      "host": "https://facebook-vggt.hf.space",
+      "space": "facebook/vggt",
+      "model": "facebook/VGGT-1B",
+      "licenseUrl": "https://huggingface.co/facebook/VGGT-1B",
+      "commercial": "blocked",
+      "quotaSeconds": 120,
+      "status": 200,
+      "revision": "26f484ea4b7247bbcaf57874a7138e4a6c4221d9",
+      "runtime": {
+        "stage": "RUNNING",
+        "hardware": {
+          "current": "zero-a10g",
+          "requested": "zero-a10g"
+        },
+        "gcTimeout": 172800,
+        "replicas": {
+          "current": 1,
+          "requested": 1
+        },
+        "devMode": false,
+        "domains": [
+          {
+            "domain": "facebook-vggt.hf.space",
+            "stage": "READY"
+          }
+        ],
+        "sha": "26f484ea4b7247bbcaf57874a7138e4a6c4221d9",
+        "pySpacesVersion": "0.49.3"
+      },
+      "apiStatus": 500
+    },
+    {
+      "id": "splatanything",
+      "host": "https://ritianyu-splatanything.hf.space",
+      "space": "ritianyu/SplatAnything",
+      "model": "ritianyu/SplatAnything",
+      "licenseUrl": "https://huggingface.co/spaces/ritianyu/SplatAnything/blob/main/License.txt",
+      "commercial": "blocked-pending-review",
+      "quotaSeconds": 120,
+      "status": 200,
+      "revision": "bcb83eb8e25b3fafbe52ca319b5c6a050796610a",
+      "runtime": {
+        "stage": "RUNNING",
+        "hardware": {
+          "current": "zero-a10g",
+          "requested": "zero-a10g"
+        },
+        "gcTimeout": 172800,
+        "replicas": {
+          "current": 1,
+          "requested": 1
+        },
+        "devMode": false,
+        "domains": [
+          {
+            "domain": "ritianyu-splatanything.hf.space",
+            "stage": "READY"
+          }
+        ],
+        "sha": "bcb83eb8e25b3fafbe52ca319b5c6a050796610a",
+        "pySpacesVersion": "0.51.3"
+      },
+      "apiStatus": 200,
+      "endpoints": {
+        "/example_object": [],
+        "/example_indoor": [],
+        "/example_street": [],
+        "/example_aerial": [],
+        "/example_rig": [],
+        "/example_pano": [],
+        "/preview_inputs": [
+          {
+            "name": "files",
+            "default": null
+          }
+        ],
+        "/False": [],
+        "/capture_photo": [
+          {
+            "name": "image",
+            "default": null
+          }
+        ],
+        "/clear_captures": [],
+        "/extract_frames": [
+          {
+            "name": "video",
+            "default": null
+          },
+          {
+            "name": "count",
+            "default": 8
+          }
+        ],
+        "/preview_panorama": [
+          {
+            "name": "path",
+            "default": null
+          }
+        ],
+        "/reconstruct": [
+          {
+            "name": "mode",
+            "default": "RGB-only"
+          },
+          {
+            "name": "camera",
+            "default": null
+          },
+          {
+            "name": "width",
+            "default": 896
+          },
+          {
+            "name": "height",
+            "default": 896
+          },
+          {
+            "name": "opacity",
+            "default": 0.05
+          },
+          {
+            "name": "sky",
+            "default": false
+          },
+          {
+            "name": "align",
+            "default": true
+          },
+          {
+            "name": "max_images",
+            "default": 0
+          },
+          {
+            "name": "voxel_size",
+            "default": 0.0018
+          },
+          {
+            "name": "max_scale_pct",
+            "default": 99.5
+          },
+          {
+            "name": "filter_flying_points_infer",
+            "default": false
+          }
+        ],
+        "/reconstruct_panorama": [
+          {
+            "name": "path",
+            "default": null
+          },
+          {
+            "name": "width",
+            "default": 896
+          },
+          {
+            "name": "height",
+            "default": 896
+          },
+          {
+            "name": "opacity",
+            "default": 0.05
+          },
+          {
+            "name": "sky",
+            "default": false
+          },
+          {
+            "name": "align",
+            "default": true
+          },
+          {
+            "name": "max_images",
+            "default": 0
+          },
+          {
+            "name": "voxel_size",
+            "default": 0.0018
+          },
+          {
+            "name": "max_scale_pct",
+            "default": 99.5
+          },
+          {
+            "name": "filter_flying_points_infer",
+            "default": false
+          }
+        ],
+        "/clear_scene": []
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "provider": "wan",
+      "startedAt": "2026-12-09T19:18:00.238Z",
+      "seed": 42,
+      "seconds": 1,
+      "state": "generated_unreviewed",
+      "inputSha256": "7941cdcfa6cde9873c4d92d04da6ca4363ce9b435a7dd7e2c6c5586ad2fb2c6b",
+      "sha256": "a4b46bec691a4b16fc09d4060b5b7ad51160689f720feb6d91594602c1d3bac8",
+      "bytes": 25982,
+      "elapsedMs": 8538,
+      "containerValidation": {
+        "width": 832,
+        "height": 496,
+        "durationSeconds": 1.063,
+        "sha256Matches": true
+      }
+    },
+    {
+      "provider": "ltx",
+      "startedAt": "2026-12-09T19:18:08.777Z",
+      "seed": 42,
+      "seconds": 1,
+      "state": "generated_unreviewed",
+      "inputSha256": "7941cdcfa6cde9873c4d92d04da6ca4363ce9b435a7dd7e2c6c5586ad2fb2c6b",
+      "sha256": "aaf6a67f2b8783867ac4d6390cda0675d6a67ed182b35150cd97a09973562d92",
+      "bytes": 22078,
+      "elapsedMs": 2816,
+      "containerValidation": {
+        "width": 640,
+        "height": 384,
+        "durationSeconds": 1.1,
+        "sha256Matches": true
+      }
+    }
+  ]
+}

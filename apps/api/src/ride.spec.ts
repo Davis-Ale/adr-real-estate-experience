@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frameRide, measurePath, stepRide, type Ride } from "../../../packages/shared/src/ride.ts";
+import { frameRide, measurePath, stepRide, type Ride } from "@adr/shared";
 
 function line(count: number, step: number): Array<{ latitude: number; longitude: number }> {
   return Array.from({ length: count }, (_, index) => ({

@@ -12,7 +12,8 @@ export const mediaApprovalSchema = z.object({
     sourceUrl: httpsUrl,
     licenseUrl: httpsUrl,
     fidelity: z.enum(['documentary', 'illustrative']),
-  }).strict()).max(4),
+    generationId: z.string().min(1).max(160).optional(),
+  }).strict().refine((asset) => (!asset.generationId || (asset.fidelity === 'illustrative' && asset.kind === 'video')) && (!/^\/experiences\/[^/]+\/generated\/[^/]+$/.test(new URL(asset.url).pathname) || Boolean(asset.generationId)))).max(4),
 }).strict();
 
 export function approvedSceneMedia(events: Array<{ metadata: unknown }>): Record<string, JourneyAsset[]> {

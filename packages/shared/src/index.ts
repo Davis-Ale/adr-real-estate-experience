@@ -134,3 +134,4 @@ export type ProfileView = {
 };
 
 export { journeyScenes, type JourneyAsset, type JourneyPlace, type JourneyScene } from "./journey.js";
+export type { ReconstructionManifest } from "./reconstruction.js";

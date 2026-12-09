@@ -235,4 +235,6 @@ model AnalyticsEvent {
 
   @@index([experienceId])
   @@index([createdAt])
+  @@index([type, createdAt])
+  @@index([experienceId, type, createdAt])
 }
