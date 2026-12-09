@@ -137,7 +137,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
         sessionId: window.sessionStorage.getItem("adr-session") ?? undefined,
         metadata: { scene: mode },
       }),
-    });
+    }).catch(() => undefined);
   }, [experience, mode, endpoint]);
 
   useEffect(() => {
@@ -228,7 +228,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   }, [slug, visita, org]);
 
   useEffect(() => {
-    if (!mapEnabled || !experience || !frame.current) {
+    if (!experience || !frame.current) {
       return;
     }
     const node = frame.current;
@@ -358,8 +358,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
         if (!map || document.hidden || modeRef.current === "free" || measuredRef.current.points.length < 2 || !playingRef.current) {
           return;
         }
-        frameId = requestAnimationFrame(tick);
-        if (now - lastRendered < 1000 / 30) return;
+        if (now - lastRendered < 1000 / 30) { frameId = requestAnimationFrame(tick); return; }
         const renderDelta = Math.min(0.1, (now - lastRendered) / 1000);
         lastRendered = now;
         const target = playingRef.current ? speedRef.current : 0;
@@ -379,16 +378,21 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
           setProgress(1);
         }
         try {
+          const alpha = 1 - Math.exp(-renderDelta * 12);
+          const center = map.getCenter();
+          const bearing = map.getBearing();
+          const turn = ((pose.bearing - bearing + 540) % 360) - 180;
           map.jumpTo({
-            center: [pose.center.longitude, pose.center.latitude],
-            bearing: pose.bearing,
-            pitch: Math.min(pose.pitch, map.getMaxPitch()),
-            zoom: pose.zoom,
+            center: [center.lng + (pose.center.longitude - center.lng) * alpha, center.lat + (pose.center.latitude - center.lat) * alpha],
+            bearing: bearing + turn * alpha,
+            pitch: map.getPitch() + (Math.min(pose.pitch, map.getMaxPitch()) - map.getPitch()) * alpha,
+            zoom: map.getZoom() + (pose.zoom - map.getZoom()) * alpha,
           });
         } catch {
           return;
         }
         setProgress((current) => (Math.abs(current - pose.progress) > 0.012 ? pose.progress : current));
+        if (playingRef.current && !document.hidden) frameId = requestAnimationFrame(tick);
       };
       const wake = () => {
         if (document.hidden || !playingRef.current || modeRef.current === "free" || measuredRef.current.points.length < 2) { cancelAnimationFrame(frameId); frameId = 0; return; }
@@ -421,7 +425,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
       map?.remove();
       mapRef.current = null;
     };
-  }, [experience, mapEnabled]);
+  }, [experience]);
 
   useEffect(() => {
     pathRef.current = route?.coordinates ?? [];
@@ -535,6 +539,8 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     setRoute(driven);
     setRouteKind("detour");
     setMode("detour");
+    setDirection(1);
+    setProgress(0);
     setPlaying(true);
     setArrived(false);
     setSpeed(40);
@@ -569,6 +575,8 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     setRoute(driven);
     setRouteKind("detour");
     setMode("detour");
+    setDirection(1);
+    setProgress(0);
     setPlaying(true);
     setArrived(false);
     setSpeed(40);
@@ -634,6 +642,8 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     setRoute(driven);
     setRouteKind(kind);
     setMode(kind);
+    setDirection(1);
+    setProgress(0);
     setPlaying(true);
     setArrived(false);
     setSpeed(kind === "streets" ? 40 : 70);
