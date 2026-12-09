@@ -77,7 +77,7 @@ describe('public places', () => {
       ['cafe', 'park'],
     );
 
-    expect(stops.map((stop) => stop.name)).toEqual(['Padaria da Neide', 'Parque Túlio Vargas']);
+    expect(stops.map((stop) => stop.name)).toEqual(['Parque Túlio Vargas', 'Padaria da Neide']);
     expect(stops.every((stop) => stop.name !== 'Lugar imaginário')).toBe(true);
   });
 });

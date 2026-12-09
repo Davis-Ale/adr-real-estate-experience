@@ -20,7 +20,7 @@ import {
   type RouteView,
 } from "@adr/shared";
 import type { GeoJSONSource } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./experience.css";
 import { Journey } from "./journey";
@@ -86,7 +86,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   const followRef = useRef<(id: string) => Promise<void>>(async () => undefined);
   const [experience, setExperience] = useState<ExperienceView | null>(null);
   const scope = experience?.experience.organizationSlug ?? org;
-  const endpoint = (suffix = "") => `${apiUrl}/experiences/${encodeURIComponent(slug)}${suffix}${scope ? `?org=${encodeURIComponent(scope)}` : ""}`;
+  const endpoint = useCallback((suffix = "") => `${apiUrl}/experiences/${encodeURIComponent(slug)}${suffix}${scope ? `?org=${encodeURIComponent(scope)}` : ""}`, [slug, scope]);
   const [profile, setProfile] = useState<ProfileView | null>(null);
   const [route, setRoute] = useState<RouteView | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -138,7 +138,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
         metadata: { scene: mode },
       }),
     });
-  }, [experience, mode, slug]);
+  }, [experience, mode, endpoint]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -211,7 +211,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       setPlaying(false);
       setArrived(reduce);
-      void fetch(endpoint("/events"), {
+      void fetch(`${apiUrl}/experiences/${encodeURIComponent(slug)}/events?org=${encodeURIComponent(body.experience.organizationSlug)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "experience_open", sessionId }),
