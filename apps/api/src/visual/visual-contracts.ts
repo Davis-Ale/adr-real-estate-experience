@@ -14,4 +14,3 @@ export const visualJobSchema = z.object({
   fidelity: z.literal('illustrative'), reviewerId: z.string(),
   consents: z.object({ externalProcessingConfirmed: z.literal(true), derivativeUseConfirmed: z.literal(true), licenseReviewConfirmed: z.literal(true), ltxRevenueBelow10MConfirmed: z.boolean() }),
 });
-

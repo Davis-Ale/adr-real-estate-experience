@@ -1,0 +1,28 @@
+{
+  "observedAt": "2026-12-09T19:32:05.019Z",
+  "environment": "Windows workspace; no Cloud desktop runtime available",
+  "browser": {
+    "requested": "cloud browser visual validation",
+    "attempts": 2,
+    "error": "The browser access host is unavailable",
+    "validated": false
+  },
+  "network": {
+    "initialSandboxFailure": "TypeError: fetch failed; cause EACCES",
+    "authorizedReadAndAnonymousInference": "Succeeded after approved network access; no credentials or paid endpoints"
+  },
+  "database": {
+    "remoteChanges": false,
+    "fullE2EFailure": "DATABASE_URL is required",
+    "indexesApplied": false
+  },
+  "referenceMedia": {
+    "originalMiraiFilmAvailable": false,
+    "originalPuroFilmAvailable": false,
+    "westSideIIApprovedDocumentaryInputsUsed": false
+  },
+  "cost": {
+    "additionalPaidServices": 0,
+    "installations": 0
+  }
+}

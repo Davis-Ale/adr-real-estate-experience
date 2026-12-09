@@ -280,3 +280,17 @@
 .journey-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .journey-facts dt { color: #d9c7a6; font-size: .75rem; }
 .journey-facts dd { margin: .25rem 0 0; font-size: 1.1rem; }
+
+.cinematic-shot { position: absolute; inset: 0; animation: cinematic-reveal 700ms ease both; }
+.cinematic-shot img { animation: cinematic-drift 8s linear both; animation-play-state: paused; }
+.journey-media[data-playing="true"] .cinematic-shot img { animation-play-state: running; }
+.cinematic-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #121a1633 0%, transparent 30%, #121a16dd 100%); pointer-events: none; }
+.cinematic-controls { position: absolute; z-index: 3; top: 6rem; left: 4vw; display: flex; gap: 1rem; align-items: center; font-size: .7rem; }
+.cinematic-controls button { border: 1px solid #d9c7a666; background: #121a16b3; }
+.journey:has(.journey-media) .journey-copy { background: none; border-radius: 0; padding: 3rem 0 1rem; margin-top: auto; max-width: 42rem; text-shadow: 0 2px 18px #0008; }
+.journey:has(.journey-media) h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.journey:has(.journey-media) .journey-footer { background: #121a16b3; }
+@keyframes cinematic-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cinematic-drift { from { transform: scale(1); } to { transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { .cinematic-shot, .cinematic-shot img { animation: none; } }
+@media (max-width: 600px) { .cinematic-controls { left: 1.5rem; } .journey-media p { max-width: 46%; font-size: .55rem; } .journey:has(.journey-media) .journey-copy { margin-top: 7rem; } }

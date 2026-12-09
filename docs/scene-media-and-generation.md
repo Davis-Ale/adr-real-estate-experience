@@ -6,7 +6,7 @@ The scene player uses browser-native images and video. MapLibre remains an optio
 
 An administrator uses `POST /organizations/:organizationId/experiences/:slug/media` with a valid scoped ADMIN/OWNER JWT. The body contains `sceneId`, `commercialUseConfirmed: true`, and up to four `assets`. Each asset requires `kind` (`image` or `video`), HTTPS `url`, `sourceName`, `sourceUrl`, `licenseUrl`, and `fidelity` (`documentary` or `illustrative`). The organization must own the published experience and its active property; the scene must belong to that experience. An empty assets array revokes the scene's media.
 
-Approvals are append-only `media_approval` records in the existing AnalyticsEvent JSONB storage. The verified reviewer subject is recorded in sessionId; timestamps and experience foreign keys use the existing database schema. The latest approval per scene supplies the public journey and personalized profiles. Public analytics cannot write approval, generation-attempt or profile-save events. Media URLs are never fetched by the server. Administrative approval records a human assertion of commercial rights; it is not an automated legal verification. Reference films are not automatically licensed product assets. Do not approve content without authorization.
+Approvals are append-only `media_approval` records in the existing AnalyticsEvent JSONB storage. The verified reviewer subject is recorded in sessionId; timestamps and experience foreign keys use the existing database schema. The latest approval per scene supplies the public journey and personalized profiles. Public analytics cannot write approval, generation-attempt or profile-save events. Approval itself does not fetch media. The separately guarded Visual Generation Engine can download an already approved image from an explicitly allowlisted host after processing and derivative-use confirmations. Administrative approval records a human assertion of commercial rights; it is not an automated legal verification. Reference films are not automatically licensed product assets. Do not approve content without authorization.
 
 ## Generative planning
 
@@ -19,3 +19,7 @@ Each attempted call is persisted before execution. The default daily limit is 10
 Geist Variable and Fraunces Variable are bundled through Fontsource packages, both OFL-1.1. Production builds no longer download Google Fonts. Scene navigation is a responsive grid rather than a horizontal carousel. World/panorama assets remain unavailable until a supported, tested adapter exists.
 
 Real commercial acceptance still requires authorized imagery covering the street approach, stops and destination. Missing imagery remains explicitly unavailable. Build/test success is not proof of cinematic quality or Mirai/Puro parity.
+
+## External visual processing
+
+The [Visual Generation Engine report](visual-generation-engine.md) documents the implemented Node.js/TypeScript adapters, anonymous ZeroGPU tests, license restrictions, quota ledger, artifact quarantine and generated-media approval. The successful calibration outputs are synthetic test evidence, not real coverage of West Side II. Video generation remains disabled by default. The cinematic player now sequences approved images and videos and persists media playback checkpoints; unsupported world assets remain unavailable.

@@ -1,0 +1,132 @@
+{
+  "observedAt": "2026-12-09T19:30:01.759Z",
+  "node": "v24.19.0",
+  "checks": [
+    {
+      "name": "api-types",
+      "command": [
+        "pnpm",
+        "--filter",
+        "api",
+        "exec",
+        "tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2698,
+      "error": null,
+      "output": ""
+    },
+    {
+      "name": "web-types",
+      "command": [
+        "pnpm",
+        "--filter",
+        "web",
+        "exec",
+        "tsc",
+        "--noEmit"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 2381,
+      "error": null,
+      "output": ""
+    },
+    {
+      "name": "api-lint",
+      "command": [
+        "pnpm",
+        "--filter",
+        "api",
+        "lint"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 1981,
+      "error": null,
+      "output": "\n> api@0.0.1 lint C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\api\n> oxlint --type-aware src/ test/\n\n"
+    },
+    {
+      "name": "web-lint",
+      "command": [
+        "pnpm",
+        "--filter",
+        "web",
+        "lint"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 6992,
+      "error": null,
+      "output": "\n> web@0.1.0 lint C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\web\n> eslint\n\n"
+    },
+    {
+      "name": "api-tests",
+      "command": [
+        "pnpm",
+        "--filter",
+        "api",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 5142,
+      "error": null,
+      "output": "\n> api@0.0.1 test C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\api\n> vitest run\n\n\n RUN  v4.1.12 C:/Users/davis/OneDrive/Área de Trabalho/ADR Real Estate Experience/apps/api\n\n\n Test Files  11 passed (11)\n      Tests  46 passed (46)\n   Start at  16:30:16\n   Duration  4.08s (transform 3.34s, setup 0ms, import 15.23s, tests 1.10s, environment 5ms)\n\n"
+    },
+    {
+      "name": "visual-http-tests",
+      "command": [
+        "pnpm",
+        "--filter",
+        "api",
+        "exec",
+        "vitest",
+        "run",
+        "--config",
+        "vitest.config.e2e.ts",
+        "test/visual.e2e-spec.ts"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 3428,
+      "error": null,
+      "output": "\n RUN  v4.1.12 C:/Users/davis/OneDrive/Área de Trabalho/ADR Real Estate Experience/apps/api\n\n\n Test Files  1 passed (1)\n      Tests  4 passed (4)\n   Start at  16:30:22\n   Duration  2.21s (transform 353ms, setup 0ms, import 1.51s, tests 371ms, environment 0ms)\n\n"
+    },
+    {
+      "name": "full-existing-e2e",
+      "command": [
+        "pnpm",
+        "--filter",
+        "api",
+        "test:e2e"
+      ],
+      "exitCode": 1,
+      "elapsedMs": 4085,
+      "error": null,
+      "output": "\n> api@0.0.1 test:e2e C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\api\n> vitest run --config ./vitest.config.e2e.ts\n\n\n RUN  v4.1.12 C:/Users/davis/OneDrive/Área de Trabalho/ADR Real Estate Experience/apps/api\n\n ❯ test/app.e2e-spec.ts (1 test | 1 failed) 31ms\n     × /health (GET) 28ms\n\n Test Files  1 failed | 1 passed (2)\n      Tests  1 failed | 4 passed (5)\n   Start at  16:30:25\n   Duration  2.95s (transform 948ms, setup 0ms, import 4.33s, tests 570ms, environment 0ms)\n\nC:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\api:\r\n ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  api@0.0.1 test:e2e: `vitest run --config ./vitest.config.e2e.ts`\nExit status 1\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  test/app.e2e-spec.ts > AppController (e2e) > /health (GET)\nError: DATABASE_URL is required\n ❯ new PrismaService src/database/prisma/prisma.service.ts:11:13\n      9|\n     10|     if (!connectionString) {\n     11|       throw new Error(\"DATABASE_URL is required\");\n       |             ^\n     12|     }\n     13|\n ❯ TestingInjector.instantiateClass ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/injector.js:477:19\n ❯ callback ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/injector.js:70:45\n ❯ TestingInjector.resolveConstructorParams ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/injector.js:188:24\n ❯ TestingInjector.loadInstance ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/injector.js:76:13\n ❯ TestingInjector.loadProvider ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/injector.js:115:9\n ❯ ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/instance-loader.js:58:13\n ❯ TestingInstanceLoader.createInstancesOfProviders ../../../../%C3%81rea%20de%20Trabalho/ADR%20Real%20Estate%20Experience/node_modules/.pnpm/@nestjs+core@12.1.3_@nestjs_0bdd6be6b0a9caa7e51d4f97ec149e73/node_modules/@nestjs/core/injector/instance-loader.js:57:9\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\n\n FAIL  test/app.e2e-spec.ts > AppController (e2e) > /health (GET)\nTypeError: Cannot read properties of undefined (reading 'close')\n ❯ test/app.e2e-spec.ts:24:15\n     22|\n     23|   afterEach(async () => {\n     24|     await app.close();\n       |               ^\n     25|   });\n     26| });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\n\n"
+    },
+    {
+      "name": "api-build",
+      "command": [
+        "pnpm",
+        "--filter",
+        "api",
+        "build"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 13799,
+      "error": null,
+      "output": "\n> api@0.0.1 prebuild C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\api\n> pnpm --filter @adr/database generate && pnpm --filter @adr/shared --filter @adr/validation --filter @adr/database build\n\n\n> @adr/database@ generate C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\packages\\database\n> prisma generate && node fix-extensions.mjs\n\n\n✔ Generated Prisma Client (7.10.1) to .\\src\\generated\\prisma in 209ms\n\nScope: 3 of 6 workspace projects\n../../packages/shared build$ tsc -p tsconfig.json\n../../packages/database build$ tsc -p tsconfig.json\n../../packages/validation build$ tsc -p tsconfig.json\n../../packages/shared build: Done\n../../packages/validation build: Done\n../../packages/database build: Done\n\n> api@0.0.1 build C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\api\n> nest build\n\nLoaded Prisma config from prisma.config.ts.\n\nPrisma schema loaded from prisma\\schema.prisma.\n"
+    },
+    {
+      "name": "web-build",
+      "command": [
+        "pnpm",
+        "--filter",
+        "web",
+        "build"
+      ],
+      "exitCode": 0,
+      "elapsedMs": 7764,
+      "error": null,
+      "output": "\n> web@0.1.0 build C:\\Users\\davis\\OneDrive\\Área de Trabalho\\ADR Real Estate Experience\\apps\\web\n> next build\n\n▲ Next.js 16.5.1 (Turbopack)\n- Environments: .env.local\n✓ Running next.config.ts took 47ms\n- Cache Components enabled\n- Partial Prefetching enabled\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1373ms\n  Running TypeScript ...\n  Finished TypeScript in 2.4s ...\n  Collecting page data using 9 workers ...\n  Generating static pages using 9 workers (0/6) ...\n  Generating static pages using 9 workers (1/6) \r\n  Generating static pages using 9 workers (2/6) \r\n  Generating static pages using 9 workers (4/6) \r\n✓ Generating static pages using 9 workers (6/6) in 775ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├   /e/[slug]\n│ └ ◐ /e/[slug]\n├   /experience/[organization]/[slug]\n│ └ ◐ /experience/[organization]/[slug]\n├ ƒ /tiles/ortho/[z]/[y]/[x]\n└ ƒ /tiles/terrain/[z]/[x]/[y]\n\n\n○  (Static)             prerendered as static content\n◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content\nƒ  (Dynamic)            server-rendered on demand\n\n"
+    }
+  ]
+}

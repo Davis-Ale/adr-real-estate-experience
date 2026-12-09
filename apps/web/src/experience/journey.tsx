@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CinematicPlayer } from "./cinematic-player";
 import type { ExperienceView, JourneyScene, ProfileView } from "@adr/shared";
 import { useEffect, useRef, useState } from "react";
 
@@ -9,8 +9,7 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
   const [current, setCurrent] = useState("street");
   const [returnTo, setReturnTo] = useState("street");
   const [mediaFailed, setMediaFailed] = useState(false);
-  const video = useRef<HTMLVideoElement>(null);
-  const pausedByVisibility = useRef(false);
+  const detour = useRef(false);
   const scene = scenes.find((item) => item.id === current) ?? scenes[0];
   const key = `adr-journey:${experience.experience.id}`;
 
@@ -19,34 +18,20 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
     queueMicrotask(() => {
     if (cancelled) return;
     try {
-      const saved = JSON.parse(sessionStorage.getItem(key) ?? "null") as { current?: string; returnTo?: string } | null;
+      const saved = JSON.parse(sessionStorage.getItem(key) ?? "null") as { current?: string; returnTo?: string; detour?: boolean } | null;
       if (saved?.current && scenes.some((item) => item.id === saved.current)) setCurrent(saved.current);
       if (saved?.returnTo && scenes.some((item) => item.id === saved.returnTo)) setReturnTo(saved.returnTo);
+      detour.current = saved?.detour === true;
     } catch { sessionStorage.removeItem(key); }
     });
     return () => { cancelled = true; };
   }, [key, scenes]);
 
-  useEffect(() => {
-    const pause = () => {
-      const player = video.current;
-      if (!player) return;
-      if (document.hidden) {
-        pausedByVisibility.current = !player.paused && !player.ended;
-        player.pause();
-      } else if (pausedByVisibility.current) {
-        pausedByVisibility.current = false;
-        void player.play().catch(() => undefined);
-      }
-    };
-    document.addEventListener("visibilitychange", pause);
-    return () => document.removeEventListener("visibilitychange", pause);
-  }, []);
-
-  function select(next: JourneyScene, returning = false) {
-    if (!returning && next.kind === "place") setReturnTo(scene?.id ?? "street");
-    const origin = !returning && next.kind === "place" ? scene?.id ?? "street" : returnTo;
-    sessionStorage.setItem(key, JSON.stringify({ current: next.id, returnTo: origin }));
+  function select(next: JourneyScene, returning = false, automatic = false) {
+    detour.current = !returning && !automatic && next.kind === "place";
+    if (detour.current) setReturnTo(scene?.id ?? "street");
+    const origin = detour.current ? scene?.id ?? "street" : returnTo;
+    try { sessionStorage.setItem(key, JSON.stringify({ current: next.id, returnTo: origin, detour: detour.current })); } catch {}
     setCurrent(next.id);
     setMediaFailed(false);
     void fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ""}/experiences/${encodeURIComponent(experience.experience.slug)}/events?org=${encodeURIComponent(experience.experience.organizationSlug)}`, {
@@ -57,20 +42,16 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
 
   const asset = scene?.assets.find((item) => item.rights === "verified" && item.kind === "video") ?? scene?.assets.find((item) => item.rights === "verified" && item.kind === "image");
 
-  useEffect(() => {
-    pausedByVisibility.current = false;
-    const player = video.current;
-    if (player && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      void player.play().catch(() => undefined);
-    }
-  }, [scene?.id, asset?.url]);
-
   if (!scene) return null;
   const stop = (profile?.stops ?? experience.stops).find((item) => `place:${item.id}` === scene.id);
   const property = experience.property;
   return <section className="journey" aria-label="Jornada pelo bairro">
     <header className="journey-header"><span className="journey-brand">ADR <small>REAL ESTATE EXPERIENCE</small></span><button onClick={onShare}>Compartilhar</button></header>
-    {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={`${scene.id}:${asset.url}`} src={asset.url} controls muted playsInline preload="metadata" onEnded={() => { if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches || scene.kind === "property") return; const next = scenes[scenes.indexOf(scene) + 1]; if (next) select(next); }} onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceUrl ? <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.sourceName}</a> : asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
+    {asset && !mediaFailed ? <CinematicPlayer key={scene.id} assets={scene.assets} title={scene.title} storageKey={key + ":playback:" + scene.id} onError={() => setMediaFailed(true)} onComplete={() => {
+      if (scene.kind === "property") return;
+      const next = detour.current ? scenes.find((item) => item.id === returnTo) : scenes[scenes.indexOf(scene) + 1];
+      if (next) select(next, detour.current, true);
+    }} /> : null}
     <div className="journey-copy">
       <p className="journey-eyebrow">{String(scenes.indexOf(scene) + 1).padStart(2, "0")} · {scene.kind === "street" ? "O bairro" : scene.kind === "property" ? "Chegada" : stop?.categoryLabel ?? "Entorno"} · {property.city}</p>
       <h1>{scene.kind === "street" ? property.neighborhood ?? property.city : scene.title}</h1>
