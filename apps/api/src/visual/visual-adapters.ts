@@ -82,8 +82,8 @@ export function validateVideo(bytes: Buffer): VisualOutput {
   return { bytes, sha256: createHash('sha256').update(bytes).digest('hex'), mime: 'video/mp4', width, height, durationSeconds };
 }
 
-export async function gradioCall(host: string, endpoint: string, data: unknown[], signal: AbortSignal): Promise<unknown[]> {
-  const submitted = await fetch(`${host}/gradio_api/call/${endpoint}`, { method: 'POST', redirect: 'error', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data }) });
+export async function gradioCall(host: string, endpoint: string, data: unknown[], signal: AbortSignal, sessionHash?: string): Promise<unknown[]> {
+  const submitted = await fetch(`${host}/gradio_api/call/${endpoint}`, { method: 'POST', redirect: 'error', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data, ...(sessionHash ? { session_hash: sessionHash } : {}) }) });
   const job = JSON.parse((await boundedBody(submitted, 8192)).toString()) as { event_id?: string };
   if (!job.event_id || !/^[a-zA-Z0-9_-]{1,128}$/.test(job.event_id)) throw new Error('invalid_event_id');
   const response = await fetch(`${host}/gradio_api/call/${endpoint}/${job.event_id}`, { redirect: 'error', signal });

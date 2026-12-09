@@ -294,3 +294,21 @@
 @keyframes cinematic-drift { from { transform: scale(1); } to { transform: scale(1.035); } }
 @media (prefers-reduced-motion: reduce) { .cinematic-shot, .cinematic-shot img { animation: none; } }
 @media (max-width: 600px) { .cinematic-controls { left: 1.5rem; } .journey-media p { max-width: 46%; font-size: .55rem; } .journey:has(.journey-media) .journey-copy { margin-top: 7rem; } }
+
+.journey:has(.journey-media) .journey-copy { max-width: 37rem; margin-bottom: 1.5rem; }
+.journey:has(.journey-media) .journey-copy > p:not(.journey-eyebrow) { max-width: 30rem; font-size: .85rem; color: #f6f3ecd9; }
+.journey:has(.journey-media) .journey-actions { gap: .65rem; margin-top: 1.2rem; }
+.journey:has(.journey-media) .journey-footer { padding-top: .7rem; background: linear-gradient(transparent, #121a16d9); }
+.journey-stop-list { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.journey-stop-list button { min-height: 2rem; font-size: .7rem; padding: .35rem 0; }
+.journey-stop-list small { display: inline; margin-right: .5rem; }
+.journey-footnote { margin-top: .75rem; }
+.cinematic-controls { top: 7rem; }
+.journey-media p { top: auto; bottom: 1rem; right: 4vw; max-width: 30rem; text-align: right; background: transparent; }
+@media (max-width: 600px) {
+  .journey:has(.journey-media) .journey-copy { margin-top: auto; padding-top: 7rem; }
+  .journey:has(.journey-media) .journey-footer { padding-bottom: 4.5rem; }
+  .journey-media p { position: fixed; bottom: .65rem; right: 1.5rem; left: 1.5rem; max-width: none; text-align: left; font-size: .6rem; }
+  .journey-actions { gap: .5rem; }
+  .journey h1 { font-size: 2.6rem; }
+}

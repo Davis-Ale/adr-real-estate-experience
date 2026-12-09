@@ -1,0 +1,60 @@
+name: Immersive validation
+on:
+  push:
+    branches: [immersive-experience]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: immersive-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: adr_test
+          POSTGRES_PASSWORD: isolated_test_only
+          POSTGRES_DB: adr_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U adr_test -d adr_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://adr_test:isolated_test_only@127.0.0.1:5432/adr_test
+      NODE_ENV: test
+      NEXT_TELEMETRY_DISABLED: '1'
+      API_URL: http://127.0.0.1:3101
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter api build
+      - run: node scripts/test-database.mjs --prepare
+      - run: pnpm --filter api test:e2e
+      - run: pnpm --filter web build
+        env:
+          NODE_ENV: production
+      - name: Install browser only on disposable cloud runner
+        run: |
+          mkdir -p /tmp/adr-browser
+          npm install --prefix /tmp/adr-browser playwright@1.58.2
+          /tmp/adr-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: node scripts/cloud-journey-check.mjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/adr-browser/node_modules/playwright/index.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: immersive-browser-evidence
+          path: cloud-evidence/
+          retention-days: 1

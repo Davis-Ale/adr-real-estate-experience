@@ -1,0 +1,106 @@
+{
+  "observedAt": "2026-12-09T19:40:18.621Z",
+  "authentication": "anonymous; no token or credits",
+  "inputs": [
+    {
+      "id": "401303614",
+      "sha256": "d73a4b9a84a3cae8d53d76f29126d6b3017359b7f6c6507733f406818300c0f1",
+      "metadataUrl": "https://api.kartaview.org/2.0/photo/?id=401303614",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "401303622",
+      "sha256": "a6220724c94dbe2c16370efff13011d3a6f31003355e1338177e0a51d722b79b",
+      "metadataUrl": "https://api.kartaview.org/2.0/photo/?id=401303622",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "401303630",
+      "sha256": "fbbc0ca58960d48a89e737c0e83634c65060ef976e9e513e68077c5af726e2a8",
+      "metadataUrl": "https://api.kartaview.org/2.0/photo/?id=401303630",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "401303634",
+      "sha256": "770aac5dfa06fa40183eb8611776d8584a2176788b26c8e67eec73f1f2d8c99e",
+      "metadataUrl": "https://api.kartaview.org/2.0/photo/?id=401303634",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "401303694",
+      "sha256": "bfe21ecfe4446803ab48aefe2a19be66abf23c015a525f4eddb86ffee431fc7b",
+      "metadataUrl": "https://api.kartaview.org/2.0/photo/?id=401303694",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "401303778",
+      "sha256": "c32415988a8dad9ed3f9ab43c0751fd86bfec47fb39aaa4800409d77cc6e594d",
+      "metadataUrl": "https://api.kartaview.org/2.0/photo/?id=401303778",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "results": [
+    {
+      "provider": "wan",
+      "inputSha256": "d73a4b9a84a3cae8d53d76f29126d6b3017359b7f6c6507733f406818300c0f1",
+      "state": "generated_unreviewed",
+      "sha256": "28d5ef73a3ebec8ae7c91588cc632f0b1809a6327f44796c8dab2ecf22114c9b",
+      "width": 832,
+      "height": 480,
+      "durationSeconds": 3.063,
+      "bytes": 255023,
+      "license": "CC BY-SA input; derivative attribution and provider conditions apply",
+      "elapsedMs": 18810
+    },
+    {
+      "provider": "ltx",
+      "inputSha256": "d73a4b9a84a3cae8d53d76f29126d6b3017359b7f6c6507733f406818300c0f1",
+      "state": "failed",
+      "error": "provider_error",
+      "cause": "null",
+      "elapsedMs": 1816
+    },
+    {
+      "provider": "splatanything",
+      "state": "failed",
+      "redistribution": "quarantined; no automatic publication or model training",
+      "licenses": [
+        {
+          "url": "https://huggingface.co/spaces/ritianyu/SplatAnything/raw/bcb83eb8e25b3fafbe52ca319b5c6a050796610a/License.txt",
+          "sha256": "5570ef846e6e560d8a57ed5aad5a6310e04b2f3f435bc9890d2b4f1eafb5ba72",
+          "title": "TENCENT HUNYUANWORLD-MIRROR COMMUNITY LICENSE AGREEMENT\r"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/zju3dv/SplatAnything/4daa26e090968709e63fe47f4b5c59c76fda213e/License.txt",
+          "sha256": "5570ef846e6e560d8a57ed5aad5a6310e04b2f3f435bc9890d2b4f1eafb5ba72",
+          "title": "TENCENT HUNYUANWORLD-MIRROR COMMUNITY LICENSE AGREEMENT\r"
+        }
+      ],
+      "error": "provider_error",
+      "cause": "\"404: Not Found\"",
+      "elapsedMs": 2534
+    },
+    {
+      "provider": "splatanything",
+      "state": "failed",
+      "redistribution": "quarantined; no automatic publication or model training",
+      "licenses": [
+        {
+          "url": "https://huggingface.co/spaces/ritianyu/SplatAnything/raw/bcb83eb8e25b3fafbe52ca319b5c6a050796610a/License.txt",
+          "sha256": "5570ef846e6e560d8a57ed5aad5a6310e04b2f3f435bc9890d2b4f1eafb5ba72",
+          "title": "TENCENT HUNYUANWORLD-MIRROR COMMUNITY LICENSE AGREEMENT\r"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/zju3dv/SplatAnything/4daa26e090968709e63fe47f4b5c59c76fda213e/License.txt",
+          "sha256": "5570ef846e6e560d8a57ed5aad5a6310e04b2f3f435bc9890d2b4f1eafb5ba72",
+          "title": "TENCENT HUNYUANWORLD-MIRROR COMMUNITY LICENSE AGREEMENT\r"
+        }
+      ],
+      "stage": "preview_inputs",
+      "error": "provider_error",
+      "cause": "\"404: Not Found\"",
+      "elapsedMs": 2421
+    }
+  ],
+  "productionApproved": false
+}

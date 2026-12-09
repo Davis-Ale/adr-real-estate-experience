@@ -2,7 +2,7 @@
 
 import { CinematicPlayer } from "./cinematic-player";
 import type { ExperienceView, JourneyScene, ProfileView } from "@adr/shared";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonalize, onShare }: { experience: ExperienceView; profile: ProfileView | null; onMap: () => void; onPlaceRoute: (id: string) => void; onPersonalize: () => void; onShare: () => void }) {
   const scenes = profile?.journey ?? experience.journey;
@@ -42,21 +42,36 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
 
   const asset = scene?.assets.find((item) => item.rights === "verified" && item.kind === "video") ?? scene?.assets.find((item) => item.rights === "verified" && item.kind === "image");
 
+  function finishScene() {
+    if (!scene || scene.kind === "property") return;
+    const next = detour.current ? scenes.find((item) => item.id === returnTo) : scenes[scenes.indexOf(scene) + 1];
+    if (next) select(next, detour.current, true);
+  }
+  const finishMissingScene = useEffectEvent(() => finishScene());
+  useEffect(() => {
+    if (scene?.kind !== "place" || asset || mediaFailed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let visibleMs = 0;
+    let previous = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      if (!document.hidden) visibleMs += now - previous;
+      previous = now;
+      if (visibleMs >= 5000) { window.clearInterval(timer); finishMissingScene(); }
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [scene?.id, scene?.kind, asset, mediaFailed]);
+
   if (!scene) return null;
   const stop = (profile?.stops ?? experience.stops).find((item) => `place:${item.id}` === scene.id);
   const property = experience.property;
-  return <section className="journey" aria-label="Jornada pelo bairro">
+  return <section className="journey" data-scene={scene.id} aria-label="Jornada pelo bairro">
     <header className="journey-header"><span className="journey-brand">ADR <small>REAL ESTATE EXPERIENCE</small></span><button onClick={onShare}>Compartilhar</button></header>
-    {asset && !mediaFailed ? <CinematicPlayer key={scene.id} assets={scene.assets} title={scene.title} storageKey={key + ":playback:" + scene.id} onError={() => setMediaFailed(true)} onComplete={() => {
-      if (scene.kind === "property") return;
-      const next = detour.current ? scenes.find((item) => item.id === returnTo) : scenes[scenes.indexOf(scene) + 1];
-      if (next) select(next, detour.current, true);
-    }} /> : null}
+    {asset && !mediaFailed ? <CinematicPlayer key={scene.id} assets={scene.assets} title={scene.title} storageKey={key + ":playback:" + scene.id} onError={() => setMediaFailed(true)} onComplete={finishScene} /> : null}
     <div className="journey-copy">
       <p className="journey-eyebrow">{String(scenes.indexOf(scene) + 1).padStart(2, "0")} · {scene.kind === "street" ? "O bairro" : scene.kind === "property" ? "Chegada" : stop?.categoryLabel ?? "Entorno"} · {property.city}</p>
       <h1>{scene.kind === "street" ? property.neighborhood ?? property.city : scene.title}</h1>
       <p>{scene.kind === "street" ? `Conheça os lugares do entorno antes de chegar ao ${property.condominiumName ?? property.title}.` : scene.kind === "place" ? `${stop?.categoryLabel ?? "Lugar do entorno"}${stop?.distanceMeters != null ? ` · ${stop.distanceMeters < 1000 ? `${stop.distanceMeters} m` : `${(stop.distanceMeters / 1000).toFixed(1)} km`}` : " · Distância indisponível"}${stop?.durationSeconds != null ? ` · ${Math.max(1, Math.round(stop.durationSeconds / 60))} min de carro` : " · Tempo de percurso indisponível"}` : property.locationNote}</p>
-      {(!asset || mediaFailed) && <p className="journey-availability" role="status">{mediaFailed ? "Não foi possível carregar esta mídia." : scene.kind === "street" ? "Percurso visual em nível de rua ainda indisponível." : scene.kind === "place" ? "Interior ainda indisponível para visita visual." : "Imagens com autorização de uso ainda indisponíveis."}</p>}
+      {(!asset || mediaFailed) && <p className="journey-availability" role="status">{mediaFailed ? "Não foi possível carregar esta mídia." : scene.kind === "street" ? "Percurso visual em nível de rua ainda indisponível." : scene.kind === "place" ? "Interior ainda indisponível para visita visual. A jornada seguirá automaticamente." : "Imagens com autorização de uso ainda indisponíveis."}</p>}
       {scene.kind === "property" && <dl className="journey-facts">{[
         ["Área privativa", property.privateAreaSqm == null ? null : `${property.privateAreaSqm} m²`],
         ["Área construída", property.builtAreaSqm == null ? null : `${property.builtAreaSqm} m²`],
