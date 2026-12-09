@@ -19,6 +19,7 @@ import {
   type Ride,
   type RouteView,
 } from "@adr/shared";
+import Image from "next/image";
 import type { GeoJSONSource } from "maplibre-gl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -71,7 +72,14 @@ function line(route: RouteView | null) {
 }
 
 export function Experience({ slug, visita, org }: { slug: string; visita?: string; org?: string }) {
-  const [mapEnabled, setMapEnabled] = useState(false);
+  const [mapEnabled, setMapEnabled] = useState(true);
+  const autoStarted = useRef<string | null>(null);
+  const visited = useRef(new Set<string>());
+  const autoReturn = useRef<() => void>(() => undefined);
+  const [automatic, setAutomatic] = useState(true);
+  const [activePlaceId, setActivePlaceId] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [mediaFailed, setMediaFailed] = useState<string | null>(null);
   const wakeRef = useRef<() => void>(() => undefined);
   const frame = useRef<HTMLDivElement>(null);
   const mapRef = useRef<import("maplibre-gl").Map | null>(null);
@@ -108,6 +116,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   const resumeRef = useRef<{ kind: "approach" | "streets"; route: RouteView; ride: Ride; playing: boolean; direction: 1 | -1; speed: number; progress: number; arrived: boolean } | null>(null);
   const requestRef = useRef(0);
   const pendingPlace = useRef<string | null>(null);
+  const lastEvent = useRef("");
 
   useEffect(() => {
     playingRef.current = playing;
@@ -129,6 +138,10 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     if (!experience) {
       return;
     }
+    const key = `${experience.experience.id}:${mode}`;
+    const timer = window.setTimeout(() => {
+    if (lastEvent.current === key) return;
+    lastEvent.current = key;
     void fetch(endpoint("/events"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -138,6 +151,8 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
         metadata: { scene: mode },
       }),
     }).catch(() => undefined);
+    }, 800);
+    return () => window.clearTimeout(timer);
   }, [experience, mode, endpoint]);
 
   useEffect(() => {
@@ -498,6 +513,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
       setRouteKind(saved.kind);
       setMode(saved.kind);
       setActiveName(null);
+      setActivePlaceId(null);
       setArrived(saved.arrived);
       setDirection(saved.direction);
       setProgress(saved.progress);
@@ -545,6 +561,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     setArrived(false);
     setSpeed(40);
     setActiveName(known?.name ?? null);
+    setActivePlaceId(id);
     setVisitOpen(false);
     window.setTimeout(() => setFade(false), 280);
   }
@@ -581,6 +598,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     setArrived(false);
     setSpeed(40);
     setActiveName(profile.commuteLabel);
+    setActivePlaceId(null);
     setVisitOpen(false);
     window.setTimeout(() => setFade(false), 280);
   }
@@ -648,17 +666,47 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     setArrived(false);
     setSpeed(kind === "streets" ? 40 : 70);
     setActiveName(null);
+    setActivePlaceId(null);
     window.setTimeout(() => setFade(false), 320);
   }
 
   useEffect(() => {
     followRef.current = followPlace;
+    autoReturn.current = resumePath;
+    if (experience && autoStarted.current !== experience.experience.id) {
+      autoStarted.current = experience.experience.id;
+      visited.current.clear();
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        void selectPath("approach").catch(() => { setFade(false); setNotice("Percurso indisponível"); });
+      }
+    }
     if (mapEnabled && pendingPlace.current) {
       const id = pendingPlace.current;
       pendingPlace.current = null;
       void followPlace(id);
     }
   });
+
+  useEffect(() => {
+    if (!automatic || !mapEnabled || !experience || document.hidden || !playing || mode !== "approach" || !route || progress < 0.08 || progress > 0.85 || canResume) return;
+    const stops = profile?.stops ?? experience.stops;
+    const next = stops.find((stop, index) => !visited.current.has(stop.id) && progress >= 0.08 + index * 0.12);
+    if (!next) return;
+    visited.current.add(next.id);
+    void followRef.current(next.id);
+  }, [automatic, mapEnabled, experience, profile, playing, mode, route, progress, canResume]);
+
+  useEffect(() => {
+    if (!automatic || !arrived || playing || routeKind !== "detour" || !canResume) return;
+    let timer = 0;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!document.hidden) timer = window.setTimeout(() => autoReturn.current(), 6000);
+    };
+    schedule();
+    document.addEventListener("visibilitychange", schedule);
+    return () => { window.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
+  }, [automatic, arrived, playing, routeKind, canResume]);
 
   if (error) {
     return (
@@ -681,20 +729,28 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
 
   const property = experience.property;
   const stops = profile?.stops ?? experience.stops;
+  const activeStop = stops.find((stop) => stop.id === activePlaceId);
+  const scenes = profile?.journey ?? experience.journey;
+  const activeScene = scenes.find((scene) => arrived && activePlaceId ? scene.id === `place:${activePlaceId}` : arrived && routeKind !== "detour" ? scene.kind === "property" : scene.kind === "street");
+  const media = activeScene?.assets.find((asset) => asset.rights === "verified" && (asset.kind === "image" || asset.kind === "video"));
   const caption =
     activeName ?? (mode === "approach" && progress > 0.84 ? (property.condominiumName ?? property.title) : null);
 
   return (
     <main className="stage">
-      {mapEnabled ? <button className="scene-return" onClick={() => { requestRef.current += 1; if (resumeRef.current) resumePath(); playingRef.current = false; wakeRef.current(); setPlaying(false); setMapEnabled(false); }}>Voltar à experiência</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); if (!route) setMode("free"); }} onPlaceRoute={(id) => { pendingPlace.current = id; setMapEnabled(true); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
+      {mapEnabled ? <button className="scene-return" onClick={() => { setAutomatic(false); requestRef.current += 1; if (resumeRef.current) resumePath(); playingRef.current = false; wakeRef.current(); setPlaying(false); setMapEnabled(false); }}>Detalhes</button> : <Journey experience={experience} profile={profile} onMap={() => { setMapEnabled(true); setPlaying(false); if (!route) setMode("free"); }} onPlaceRoute={(id) => { pendingPlace.current = id; setMapEnabled(true); }} onPersonalize={() => setVisitOpen((open) => !open)} onShare={() => void share().catch(() => setNotice("Não foi possível compartilhar o link"))} />}
       <div ref={frame} className="stage-map" />
+      {mapEnabled && media && mediaFailed !== media.url ? <div key={media.url} style={{position:"absolute",inset:0}}>{media.kind === "video" ? <video src={media.url} autoPlay={playing || arrived} muted playsInline style={{width:"100%",height:"100%",objectFit:"cover"}} onError={() => setMediaFailed(media.url)} /> : <Image src={media.url} alt={activeScene?.title ?? ""} unoptimized fill sizes="100vw" style={{objectFit:"cover"}} onError={() => setMediaFailed(media.url)} />}<p style={{position:"absolute",bottom:"6rem",right:"1rem",fontSize:11,background:"#121a16",padding:6}}>{media.sourceName} · {media.fidelity === "illustrative" ? "Representação ilustrativa" : "Registro documental"}</p></div> : null}
       <div className="veil" />
       <div className="cross" data-on={fade} />
-      {mapEnabled ? <p className="mark">ADR</p> : null}
+      {mapEnabled ? <p className="mark">ADR <small style={{display:"block",letterSpacing:".08em",marginTop:".5rem"}}>{media && mediaFailed !== media.url ? "Experiência visual" : "Vista geográfica aérea"}</small></p> : null}
       {mapEnabled && playing && mode !== "free" && caption ? <p className="caption">{caption}</p> : null}
       {mapEnabled && arrived && !playing && routeKind === "detour" && activeName ? (
         <section className="arrival">
           <h1>{activeName}</h1>
+          {activeStop ? <p>{activeStop.categoryLabel} · {metersLabel(activeStop.distanceMeters, activeStop.durationSeconds)} do condomínio</p> : null}
+          {!media || mediaFailed === media.url ? <p className="note">Contexto geográfico · imagens autorizadas de visita indisponíveis.</p> : null}
+          {canResume ? <button className="choice" onClick={resumePath}>Retornar ao percurso</button> : null}
         </section>
       ) : null}
       {mapEnabled && arrived && !playing && routeKind !== "detour" ? (
@@ -801,9 +857,11 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
         </aside>
       ) : null}
       {mapEnabled ? <nav className="dock">
-        <button type="button" data-on={playing} onClick={() => { setPlaying((current) => !current); setArrived(false); }}>
+        <button type="button" data-on={playing} onClick={() => { setAutomatic(false); setPlaying((current) => !current); setArrived(false); }}>
           {playing ? "Pausa" : "Seguir"}
         </button>
+        <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded}>Opções</button>
+        {expanded ? <>
         <button type="button" data-on={direction === -1} onClick={() => { setDirection((current) => (current === 1 ? -1 : 1)); setPlaying(true); }}>
           Inverter
         </button>
@@ -836,6 +894,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
         <button type="button" data-on={visitOpen} onClick={() => setVisitOpen((current) => !current)}>
           Visita
         </button>
+        </> : null}
       </nav> : null}
     </main>
   );
