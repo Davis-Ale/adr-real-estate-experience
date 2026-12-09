@@ -72,7 +72,7 @@ function line(route: RouteView | null) {
 }
 
 export function Experience({ slug, visita, org }: { slug: string; visita?: string; org?: string }) {
-  const [mapEnabled, setMapEnabled] = useState(true);
+  const [mapEnabled, setMapEnabled] = useState(false);
   const autoStarted = useRef<string | null>(null);
   const visited = useRef(new Set<string>());
   const autoReturn = useRef<() => void>(() => undefined);
@@ -243,7 +243,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   }, [slug, visita, org]);
 
   useEffect(() => {
-    if (!experience || !frame.current) {
+    if (!mapEnabled || !experience || !frame.current) {
       return;
     }
     const node = frame.current;
@@ -440,7 +440,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
       map?.remove();
       mapRef.current = null;
     };
-  }, [experience]);
+  }, [experience, mapEnabled]);
 
   useEffect(() => {
     pathRef.current = route?.coordinates ?? [];
@@ -673,10 +673,10 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   useEffect(() => {
     followRef.current = followPlace;
     autoReturn.current = resumePath;
-    if (experience && autoStarted.current !== experience.experience.id) {
+    if (mapEnabled && experience && autoStarted.current !== experience.experience.id) {
       autoStarted.current = experience.experience.id;
       visited.current.clear();
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!pendingPlace.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         void selectPath("approach").catch(() => { setFade(false); setNotice("Percurso indisponível"); });
       }
     }
@@ -697,7 +697,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
   }, [automatic, mapEnabled, experience, profile, playing, mode, route, progress, canResume]);
 
   useEffect(() => {
-    if (!automatic || !arrived || playing || routeKind !== "detour" || !canResume) return;
+    if (!mapEnabled || !automatic || !arrived || playing || routeKind !== "detour" || !canResume) return;
     let timer = 0;
     const schedule = () => {
       window.clearTimeout(timer);
@@ -706,7 +706,7 @@ export function Experience({ slug, visita, org }: { slug: string; visita?: strin
     schedule();
     document.addEventListener("visibilitychange", schedule);
     return () => { window.clearTimeout(timer); document.removeEventListener("visibilitychange", schedule); };
-  }, [automatic, arrived, playing, routeKind, canResume]);
+  }, [mapEnabled, automatic, arrived, playing, routeKind, canResume]);
 
   if (error) {
     return (
