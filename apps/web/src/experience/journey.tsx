@@ -10,6 +10,7 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
   const [returnTo, setReturnTo] = useState("street");
   const [mediaFailed, setMediaFailed] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
+  const pausedByVisibility = useRef(false);
   const scene = scenes.find((item) => item.id === current) ?? scenes[0];
   const key = `adr-journey:${experience.experience.id}`;
 
@@ -27,7 +28,17 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
   }, [key, scenes]);
 
   useEffect(() => {
-    const pause = () => { if (document.hidden) video.current?.pause(); };
+    const pause = () => {
+      const player = video.current;
+      if (!player) return;
+      if (document.hidden) {
+        pausedByVisibility.current = !player.paused && !player.ended;
+        player.pause();
+      } else if (pausedByVisibility.current) {
+        pausedByVisibility.current = false;
+        void player.play().catch(() => undefined);
+      }
+    };
     document.addEventListener("visibilitychange", pause);
     return () => document.removeEventListener("visibilitychange", pause);
   }, []);
@@ -44,13 +55,22 @@ export function Journey({ experience, profile, onMap, onPlaceRoute, onPersonaliz
     }).catch(() => undefined);
   }
 
+  const asset = scene?.assets.find((item) => item.rights === "verified" && item.kind === "video") ?? scene?.assets.find((item) => item.rights === "verified" && item.kind === "image");
+
+  useEffect(() => {
+    pausedByVisibility.current = false;
+    const player = video.current;
+    if (player && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void player.play().catch(() => undefined);
+    }
+  }, [scene?.id, asset?.url]);
+
   if (!scene) return null;
-  const asset = scene.assets.find((item) => item.rights === "verified" && (item.kind === "video" || item.kind === "image"));
   const stop = (profile?.stops ?? experience.stops).find((item) => `place:${item.id}` === scene.id);
   const property = experience.property;
   return <section className="journey" aria-label="Jornada pelo bairro">
     <header className="journey-header"><span className="journey-brand">ADR <small>REAL ESTATE EXPERIENCE</small></span><button onClick={onShare}>Compartilhar</button></header>
-    {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={asset.url} src={asset.url} controls playsInline preload="metadata" onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceUrl ? <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.sourceName}</a> : asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
+    {asset && !mediaFailed ? <div className="journey-media">{asset.kind === "video" ? <video ref={video} key={`${scene.id}:${asset.url}`} src={asset.url} controls muted playsInline preload="metadata" onEnded={() => { if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches || scene.kind === "property") return; const next = scenes[scenes.indexOf(scene) + 1]; if (next) select(next); }} onError={() => setMediaFailed(true)} /> : <Image unoptimized fill sizes="100vw" src={asset.url} alt={scene.title} onError={() => setMediaFailed(true)} />}<p>{asset.sourceUrl ? <a href={asset.sourceUrl} target="_blank" rel="noreferrer">{asset.sourceName}</a> : asset.sourceName} · {asset.fidelity === "illustrative" ? "Conteúdo ilustrativo" : "Registro documental"}</p></div> : null}
     <div className="journey-copy">
       <p className="journey-eyebrow">{String(scenes.indexOf(scene) + 1).padStart(2, "0")} · {scene.kind === "street" ? "O bairro" : scene.kind === "property" ? "Chegada" : stop?.categoryLabel ?? "Entorno"} · {property.city}</p>
       <h1>{scene.kind === "street" ? property.neighborhood ?? property.city : scene.title}</h1>
